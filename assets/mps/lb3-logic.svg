@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 372" role="img" aria-labelledby="title" font-family="system-ui, sans-serif" font-size="17" fill="#183631" text-anchor="middle">
+  <title id="title">Таймеры, АЦП и защёлка аварии в ЛР3</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#246b64"/></marker></defs>
+  <rect x="12" y="11" width="596" height="350" rx="8" fill="#f7fcfa" stroke="#6e9a8f"/>
+  <g data-stage="1">
+    <rect x="35" y="29" width="162" height="48" rx="6" fill="#d5ebe4" stroke="#529084"/><text x="116" y="60">TIM7 · 5 шагов/с</text>
+    <path d="M197 53H278" stroke="#246b64" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="285" y="29" width="302" height="48" rx="6" fill="#d9efe1" stroke="#4e9673"/><text x="436" y="60">PD12 → PD13 → PD14 → PD15</text>
+  </g>
+  <g data-stage="2">
+    <rect x="35" y="107" width="162" height="54" rx="6" fill="#deeaf9" stroke="#6289b1"/><text x="116" y="140">TIM6 · 10 мс</text>
+    <path d="M197 134H278" stroke="#246b64" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="285" y="107" width="302" height="54" rx="6" fill="#e2f0eb" stroke="#529084"/><text x="436" y="130">Пуск ADC1 на PA0<tspan x="436" dy="21" font-size="15">3 готовых результата ниже 2000</tspan></text>
+  </g>
+  <g data-stage="3">
+    <path d="M436 161V192M285 225H209V78" fill="none" stroke="#246b64" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="285" y="195" width="302" height="61" rx="6" fill="#fae3e1" stroke="#af6868"/><text x="436" y="218">Авария · TIM7 остановлен<tspan x="436" dy="23" font-size="15">TIM10 → PB1 · три импульса</tspan></text>
+    <text x="132" y="226" font-size="16">Стоп конвейера</text>
+  </g>
+  <g data-stage="4">
+    <path d="M436 302V263" stroke="#246b64" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="34" y="303" width="552" height="41" rx="6" fill="#faecd0" stroke="#ad7a34"/>
+    <text x="310" y="328">PB0 = 0 пять тиков → сброс аварии и запуск TIM7</text>
+  </g>
+</svg>

@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" width="1160" height="680" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="sch-title sch-desc" class="sch-svg" fill="#0f172a">
+  <title id="sch-title">Монтажная схема ЛБ2 – STM32F407VG, АЦП PA0 и индикация PD12–PD15</title>
+  <desc id="sch-desc">Пошаговая схема соединений для лабораторной работы № 2 по МПС на базе STM32F407VG с шестью накопительными слоями data-stage от 1 до 6: базовая плата и тактирование HSE 8 МГц, встроенные светодиоды PD12–PD15 и отладка SWD, потенциометр 10 кОм на PA0, ограничения диапазона PA0 и конфликт кнопки USER, опциональный внешний модуль Voltage Sensor с оговоркой, контрольные точки мультиметра и статус стенда.</desc>
+
+  <defs>
+    <style>
+      .sch-svg text {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      }
+      .sch-svg .mono {
+        font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+      }
+      .sch-svg .h1 { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .sch-svg .sub { font-size: 12px; fill: #475569; }
+      .sch-svg .card-title { font-size: 13.5px; font-weight: 700; }
+      .sch-svg .label { font-size: 12px; font-weight: 600; }
+      .sch-svg .small { font-size: 11px; }
+      .sch-svg .pin { font-size: 11.5px; font-weight: 700; }
+      .sch-svg .badge { font-size: 11px; font-weight: 700; }
+      .sch-svg .inv-title { font-size: 14.5px; font-weight: 700; fill: #ffffff; }
+      .sch-svg .inv-sub { font-size: 11px; fill: #dbeafe; }
+      .sch-svg .inv-badge { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+
+    <marker id="sch-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="sch-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="sch-arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="sch-arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Базовая подложка и шапка -->
+  <rect x="0" y="0" width="1160" height="680" fill="#f8fafc"/>
+  <rect x="12" y="12" width="1136" height="656" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="30" y="42" class="h1">Монтажная схема ЛБ2 – STM32F407VG, вход PA0 и индикация PD12–PD15</text>
+  <text x="30" y="61" class="sub">Накопительная схема подготовки стенда (группы data-stage = 1…6)</text>
+  <rect x="896" y="24" width="236" height="32" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="1014" y="44" text-anchor="middle" class="badge mono" fill="#1e40af">STM32F407VG · 3,3 В · 12-bit ADC</text>
+  <line x1="28" y1="74" x2="1132" y2="74" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ШАГ 1: Плата STM32F407VG, питание 3,3 В и кварц HSE 8 МГц -->
+  <g id="sch-stage-1" data-stage="1" data-stage-title="Плата STM32F407VG, питание и HSE" role="group" aria-label="Шаг 1 – Плата STM32F407VG, питание 3,3 В и кварц HSE 8 МГц">
+    <rect x="408" y="90" width="370" height="346" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+    <path d="M 408 100 Q 408 90 418 90 L 768 90 Q 778 90 778 100 L 778 134 L 408 134 Z" fill="#1e3a8a"/>
+    <text x="593" y="111" text-anchor="middle" class="inv-title">Плата STM32F407VG</text>
+    <text x="593" y="126" text-anchor="middle" class="inv-sub">STM32F4DISCOVERY / DISC1 · Cortex-M4 · 1 МБ Flash</text>
+
+    <!-- Питание 3,3 В -->
+    <rect x="422" y="146" width="168" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="506" y="164" text-anchor="middle" class="label" fill="#1e40af">Питание и опора</text>
+    <text x="506" y="182" text-anchor="middle" class="small mono" fill="#1e3a8a">VDD/VDDA/VREF+ = 3,3 В</text>
+
+    <!-- Кварц HSE 8 МГц -->
+    <rect x="600" y="146" width="164" height="48" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="682" y="164" text-anchor="middle" class="label" fill="#0369a1">Кварц HSE 8 МГц</text>
+    <text x="682" y="182" text-anchor="middle" class="small mono" fill="#0c4a6e">PH0/PH1 → PLL 168 МГц</text>
+
+    <!-- Контактные площадки слева -->
+    <rect x="398" y="160" width="10" height="12" rx="2" fill="#dc2626"/>
+    <rect x="398" y="226" width="10" height="12" rx="2" fill="#059669"/>
+    <text x="418" y="232" class="pin mono" fill="#065f46">PA0 / ADC1_IN0</text>
+    <text x="418" y="246" class="small" fill="#334155">Analog mode, No Pull</text>
+
+    <rect x="398" y="390" width="10" height="12" rx="2" fill="#334155"/>
+    <text x="418" y="400" class="pin mono" fill="#0f172a">GND (VSSA)</text>
+
+    <!-- Внутренние блоки АЦП и таймера -->
+    <rect x="422" y="264" width="206" height="58" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="525" y="282" text-anchor="middle" class="label" fill="#0f172a">Внутренние узлы МК</text>
+    <text x="525" y="298" text-anchor="middle" class="small mono" fill="#334155">ADC1: 12 бит · 21 МГц · 84 ц.</text>
+    <text x="525" y="313" text-anchor="middle" class="small mono" fill="#334155">TIM6: 84 МГц → период 10 мс</text>
+
+    <!-- Оговорка по кварцу -->
+    <rect x="422" y="332" width="206" height="44" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.1"/>
+    <text x="432" y="349" class="small" font-weight="700" fill="#854d0e">Требование HSE = 8 МГц:</text>
+    <text x="432" y="365" class="small" fill="#854d0e">при другом кварце пересчитать PLL</text>
+  </g>
+
+  <!-- ШАГ 2: Встроенные светодиоды PD12–PD15 и отладка SWD (PA13/PA14) -->
+  <g id="sch-stage-2" data-stage="2" data-stage-title="Встроенные цепи: PD12–PD15 и SWD" role="group" aria-label="Шаг 2 – Встроенные светодиоды PD12–PD15 и шина отладки SWD на PA13 и PA14">
+    <!-- Правые контакты PD12–PD15 на плате -->
+    <rect x="778" y="198" width="10" height="12" rx="2" fill="#16a34a"/>
+    <text x="768" y="208" text-anchor="end" class="pin mono" fill="#166534">PD12</text>
+
+    <rect x="778" y="234" width="10" height="12" rx="2" fill="#ea580c"/>
+    <text x="768" y="244" text-anchor="end" class="pin mono" fill="#9a3412">PD13</text>
+
+    <rect x="778" y="270" width="10" height="12" rx="2" fill="#dc2626"/>
+    <text x="768" y="280" text-anchor="end" class="pin mono" fill="#991b1b">PD14</text>
+
+    <rect x="778" y="306" width="10" height="12" rx="2" fill="#2563eb"/>
+    <text x="768" y="316" text-anchor="end" class="pin mono" fill="#1e40af">PD15</text>
+
+    <!-- Соединительные линии PD12–PD15 -->
+    <line x1="788" y1="204" x2="836" y2="204" stroke="#16a34a" stroke-width="2"/>
+    <line x1="788" y1="240" x2="836" y2="240" stroke="#ea580c" stroke-width="2"/>
+    <line x1="788" y1="276" x2="836" y2="276" stroke="#dc2626" stroke-width="2"/>
+    <line x1="788" y1="312" x2="836" y2="312" stroke="#2563eb" stroke-width="2"/>
+
+    <!-- Блок светодиодов -->
+    <rect x="836" y="132" width="296" height="206" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="850" y="153" class="card-title" fill="#0f172a">Встроенные светодиоды (UM1472)</text>
+    <text x="850" y="169" class="small" fill="#475569">Push-Pull · No Pull · Low Speed · нач. 0</text>
+    <line x1="848" y1="178" x2="1120" y2="178" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Общая земля LED справа -->
+    <line x1="1110" y1="204" x2="1110" y2="328" stroke="#334155" stroke-width="1.6"/>
+    <line x1="1100" y1="328" x2="1120" y2="328" stroke="#334155" stroke-width="1.8"/>
+    <line x1="1104" y1="332" x2="1116" y2="332" stroke="#334155" stroke-width="1.4"/>
+
+    <!-- Строка PD12 -->
+    <line x1="836" y1="204" x2="852" y2="204" stroke="#16a34a" stroke-width="2"/>
+    <rect x="852" y="198" width="24" height="12" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <line x1="876" y1="204" x2="890" y2="204" stroke="#16a34a" stroke-width="1.8"/>
+    <circle cx="900" cy="204" r="8" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+    <text x="916" y="208" class="label" fill="#166534">LD4 зелёный</text>
+    <text x="1096" y="208" text-anchor="end" class="small mono" font-weight="700" fill="#166534">&gt; 200 мВ</text>
+    <line x1="1100" y1="204" x2="1110" y2="204" stroke="#334155" stroke-width="1.4"/>
+
+    <!-- Строка PD13 -->
+    <line x1="836" y1="240" x2="852" y2="240" stroke="#ea580c" stroke-width="2"/>
+    <rect x="852" y="234" width="24" height="12" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <line x1="876" y1="240" x2="890" y2="240" stroke="#ea580c" stroke-width="1.8"/>
+    <circle cx="900" cy="240" r="8" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="916" y="244" class="label" fill="#9a3412">LD3 оранжевый</text>
+    <text x="1096" y="244" text-anchor="end" class="small mono" font-weight="700" fill="#9a3412">&gt; 400 мВ</text>
+    <line x1="1100" y1="240" x2="1110" y2="240" stroke="#334155" stroke-width="1.4"/>
+
+    <!-- Строка PD14 -->
+    <line x1="836" y1="276" x2="852" y2="276" stroke="#dc2626" stroke-width="2"/>
+    <rect x="852" y="270" width="24" height="12" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <line x1="876" y1="276" x2="890" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="900" cy="276" r="8" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="916" y="280" class="label" fill="#991b1b">LD5 красный</text>
+    <text x="1096" y="280" text-anchor="end" class="small mono" font-weight="700" fill="#991b1b">&gt; 600 мВ</text>
+    <line x1="1100" y1="276" x2="1110" y2="276" stroke="#334155" stroke-width="1.4"/>
+
+    <!-- Строка PD15 -->
+    <line x1="836" y1="312" x2="852" y2="312" stroke="#2563eb" stroke-width="2"/>
+    <rect x="852" y="306" width="24" height="12" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <line x1="876" y1="312" x2="890" y2="312" stroke="#2563eb" stroke-width="1.8"/>
+    <circle cx="900" cy="312" r="8" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="916" y="316" class="label" fill="#1e40af">LD6 синий</text>
+    <text x="1096" y="316" text-anchor="end" class="small mono" font-weight="700" fill="#1e40af">&gt; 800 мВ</text>
+    <line x1="1100" y1="312" x2="1110" y2="312" stroke="#334155" stroke-width="1.4"/>
+
+    <!-- Контакты SWD на правом нижнем краю МК -->
+    <rect x="778" y="366" width="10" height="10" rx="2" fill="#0f766e"/>
+    <text x="768" y="375" text-anchor="end" class="small mono" font-weight="700" fill="#0f766e">PA13 SWDIO</text>
+
+    <rect x="778" y="388" width="10" height="10" rx="2" fill="#0f766e"/>
+    <text x="768" y="397" text-anchor="end" class="small mono" font-weight="700" fill="#0f766e">PA14 SWCLK</text>
+
+    <rect x="778" y="410" width="10" height="10" rx="2" fill="#475569"/>
+    <text x="768" y="419" text-anchor="end" class="small mono" font-weight="700" fill="#334155">NRST / GND</text>
+
+    <!-- Линии SWD к ST-Link -->
+    <line x1="788" y1="371" x2="836" y2="371" stroke="#0f766e" stroke-width="1.8"/>
+    <line x1="788" y1="393" x2="836" y2="393" stroke="#0f766e" stroke-width="1.8"/>
+    <line x1="788" y1="415" x2="836" y2="415" stroke="#475569" stroke-width="1.6"/>
+
+    <!-- Блок ST-Link и ПК -->
+    <rect x="836" y="354" width="114" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="893" y="380" text-anchor="middle" class="card-title" fill="#115e59">ST-Link</text>
+    <text x="893" y="398" text-anchor="middle" class="small mono" fill="#0f766e">SWD (1,8 МГц)</text>
+    <text x="893" y="416" text-anchor="middle" class="small" fill="#134e4a">прошивка и</text>
+    <text x="893" y="431" text-anchor="middle" class="small" fill="#134e4a">чтение RAM</text>
+
+    <line x1="950" y1="399" x2="974" y2="399" stroke="#475569" stroke-width="1.8" marker-end="url(#sch-arr-slate)" marker-start="url(#sch-arr-slate)"/>
+
+    <rect x="978" y="354" width="154" height="90" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+    <text x="1055" y="376" text-anchor="middle" class="card-title" fill="#0f172a">ПК (USB)</text>
+    <text x="1055" y="396" text-anchor="middle" class="small mono" fill="#1e293b">CubeProgrammer</text>
+    <text x="1055" y="413" text-anchor="middle" class="small mono" fill="#1e293b">CubeMonitor</text>
+    <text x="1055" y="431" text-anchor="middle" class="small" fill="#475569">файл LB2.elf</text>
+
+    <text x="984" y="464" text-anchor="middle" class="small" fill="#475569">PA13/PA14 в SWD · не-Discovery: сверить PD12–PD15</text>
+  </g>
+
+  <!-- ШАГ 3: Основной источник сигнала – потенциометр 10 кОм на PA0 -->
+  <g id="sch-stage-3" data-stage="3" data-stage-title="Потенциометр 10 кОм на PA0" role="group" aria-label="Шаг 3 – Подключение потенциометра 10 кОм между 3,3 В и GND с движком на PA0">
+    <!-- Шина +3,3 В к потенциометру -->
+    <polyline points="398,166 86,166 86,188" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="208" y="159" text-anchor="middle" class="label mono" fill="#b91c1c">+3,3 В (от платы)</text>
+
+    <!-- Корпус потенциометра (резистор IEC) -->
+    <rect x="72" y="188" width="28" height="88" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="64" y="236" text-anchor="end" class="small mono" font-weight="700" fill="#0f172a">10 кОм</text>
+
+    <!-- Стрелка движка и линия сигнала к PA0 -->
+    <line x1="120" y1="232" x2="104" y2="232" stroke="#059669" stroke-width="2.2" marker-end="url(#sch-arr-emerald)"/>
+    <line x1="120" y1="232" x2="394" y2="232" stroke="#059669" stroke-width="2.4" marker-end="url(#sch-arr-emerald)"/>
+    <text x="202" y="224" text-anchor="middle" class="label mono" fill="#065f46">U_PA0 (движок → PA0)</text>
+
+    <!-- Общая земля GND -->
+    <polyline points="86,276 86,396 398,396" fill="none" stroke="#334155" stroke-width="2.2"/>
+    <circle cx="86" cy="396" r="3.5" fill="#334155"/>
+    <line x1="74" y1="406" x2="98" y2="406" stroke="#334155" stroke-width="2"/>
+    <line x1="78" y1="411" x2="94" y2="411" stroke="#334155" stroke-width="1.6"/>
+    <line x1="82" y1="416" x2="90" y2="416" stroke="#334155" stroke-width="1.3"/>
+    <text x="236" y="413" text-anchor="middle" class="label" fill="#1e293b">Общий GND платы и источника (обязательно)</text>
+
+    <!-- Карточка параметров потенциометра -->
+    <rect x="122" y="248" width="234" height="96" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+    <text x="134" y="268" class="card-title" fill="#065f46">Потенциометр 10 кОм</text>
+    <text x="134" y="286" class="small" fill="#064e3b">Основной способ проверки ЛБ2</text>
+    <text x="134" y="304" class="small mono" fill="#065f46">R_ист,max = 10 кОм / 4 = 2,5 кОм</text>
+    <text x="134" y="320" class="small" fill="#064e3b">Выборка 84 такта (4,0 мкс) достаточна</text>
+    <text x="134" y="335" class="small" fill="#064e3b">для заряда входной ёмкости ADC1</text>
+  </g>
+
+  <!-- ШАГ 4: Диапазон PA0 и конфликт встроенной кнопки USER (B1) -->
+  <g id="sch-stage-4" data-stage="4" data-stage-title="Ограничения PA0 и конфликт кнопки USER" role="group" aria-label="Шаг 4 – Запрет превышения VREF+ на PA0 и конфликт встроенной кнопки USER">
+    <!-- Предупреждение о диапазоне PA0 -->
+    <rect x="28" y="88" width="356" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="42" y="108" class="card-title" fill="#991b1b">[!] Диапазон PA0: строго 0…VREF+ (0…3,3 В)</text>
+    <text x="42" y="127" class="small" fill="#7f1d1d">В аналоговом режиме вход НЕ 5 В-толерантен (DS8626)</text>
+    <line x1="362" y1="140" x2="362" y2="225" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sch-arr-red)"/>
+
+    <!-- Ответвление от линии PA0 к встроенной цепи кнопки USER -->
+    <circle cx="390" cy="232" r="4" fill="#d97706"/>
+    <polyline points="390,232 390,516 408,516" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+
+    <!-- Карточка конфликта кнопки USER -->
+    <rect x="408" y="454" width="370" height="148" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="422" y="476" class="card-title" fill="#92400e">[!] Конфликт кнопки USER (B1) на PA0</text>
+    <text x="422" y="497" class="small" fill="#78350f">На STM32F4DISCOVERY (UM1472) кнопка B1</text>
+    <text x="422" y="513" class="small" fill="#78350f">аппаратно соединена с тем же выводом PA0.</text>
+    <text x="422" y="534" class="label" fill="#b45309">• НЕ нажимайте USER во время опыта</text>
+    <text x="422" y="553" class="small" fill="#78350f">• Сверьте схему вашей ревизии платы:</text>
+    <text x="422" y="569" class="small" fill="#78350f">  встроенный pull-down кнопки нагружает</text>
+    <text x="422" y="585" class="small" fill="#78350f">  движок потенциометра.</text>
+
+    <!-- Мини-схема кнопки справа в карточке -->
+    <rect x="668" y="486" width="98" height="102" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.1"/>
+    <text x="717" y="502" text-anchor="middle" class="small mono" font-weight="700" fill="#92400e">Цепь B1</text>
+    <text x="695" y="517" text-anchor="middle" class="small mono" fill="#b91c1c">VDD</text>
+    <line x1="695" y1="521" x2="695" y2="531" stroke="#b91c1c" stroke-width="1.5"/>
+    <line x1="695" y1="531" x2="703" y2="545" stroke="#d97706" stroke-width="1.8"/>
+    <circle cx="695" cy="547" r="2.5" fill="#d97706"/>
+    <line x1="695" y1="547" x2="736" y2="547" stroke="#d97706" stroke-width="1.5"/>
+    <text x="740" y="551" class="small mono" font-weight="700" fill="#065f46">PA0</text>
+    <line x1="695" y1="547" x2="695" y2="556" stroke="#475569" stroke-width="1.4"/>
+    <rect x="690" y="556" width="10" height="18" rx="1.5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+    <line x1="695" y1="574" x2="695" y2="581" stroke="#475569" stroke-width="1.4"/>
+    <line x1="687" y1="581" x2="703" y2="581" stroke="#475569" stroke-width="1.6"/>
+  </g>
+
+  <!-- ШАГ 5: Опциональный внешний модуль Voltage Sensor (только с оговоркой) -->
+  <g id="sch-stage-5" data-stage="5" data-stage-title="Внешний модуль Voltage Sensor (с оговоркой)" role="group" aria-label="Шаг 5 – Опциональный внешний модуль Voltage Sensor только после проверки коэффициента деления и выхода мультиметром">
+    <!-- Пунктирная альтернативная линия к PA0 и к GND -->
+    <polyline points="374,434 374,238" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sch-arr-violet)"/>
+    <line x1="86" y1="434" x2="86" y2="418" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- Карточка модуля Voltage Sensor -->
+    <rect x="28" y="434" width="356" height="168" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="42" y="456" class="card-title" fill="#5b21b6">Опционально: Voltage Sensor (с оговоркой)</text>
+
+    <!-- Схема делителя слева -->
+    <rect x="40" y="468" width="76" height="120" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.1"/>
+    <text x="78" y="483" text-anchor="middle" class="small mono" font-weight="700" fill="#5b21b6">U_вх</text>
+    <line x1="78" y1="487" x2="78" y2="496" stroke="#5b21b6" stroke-width="1.5"/>
+    <rect x="70" y="496" width="16" height="24" rx="2" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="56" y="512" text-anchor="middle" font-size="9.5" fill="#5b21b6">Rв</text>
+    <line x1="78" y1="520" x2="78" y2="538" stroke="#5b21b6" stroke-width="1.5"/>
+    <circle cx="78" cy="529" r="2.8" fill="#7c3aed"/>
+    <line x1="78" y1="529" x2="108" y2="529" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="98" y="524" text-anchor="middle" font-size="9" class="mono" fill="#5b21b6">PA0</text>
+    <rect x="70" y="538" width="16" height="24" rx="2" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="56" y="554" text-anchor="middle" font-size="9.5" fill="#5b21b6">Rн</text>
+    <line x1="78" y1="562" x2="78" y2="574" stroke="#334155" stroke-width="1.4"/>
+    <line x1="68" y1="574" x2="88" y2="574" stroke="#334155" stroke-width="1.6"/>
+    <text x="78" y="584" text-anchor="middle" font-size="9" class="mono" fill="#334155">GND</text>
+
+    <!-- Правила подключения справа -->
+    <text x="128" y="482" class="label" fill="#991b1b">• Не переносить +5 В без проверки!</text>
+    <text x="128" y="502" class="small" fill="#4c1d95">• Проверить схему, K и выход (≤ VREF+)</text>
+    <text x="128" y="517" class="small" fill="#4c1d95">  мультиметром; показать преподавателю</text>
+    <text x="128" y="537" class="small mono" font-weight="700" fill="#5b21b6">K = Rн / (Rв + Rн); U_вх = U_PA0 / K</text>
+    <text x="128" y="556" class="small" fill="#4c1d95">• При K=1/5: 1–4 В до делителя ↔</text>
+    <text x="128" y="572" class="small mono" font-weight="700" fill="#5b21b6">  200–800 мВ на PA0 (не смешивать!)</text>
+    <text x="128" y="591" class="small" fill="#6b21a8">  (подключать вместо потенциометра)</text>
+  </g>
+
+  <!-- ШАГ 6: Контрольные точки мультиметра и статус аппаратной проверки -->
+  <g id="sch-stage-6" data-stage="6" data-stage-title="Контрольные точки мультиметра и статус" role="group" aria-label="Шаг 6 – Контрольные точки мультиметра TP1 на PA0 и TP2 на VREF+, статус стенда">
+    <!-- Маркеры контрольных точек на схеме -->
+    <circle cx="322" cy="232" r="4" fill="#0d9488"/>
+    <rect x="298" y="182" width="48" height="22" rx="11" fill="#0d9488"/>
+    <text x="322" y="197" text-anchor="middle" class="inv-badge mono">TP1</text>
+    <line x1="322" y1="204" x2="322" y2="228" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+    <circle cx="566" cy="194" r="3.5" fill="#0d9488"/>
+    <line x1="566" y1="194" x2="566" y2="206" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 2"/>
+    <rect x="542" y="206" width="48" height="20" rx="10" fill="#0d9488"/>
+    <text x="566" y="220" text-anchor="middle" class="inv-badge mono">TP2</text>
+
+    <!-- Карточка мультиметра -->
+    <rect x="796" y="486" width="336" height="116" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+    <text x="810" y="508" class="card-title" fill="#115e59">Стендовый контроль мультиметром</text>
+
+    <rect x="810" y="520" width="38" height="20" rx="10" fill="#0d9488"/>
+    <text x="829" y="534" text-anchor="middle" class="inv-badge mono">TP1</text>
+    <text x="856" y="534" class="small" fill="#134e4a"><tspan font-weight="700">U_PA0 – GND:</tspan> 0…3,3 В и сверка порогов</text>
+
+    <rect x="810" y="548" width="38" height="20" rx="10" fill="#0d9488"/>
+    <text x="829" y="562" text-anchor="middle" class="inv-badge mono">TP2</text>
+    <text x="856" y="562" class="small" fill="#134e4a"><tspan font-weight="700">VREF+ (~3,0–3,3 В):</tspan> ошибка Vприн/Vфакт − 1</text>
+
+    <text x="810" y="590" class="small" fill="#0f766e">Сверка сборки до питания · сравнение с voltage_mv</text>
+
+    <!-- Нижняя плашка статуса -->
+    <rect x="28" y="618" width="1104" height="34" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="580" y="639" text-anchor="middle" class="label" fill="#334155">Статус: проектная монтажная схема ЛБ2 – физическая сборка, прошивка STM32F407VG и замеры в CubeMonitor ещё не выполнялись.</text>
+  </g>
+</svg>

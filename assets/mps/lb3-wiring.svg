@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img" aria-labelledby="title" font-family="system-ui, sans-serif" font-size="18" fill="#183631">
+  <title id="title">Внешние подключения для ЛР3 на STM32F4DISCOVERY</title>
+  <rect x="390" y="26" width="228" height="349" rx="8" fill="#d5ebe4" stroke="#529084" stroke-width="2"/>
+  <text x="504" y="54" text-anchor="middle" font-weight="700">STM32F4DISCOVERY</text>
+  <g data-stage="1" stroke-width="3" fill="none">
+    <path d="M213 102H390" stroke="#aa584c"/>
+    <path d="M213 144H390" stroke="#2c7970"/>
+    <path d="M213 187H348V349H390" stroke="#526269"/>
+    <rect x="28" y="73" width="185" height="137" rx="8" fill="#f7fcfa" stroke="#529084" stroke-width="2"/>
+    <g fill="#183631"><text x="42" y="102" font-weight="700">ИК-датчик</text><text x="166" y="108">VCC</text><text x="170" y="150">OUT</text><text x="163" y="193">GND</text>
+    <text x="405" y="108">3V</text><text x="405" y="150">PA0 / ADC1_IN0</text><text x="405" y="355">GND</text></g>
+  </g>
+  <g data-stage="2" stroke-width="3" fill="none">
+    <path d="M390 228H171M155 225L124 208M117 228H87V270H348" stroke="#526269"/>
+    <path d="M171 228H161" stroke="#2c7970"/>
+    <circle cx="158" cy="228" r="3" fill="#f7fcfa" stroke="#526269"/><circle cx="120" cy="228" r="3" fill="#f7fcfa" stroke="#526269"/>
+    <circle cx="348" cy="270" r="4" fill="#526269"/>
+    <g fill="#183631"><text x="405" y="234">PB0 / Pull-up</text><text x="32" y="252">Кнопка</text></g>
+  </g>
+  <g data-stage="3">
+    <rect x="28" y="302" width="185" height="64" rx="7" fill="#faecd0" stroke="#ad7a34"/>
+    <path d="M213 319H279V298H390" fill="none" stroke="#2c7970" stroke-width="3"/>
+    <path d="M213 349H348" fill="none" stroke="#526269" stroke-width="3"/><circle cx="348" cy="349" r="4" fill="#526269"/>
+    <text x="40" y="326" font-weight="700">Модуль зуммера</text><text x="194" y="325">+</text><text x="194" y="355">−</text><text x="405" y="304">PB1 / выход</text>
+    <text x="320" y="399" text-anchor="middle" font-size="16">Для PB1 используй совместимый вход управления 3 В</text>
+  </g>
+  <g data-stage="4">
+    <rect x="405" y="170" width="198" height="34" rx="5" fill="#f7fcfa" stroke="#6e9a8f"/>
+    <text x="504" y="193" text-anchor="middle">PD12–PD15 · LED</text>
+    <path d="M517 375V390H615" fill="none" stroke="#2c7970" stroke-width="2.5"/>
+    <text x="610" y="370" text-anchor="end" font-size="15">CN1 · ST-LINK</text>
+  </g>
+</svg>

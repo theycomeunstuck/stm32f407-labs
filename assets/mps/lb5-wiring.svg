@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" width="640" height="490" role="img" aria-labelledby="lb5-wiring-title">
+  <title id="lb5-wiring-title">Схема подключения потенциометра, двух кнопок и светодиодов к STM32F407G-DISC1 в ЛР5</title>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .board { fill: #ffffff; stroke: #1e293b; stroke-width: 2.5; }
+      .board-hdr { fill: #0f172a; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2.2; }
+      .box-pot { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.2; }
+      .box-btn { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 2.2; }
+      .box-led { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.6; }
+      .warn-bg { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 4 3; }
+      .t-title { font: 700 19px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .t-sub { font: 600 15px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #cbd5e1; }
+      .t-pin { font: 700 16px 'Consolas', 'JetBrains Mono', monospace; fill: #0f172a; }
+      .t-pin-muted { font: 700 15px 'Consolas', 'JetBrains Mono', monospace; fill: #991b1b; }
+      .t-lbl { font: 700 17px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .t-note { font: 600 15px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #334155; }
+      .t-wire { font: 700 16px 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .pin-dot { stroke: #0f172a; stroke-width: 2; }
+      .w-pwr { fill: none; stroke: #dc2626; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+      .w-gnd { fill: none; stroke: #334155; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+      .w-adc { fill: none; stroke: #2563eb; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+      .w-btn1 { fill: none; stroke: #7c3aed; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+      .w-btn2 { fill: none; stroke: #0f766e; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Чистая подложка без краевых подсказок -->
+  <rect class="bg" x="8" y="8" width="624" height="474" rx="14"/>
+
+  <!-- STAGE 1: Базовая плата STM32F407G-DISC1, разъёмы P1/P2, запретные PA0 и 5V -->
+  <g data-stage="1">
+    <rect class="board" x="200" y="64" width="240" height="404" rx="12"/>
+    <path class="board-hdr" d="M200 76 a12 12 0 0 1 12 -12 h216 a12 12 0 0 1 12 12 v44 h-240 z"/>
+    <text class="t-title" x="320" y="92" text-anchor="middle">STM32F407G-DISC1</text>
+    <text class="t-sub" x="320" y="112" text-anchor="middle">HSE 8 МГц · SWD PA13/14</text>
+
+    <!-- Заголовки разъёмов P1 / P2 -->
+    <text class="t-note" x="216" y="140">P1</text>
+    <text class="t-note" x="424" y="140" text-anchor="end">P2</text>
+
+    <!-- Контакты P1 (левая сторона) -->
+    <circle class="pin-dot" cx="200" cy="162" r="5" fill="#2563eb"/>
+    <text class="t-pin" x="214" y="168">PA1 (11)</text>
+
+    <!-- PA0/B1 – предупреждение внутри платы -->
+    <rect class="warn-bg" x="210" y="182" width="112" height="28" rx="6"/>
+    <text class="t-pin-muted" x="266" y="201" text-anchor="middle">PA0/B1 ✕</text>
+
+    <circle class="pin-dot" cx="200" cy="234" r="5" fill="#0f766e"/>
+    <text class="t-pin" x="214" y="240">PB1 (21)</text>
+
+    <circle class="pin-dot" cx="200" cy="284" r="5" fill="#7c3aed"/>
+    <text class="t-pin" x="214" y="290">PB0 (22)</text>
+
+    <circle class="pin-dot" cx="200" cy="328" r="5" fill="#334155"/>
+    <text class="t-pin" x="214" y="334">GND (23)</text>
+
+    <!-- Контакты P2 (правая сторона) -->
+    <rect class="warn-bg" x="344" y="146" width="88" height="28" rx="6"/>
+    <text class="t-pin-muted" x="388" y="165" text-anchor="middle">5V (3) ✕</text>
+
+    <circle class="pin-dot" cx="440" cy="202" r="5" fill="#dc2626"/>
+    <text class="t-pin" x="426" y="208" text-anchor="end">3V (5)</text>
+
+    <circle class="pin-dot" cx="440" cy="284" r="5" fill="#334155"/>
+    <text class="t-pin" x="426" y="290" text-anchor="end">GND (1)</text>
+  </g>
+
+  <!-- STAGE 2: Питание потенциометра (только 3V и GND, общая опора VREF+) -->
+  <g data-stage="2">
+    <rect class="box-pot" x="488" y="176" width="128" height="134" rx="10"/>
+    <text class="t-lbl" x="552" y="206" text-anchor="middle">Потенц.</text>
+    <text class="t-note" x="552" y="228" text-anchor="middle">10 кОм</text>
+    <text class="t-note" x="552" y="254" text-anchor="middle">3V ≈ VREF+</text>
+    <text class="t-note" x="552" y="276" text-anchor="middle">(~2,9–3,0 В)</text>
+    <text class="t-note" x="552" y="298" text-anchor="middle">не 5V!</text>
+
+    <!-- Провод 3V -->
+    <path class="w-pwr" d="M445 202 H488"/>
+    <circle cx="488" cy="202" r="4.5" fill="#dc2626"/>
+    <text class="t-wire" x="466" y="192" text-anchor="middle" fill="#dc2626">3V</text>
+
+    <!-- Провод GND потенциометра -->
+    <path class="w-gnd" d="M445 284 H488"/>
+    <circle cx="488" cy="284" r="4.5" fill="#334155"/>
+    <text class="t-wire" x="466" y="274" text-anchor="middle" fill="#334155">GND</text>
+  </g>
+
+  <!-- STAGE 3: Сигнал движка потенциометра -> PA1 (ADC1_IN1) -->
+  <g data-stage="3">
+    <path class="w-adc" d="M552 176 V38 H164 V162 H195"/>
+    <circle cx="552" cy="176" r="4.5" fill="#2563eb"/>
+    <rect x="234" y="22" width="224" height="30" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text class="t-wire" x="346" y="43" text-anchor="middle" fill="#1d4ed8">Движок → PA1 (ADC1_IN1)</text>
+  </g>
+
+  <!-- STAGE 4: Две внешние кнопки START/RESET (PB0) и MODE (PB1) к GND -->
+  <g data-stage="4">
+    <!-- Кнопка MODE -> PB1 -->
+    <rect class="box-btn" x="30" y="208" width="134" height="50" rx="9" style="fill:#f0fdfa; stroke:#0f766e;"/>
+    <text class="t-lbl" x="97" y="230" text-anchor="middle">MODE</text>
+    <text class="t-note" x="97" y="249" text-anchor="middle">Pull-up, LOW</text>
+    <path class="w-btn2" d="M164 234 H195"/>
+
+    <!-- Кнопка START/RESET -> PB0 -->
+    <rect class="box-btn" x="30" y="268" width="134" height="50" rx="9"/>
+    <text class="t-lbl" x="97" y="290" text-anchor="middle">START/RESET</text>
+    <text class="t-note" x="97" y="309" text-anchor="middle">Pull-up, LOW</text>
+    <path class="w-btn1" d="M164 284 H195"/>
+
+    <!-- Общая земля кнопок -> GND P1-23 -->
+    <path class="w-gnd" d="M30 234 H20 V328 H195"/>
+    <path class="w-gnd" d="M30 294 H20"/>
+    <circle cx="20" cy="294" r="3.5" fill="#334155"/>
+    <text class="t-wire" x="102" y="352" text-anchor="middle" fill="#334155">Общий GND кнопок</text>
+  </g>
+
+  <!-- STAGE 5: Встроенные светодиоды PD12–PD15 -->
+  <g data-stage="5">
+    <rect class="box-led" x="212" y="346" width="216" height="112" rx="9"/>
+
+    <circle cx="230" cy="368" r="7" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+    <text class="t-pin" x="246" y="374">PD12 LD4 – ШИМ</text>
+
+    <circle cx="230" cy="394" r="7" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/>
+    <text class="t-pin" x="246" y="400">PD13 LD3 – SP</text>
+
+    <circle cx="230" cy="420" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+    <text class="t-pin" x="246" y="426">PD14 LD5 – Kp</text>
+
+    <circle cx="230" cy="446" r="7" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text class="t-pin" x="246" y="452">PD15 LD6 – Ki</text>
+  </g>
+</svg>

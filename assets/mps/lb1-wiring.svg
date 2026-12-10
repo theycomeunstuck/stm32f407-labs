@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img" aria-labelledby="title" font-family="system-ui, sans-serif" font-size="17" fill="#183631">
+  <title id="title">Подключения STM32F4DISCOVERY для ЛБ1</title>
+  <rect x="16" y="78" width="608" height="285" rx="12" fill="#f7fcfa" stroke="#6e9a8f" stroke-width="2"/>
+  <text x="211" y="106" font-weight="700">STM32F4DISCOVERY</text>
+  <g data-stage="1">
+    <rect x="40" y="18" width="136" height="40" rx="6" fill="#e2f0eb" stroke="#529084"/>
+    <text x="108" y="44" text-anchor="middle">ПК и USB</text>
+    <path d="M108 58V123" stroke="#246b64" stroke-width="3"/>
+    <rect x="35" y="123" width="147" height="62" rx="6" fill="#e2f0eb" stroke="#529084"/>
+    <text x="108" y="148" text-anchor="middle">CN1 / ST-LINK<tspan x="108" dy="22" font-size="15">питание и SWD</tspan></text>
+    <rect x="211" y="121" width="191" height="216" rx="6" fill="#d5ebe4" stroke="#529084" stroke-width="2"/>
+    <path d="M182 153H211" stroke="#246b64" stroke-width="3"/>
+    <text x="305" y="153" text-anchor="middle" font-weight="700">STM32F407VG<tspan x="305" dy="26" font-size="16" font-weight="400">SWDIO PA13</tspan><tspan x="305" dy="21" font-size="16" font-weight="400">SWCLK PA14</tspan></text>
+  </g>
+  <g data-stage="2" stroke="#246b64" stroke-width="2.5">
+    <path d="M120 239V265H211" fill="none"/>
+    <path d="M92 235L111 223M116 235H120V239M55 235H88" fill="none"/>
+    <circle cx="90" cy="235" r="3" fill="#f7fcfa"/><circle cx="114" cy="235" r="3" fill="#f7fcfa"/>
+    <g stroke="none"><text x="43" y="218">3,3 В</text><text x="92" y="292">B1 USER</text><text x="222" y="270" font-weight="700">PA0</text><text x="251" y="302" font-size="15">GPIO Pull-down</text></g>
+  </g>
+  <g data-stage="3">
+    <path d="M402 179H466M402 221H466M402 263H466M402 305H466" fill="none" stroke="#246b64" stroke-width="2.5"/>
+    <text x="415" y="172" font-size="15">PD12</text><text x="415" y="214" font-size="15">PD13</text><text x="415" y="256" font-size="15">PD14</text><text x="415" y="298" font-size="15">PD15</text>
+    <rect x="466" y="162" width="141" height="34" rx="5" fill="#d9efe1" stroke="#4e9673"/><text x="476" y="184">LD4 зелёный</text>
+    <rect x="466" y="204" width="141" height="34" rx="5" fill="#faecd0" stroke="#ad7a34"/><text x="476" y="226">LD3 оранжевый</text>
+    <rect x="466" y="246" width="141" height="34" rx="5" fill="#fae3e1" stroke="#af6868"/><text x="476" y="268">LD5 красный</text>
+    <rect x="466" y="288" width="141" height="34" rx="5" fill="#deeaf9" stroke="#6289b1"/><text x="476" y="310">LD6 синий</text>
+    <text x="320" y="391" text-anchor="middle">B1 и светодиоды уже подключены дорожками платы</text>
+  </g>
+</svg>

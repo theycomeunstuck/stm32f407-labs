@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title" font-family="system-ui, sans-serif" font-size="18" fill="#183631">
+  <title id="title">Логика линейного индикатора в варианте 2</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#246b64"/></marker></defs>
+  <rect x="12" y="11" width="616" height="298" rx="11" fill="#f7fcfa" stroke="#6e9a8f"/>
+  <g data-stage="1" text-anchor="middle">
+    <rect x="45" y="31" width="550" height="52" rx="6" fill="#e2f0eb" stroke="#529084"/>
+    <text x="320" y="54">TIM6 · 1 мс → чтение PA0 → фильтр 20 мс<tspan x="320" dy="21" font-size="15">Зафиксируй моменты устойчивого нажатия и отпускания</tspan></text>
+  </g>
+  <g data-stage="2" text-anchor="middle">
+    <path d="M320 83V110M320 110H169V129M320 110H471V129" fill="none" stroke="#246b64" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="45" y="132" width="247" height="63" rx="6" fill="#d9efe1" stroke="#4e9673"/>
+    <rect x="348" y="132" width="247" height="63" rx="6" fill="#deeaf9" stroke="#6289b1"/>
+    <text x="169" y="158">До 500 мс включительно<tspan x="169" dy="23" font-size="16">Добавь деление</tspan></text>
+    <text x="471" y="158">Дольше 500 мс<tspan x="471" dy="23" font-size="16">Убери деление</tspan></text>
+  </g>
+  <g data-stage="3" text-anchor="middle">
+    <path d="M169 195V218H320M471 195V218H320V242" fill="none" stroke="#246b64" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="95" y="246" width="450" height="47" rx="6" fill="#faecd0" stroke="#ad7a34"/>
+    <text x="320" y="266">Попытка 3 → 4 или 0 → −1<tspan x="320" dy="20" font-size="16">Все LED мигают 1 с, затем уровень 0</tspan></text>
+  </g>
+</svg>
