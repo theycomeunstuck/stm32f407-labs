@@ -278,3 +278,24 @@
   .mps-interactive .mps-caption li { visibility: visible; }
   .mps-draw-nav, .mps-code-actions { display: none !important; }
 }
+
+/* Subject-specific accents (Инфобез / Объекты) */
+.mps-intro.subject-infobez { border-top-color: #4f46e5; }
+.mps-intro.subject-objekty { border-top-color: #d97706; }
+.mps-plan-card.prio-done { border-left-color: #16a34a; opacity: .82; }
+.mps-plan-card.prio-done .mps-pill { background: var(--goodsoft); color: var(--good); }
+.badge-done {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  vertical-align: middle;
+  background: var(--goodsoft);
+  color: var(--good);
+  border: 1px solid var(--good);
+}
+.toc .badge-done { align-self: center; white-space: nowrap; flex-shrink: 0; font-size: 11px; padding: 1px 6px; margin-left: 6px; }
+body[data-page="infobez"] .mps-work h2,
+body[data-page="objekty"] .mps-work h2 { scroll-margin-top: 72px; }

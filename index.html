@@ -10,9 +10,10 @@
 <script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-page="mps">
-<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="#rules">МПС · STM32</a><span class="grow"></span><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="index.html" aria-current="page">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
 <div class="layout">
 <aside class="side" id="side">
+  <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html">⚙️ Объекты</a><a href="index.html" aria-current="page">🔌 МПС – сборка</a></nav>
   <div class="side-h">На этой странице</div><nav class="toc"><a href="#rules">5 правил, чтобы ничего не сжечь и не застрять</a><a href="#lb1">ЛР1 – линейный индикатор (GPIO + TIM6)</a><a href="#lb2">ЛР2 – АЦП и пороги напряжения (ADC1 + TIM6)</a><a href="#lb3">ЛР3 – конвейер и сигнализация (3 таймера + ИК)</a><a href="#lb4">ЛР4 – управление яркостью через ШИМ (TIM4_CH1)</a><a href="#lb5">ЛР5 – программный ПИ-регулятор</a><a href="#refs">Документация ST</a></nav>
   
 </aside>
@@ -1558,6 +1559,60 @@ int main(void)
   <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb4_pinlab_close.png" alt="Крупно: где кнопка и Buzzer на чёрном PinLab" loading="lazy"></button><figcaption><b>Крупно: где кнопка и Buzzer на чёрном PinLab</b><div>Посмотри заранее: круглый Buzzer (2) и тактовые кнопки A/B (3) находятся прямо рядом с макеткой.</div></figcaption></figure>
   <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb3_schematic.png" alt="Принципиальная схема подключения ЛР3" loading="lazy"></button><figcaption><b>Принципиальная схема подключения ЛР3</b><div>Кнопка замыкает PB0 на GND (внутренний Pull-up в МК держит «1» пока не нажата), активный зуммер HA1 звучит от «1» на PB1.</div></figcaption></figure>
 </div>
+
+<h3>Подробный разбор сборки: ИК-датчик, PinLab / макетка и все 6 проводов</h3>
+<p>Кликни по любой схеме, чтобы открыть её на весь экран. Сначала посмотри контакты всех трёх модулей, затем подключи провода строго по номерам <b>① → ② → ③ → ④ → ⑤ → ⑥</b> при выдернутом USB.</p>
+
+<div class="mps-gallery">
+  <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb3_modules_howto.png" alt="Как устроены ИК-датчик, кнопка сброса и зуммер (PinLab и белая макетка)" loading="lazy"></button><figcaption><b>Как устроены ИК-датчик, кнопка сброса и зуммер (PinLab и белая макетка)</b><div>У ИК-датчика читай подписи VCC/GND/OUT на самой платке (VCC строго в 3V!). Справа – как подключить кнопку и Buzzer с PinLab или собрать на белой макетке через канавку.</div></figcaption></figure>
+  <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb3_wiring_step_by_step.png" alt="Сборка ЛР3 провод за проводом (все 6 проводов)" loading="lazy"></button><figcaption><b>Сборка ЛР3 провод за проводом (все 6 проводов)</b><div>Пронумерованная схема: синий ИК-датчик (①②③) + кнопка сброса PB0 (④) + зуммер PB1 (⑤) + общий GND прямо под PB1 (⑥). Пин 5V не трогаем!</div></figcaption></figure>
+</div>
+
+<div class="box remember"><div class="box-h"><span aria-hidden="true">📌</span> Как найти нужные пины на Discovery (USB сверху, белые подписи на плате)</div>
+  <ul>
+    <li><b>Правая гребёнка P2 (для ИК-датчика):</b> 1-й ряд сверху – <code>GND</code>; 2-й ряд <code>5V</code> <b>ПРОПУСКАЕМ!</b>; 3-й ряд сверху (сразу под 5V) – <code>3V</code>.</li>
+    <li><b>Левая гребёнка P1 (сигнал ИК, кнопка и зуммер):</b>
+      <ul>
+        <li>6-й ряд сверху, <b>внутренний</b> штырь (ближе к чипу) – <code>PA0</code> (не перепутай с внешним <code>PA1</code>!).</li>
+        <li>11-й ряд сверху (два пина прямо друг напротив друга!): <b>внешний</b> штырь – <code>PB1</code> (зуммер <code>+</code>), <b>внутренний</b> штырь – <code>PB0</code> (кнопка сброса).</li>
+        <li>12-й ряд сверху, <b>внешний</b> штырь (прямо под <code>PB1</code>!) – удобный <code>GND</code> для кнопки и зуммера.</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<h4>Пошаговая таблица всех 6 проводов (откуда → куда)</h4>
+<div class="tablewrap"><div class="tablewrap"><table>
+  <thead><tr><th>Провод</th><th>Откуда</th><th>Куда</th><th>Тип провода</th><th>Зачем и на что смотреть</th></tr></thead>
+  <tbody>
+    <tr><td><b>① Питание ИК</b></td><td>ИК-датчик пин <code>VCC</code></td><td>Discovery <code>3V</code> (справа P2, <b>3-й ряд под 5V!</b>)</td><td>мама–мама</td><td><b>Строго 3V!</b> Не 5V, иначе выход датчика выдаст 5 В на аналоговый <code>PA0</code>.</td></tr>
+    <tr><td><b>② Земля ИК</b></td><td>ИК-датчик пин <code>GND</code></td><td>Discovery <code>GND</code> (справа P2, 1-й ряд)</td><td>мама–мама</td><td>Земля датчика рядом с 3V. После подачи питания на датчике сразу загорится диод <code>PWR</code>.</td></tr>
+    <tr><td><b>③ Сигнал ИК</b></td><td>ИК-датчик пин <code>OUT</code></td><td>Discovery <code>PA0</code> (слева P1, 6-й ряд, <b>внутр.</b>)</td><td>мама–мама</td><td>Аналоговый вход АЦП. Без листа ~3900, с белым листом в 1,5 см падает &lt; 2000 → авария!</td></tr>
+    <tr><td><b>④ Кнопка сброса</b></td><td>PinLab кнопка <code>A</code> или <code>B</code> (контакт 1)</td><td>Discovery <code>PB0</code> (слева P1, 11-й ряд, <b>внутр.</b>)</td><td>папа–мама</td><td>На <code>PB0</code> включён <b>Pull-up</b>: нажатие замыкает <code>PB0</code> на <code>GND</code> и снимает аварию.</td></tr>
+    <tr><td><b>⑤ Зуммер (+)</b></td><td>PinLab круглый <code>Buzzer</code> вход <code>+</code></td><td>Discovery <code>PB1</code> (слева P1, 11-й ряд, <b>внешн.</b>)</td><td>папа–мама</td><td><code>PB1</code> стоит прямо напротив <code>PB0</code> с внешнего края! Не перепутай <code>PB0</code> и <code>PB1</code> местами.</td></tr>
+    <tr><td><b>⑥ Общий GND</b></td><td>PinLab гнездо <code>GND</code> (+ 2-й контакт кнопки и <code>−</code> зуммера)</td><td>Discovery <code>GND</code> (слева P1, 12-й ряд, прямо под <code>PB1</code>)</td><td>папа–мама</td><td>Без общей земли кнопка не замкнёт <code>PB0</code> на ноль, а зуммер не запищит.</td></tr>
+  </tbody>
+</table></div></div>
+
+<details>
+  <summary>Если собираешь кнопку и зуммер отдельно на белой макетке («хлебе»)</summary>
+  <ol>
+    <li><b>Тактовая кнопка (4 ножки):</b> поставь её <b>поперёк центральной канавки</b> макетки. Ножку с одной стороны канавки соедини с <code>PB0</code> (внутр. ряд P1), ножку с противоположной стороны канавки – с общей синей шиной <code>GND</code> (или одной общей строкой-разветвителем <code>GND</code>).</li>
+    <li><b>Активный зуммер:</b> воткни его 2 ножки в <b>2 разные строки</b> макетки! Длинную ножку (<code>+</code>) соедини с <code>PB1</code> (внешн. ряд P1), короткую (<code>−</code>) – с той же общей шиной <code>GND</code>. (Если молчит – просто переверни полярность.)</li>
+    <li><b>Земля на Discovery:</b> из общей шины <code>GND</code> макетки кинь один чёрный провод на <code>GND</code> Discovery (прямо под <code>PB1</code>).</li>
+  </ol>
+</details>
+
+<div class="box fix"><div class="box-h"><span aria-hidden="true">🛠️</span> Чек-лист за 20 секунд ДО подачи питания + калибровка 1,5 см</div>
+  <ol>
+    <li><b>ИК-датчик точно на 3V:</b> проверь глазами – красный провод сидит в <b>3-м ряду P2 (<code>3V</code>)</b>, а 2-й ряд (<code>5V</code>) пустой!</li>
+    <li><b>Не перепутаны <code>PB0</code> и <code>PB1</code>:</b> <code>PB0</code> (кнопка) – <b>внутренний</b> штырь ближе к чипу, <code>PB1</code> (зуммер) – <b>внешний</b> напротив него, <code>GND</code> – прямо под <code>PB1</code>.</li>
+    <li><b>Включай USB в CN1:</b> на синем ИК-датчике должен гореть диод <code>PWR</code>, а 4 LED на Discovery сразу побегут по кругу (5 Гц). Синюю кнопку <b>B1</b> на Discovery не нажимай!</li>
+    <li><b>Калибровка винта на ~1,5 см:</b> поднеси белый лист бумаги на ~1,5 см к диодам ИК-датчика и аккуратно крути синий винт отвёрткой, пока не загорится диод <code>OUT</code> (а при отведении листа на 3 см – погаснет). Разверни датчик от окна, чтобы не слепило солнце.</li>
+  </ol>
+</div>
+
+<h4>Интерактивная пошаговая схема (краткая версия)</h4>
 
 <figure class="mps-figure" data-mps-figure><div id="mps-svg-4-drawing" class="mps-drawing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img" aria-labelledby="mps-svg-4-title" font-family="system-ui, sans-serif" font-size="18" fill="#183631">
   <title id="mps-svg-4-title">Внешние подключения для ЛР3 на STM32F4DISCOVERY</title>
