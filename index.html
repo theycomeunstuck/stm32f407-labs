@@ -948,7 +948,20 @@ if (!app_have_last_tick || now_ms != app_last_tick_ms) {
 <p>Кликни по любой схеме, чтобы открыть её на весь экран. На чёрном стенде <b>PinLab</b> потенциометр уже впаян (крутилка в правом нижнем углу), а его <b>3 дырки</b> выведены в чёрную колодку прямо под белой макеткой – между <code>Buzzer −</code> и кнопкой <code>A</code> (под белым значком резистора со стрелкой)!</p>
 
 <div class="mps-gallery single">
+  <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_real_bench_traced.png" alt="Живая рабочая сборка ЛР2 с разметкой каждого узла (синий датчик + шины «+»/«−» + PinLab)" loading="lazy"></button><figcaption><b>Живая рабочая сборка ЛР2 с разметкой каждого узла (синий датчик + шины «+»/«−» + PinLab)</b><div>Кликни для увеличения! Боковые вертикальные шины «+» (красная = +5V) и «−» (синяя = общая земля GND) на правом краю белой макетки работают как обычные тройники. Синий Voltage Sensor (как маленькое реле с 2 винтами снизу и 3 штырьками сверху) делит 0…5 В со средней дырки потенциометра на 5 и отдаёт безопасные 0…1 В с пина S в PA0!</div></figcaption></figure>
+</div>
+
+<div class="mps-gallery single">
   <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_pinlab_exact_holes.png" alt="Точная карта 3 дырок встроенного потенциометра на реальном PinLab (ЛР2)" loading="lazy"></button><figcaption><b>Точная карта 3 дырок встроенного потенциометра на реальном PinLab (ЛР2)</b><div>① Левая дырка (сразу правее Buzzer −) → GND · ② СРЕДНЯЯ дырка (прямо под стрелкой!) → движок (в PA0 при 3V или в клемму VCC Voltage Sensor) · ③ Правая дырка → 3V (без датчика) или 5V (с датчиком 1:5). Гнёзда +3.3 и GND на PinLab НЕ трогай!</div></figcaption></figure>
+</div>
+
+<div class="box analogy"><div class="box-h"><span aria-hidden="true">🧠</span> Почему на реальном стенде используют боковые шины «+» и «−» макетки (как тройники)</div>
+  <p>На Discovery всего пара пинов <code>GND</code>, а подключить к земле надо сразу <b>4 места</b> (Discovery, край потенциометра, винтовую клемму <code>GND</code> синего датчика и штырёк <code>−</code> датчика). Вдоль длинной <b>синей полосы «−»</b> на правом краю белой макетки все дырки соединены внутри вертикальной медной шиной – втыкаешь туда все чёрные провода в любые соседние дырки, и они становятся <b>одной общей землёй</b>! Точно так же вдоль <b>красной полосы «+»</b> сводятся <code>Discovery 5V</code> и второй край потенциометра.</p>
+  <p>А сам <b>синий модуль Voltage Sensor 1:5</b> (визуально похож на маленькое синее реле) устроен проще некуда: <b>внизу 2 винта</b> (вход 0…5 В: <code>VCC</code> ← со средней дырки потенциометра, <code>GND</code> ← с синей шины «−»), <b>вверху 3 штырька</b> (выход 0…1 В: <code>S</code> → в <code>PA0</code>, <code>−</code> → в <code>GND</code>, а средний <code>+</code> вообще никуда не подключён – оставь его пустым!).</p>
+</div>
+
+<div class="mps-gallery single">
+  <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_real_4leds_progress.png" alt="Реальные фото работы собранного стенда: 0 → 1 → 3 → все 4 LED при вращении ручки PinLab" loading="lazy"></button><figcaption><b>Реальные фото работы собранного стенда: 0 → 1 → 3 → все 4 LED при вращении ручки PinLab</b><div>Проверь себя глазами: в крайнем нижнем положении ручки все LED погашены, при плавном повороте по очереди добавляются зелёный (PD12), оранжевый (PD13), красный (PD14) и синий (PD15).</div></figcaption></figure>
 </div>
 
 <div class="mps-gallery">
@@ -1386,8 +1399,9 @@ void Error_Handler(void)
 }</code></pre></details>
 
 <h3>Настройка STM32CubeMonitor за 2 минуты</h3>
-<div class="mps-gallery single">
+<div class="mps-gallery">
   <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_cubemonitor.png" alt="Живой график STM32CubeMonitor для ЛР2 и 4 шага запуска" loading="lazy"></button><figcaption><b>Живой график STM32CubeMonitor для ЛР2 и 4 шага запуска</b><div>Останови Debug в CubeIDE → настрой myProbe_In/Out на ST-LINK SWD → загрузи Debug/*.elf в myVariables → Deploy → Dashboard → START.</div></figcaption></figure>
+  <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_real_cubemonitor_live.jpg" alt="Реальный снимок графика STM32CubeMonitor с аудиторного стенда" loading="lazy"></button><figcaption><b>Реальный снимок графика STM32CubeMonitor с аудиторного стенда</b><div>Розовая линия – напряжение до делителя 1:5 (2…4,6 В), оранжевая – напряжение на PA0 (0,4…0,92 В), прямоугольные ступеньки внизу – срабатывание светодиодов PD12–PD15.</div></figcaption></figure>
 </div>
 <ol>
   <li><b>Сначала останови отладку в CubeIDE</b> (красный квадрат Terminate), USB оставь подключённым!</li>
