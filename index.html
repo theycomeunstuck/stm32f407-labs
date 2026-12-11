@@ -944,8 +944,12 @@ if (!app_have_last_tick || now_ms != app_last_tick_ms) {
   <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_real_stand.png" alt="Реальный собранный стенд в аудитории" loading="lazy"></button><figcaption><b>Реальный собранный стенд в аудитории</b><div>Стенд PinLab (потенциометр) + синий модуль Voltage Sensor (винтовой клеммник на вход 0..5 В, 3 пина S/+/- на выход 0..1 В к PA0) + Discovery.</div></figcaption></figure>
 </div>
 
-<h3>Подробный разбор сборки: белая макетка («хлеб») и каждый провод</h3>
-<p>Кликни по любой схеме, чтобы открыть её на весь экран. Сначала разберись с дырками белой макетки, затем собери провода строго по номерам <b>① → ② → ③ → ④ → ⑤</b>.</p>
+<h3>Подробный разбор сборки: чёрный PinLab (потенциометр встроен!), макетка и каждый провод</h3>
+<p>Кликни по любой схеме, чтобы открыть её на весь экран. На чёрном стенде <b>PinLab</b> потенциометр уже впаян (крутилка в правом нижнем углу), а его <b>3 дырки</b> выведены в чёрную колодку прямо под белой макеткой – между <code>Buzzer −</code> и кнопкой <code>A</code> (под белым значком резистора со стрелкой)!</p>
+
+<div class="mps-gallery single">
+  <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_pinlab_exact_holes.png" alt="Точная карта 3 дырок встроенного потенциометра на реальном PinLab (ЛР2)" loading="lazy"></button><figcaption><b>Точная карта 3 дырок встроенного потенциометра на реальном PinLab (ЛР2)</b><div>① Левая дырка (сразу правее Buzzer −) → GND · ② СРЕДНЯЯ дырка (прямо под стрелкой!) → движок (в PA0 при 3V или в клемму VCC Voltage Sensor) · ③ Правая дырка → 3V (без датчика) или 5V (с датчиком 1:5). Гнёзда +3.3 и GND на PinLab НЕ трогай!</div></figcaption></figure>
+</div>
 
 <div class="mps-gallery">
   <figure class="shot mps-photo"><button type="button" class="zoom" title="Открыть крупно"><img src="assets/mps/img/lb2_breadboard_howto.png" alt="Как устроена белая макетка (breadboard) и 3 ножки потенциометра" loading="lazy"></button><figcaption><b>Как устроена белая макетка (breadboard) и 3 ножки потенциометра</b><div>5 дырок в одной строке (a–e) соединены внутри; канавка по центру – разрыв. Потенциометр втыкай строго поперёк строк (3 разные строки), чтобы не закоротить 5V на GND!</div></figcaption></figure>
