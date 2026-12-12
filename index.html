@@ -3717,7 +3717,7 @@ void assert_failed(uint8_t *file, uint32_t line)
 </article>
 <article class="mps-work"><h2 id="lb5">ЛР5 – программный ПИ-регулятор</h2>
 <p class="lab-aftercare-jump"><a href="#mps-lb5-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>ПИ-регулятор (пропорционально-интегральный) уменьшает ошибку между уставкой – желаемым значением – и выходом программной модели объекта. Коэффициент <b>Kp</b> задаёт реакцию на текущую ошибку, <b>Ki</b> – на её накопление со временем. Один потенциометр настраивает уставку и коэффициенты, две кнопки выбирают параметр и запускают опыт. Зелёный <b>LD4 (PD12)</b> показывает величину управления через ШИМ – долю времени, пока светодиод включён.</p>
-<div class="mps-files"><a href="assets/mps/lb5-app.c" download>Скачать app.c</a><a href="assets/mps/lb5-app.h" download>Скачать app.h</a></div>
+<div class="mps-files"><a href="#lb5-main">Копировать main.c ↓</a><a href="assets/mps/lb5-main.c" download>Скачать main.c</a></div>
 
 <h3>Интерактивная пошаговая сборка на фото стенда</h3>
 <p>Потенциометр, две кнопки PinLab и встроенные светодиоды Discovery. Каждый провод показан отдельно, с крупными фотографиями обоих контактов. Сигнал на PA1 подключается последним: после осмотра, замера движка и отключения Mini-USB.</p>
@@ -3846,7 +3846,7 @@ void assert_failed(uint8_t *file, uint32_t line)
   <li><b>Светодиоды и пуск</b> Зелёный LD4 (PD12) – ШИМ управления. LD3 / LD5 / LD6 – режимы уставка / Kp / Ki. Провода к ним не нужны. После окончательной проверки подключи CN1 ST-LINK.</li></ol><div class="mps-draw-nav" hidden>
           <button type="button" data-mps-move="-1">← Назад</button><span role="status"></span><button type="button" data-mps-move="1">Дальше →</button>
         </div><a href="assets/mps/lb5-wiring.svg" download>Скачать полную схему SVG</a></figcaption></figure>
-<p>Кнопки A и B выбраны здесь как START/RESET и MODE для удобства. В методичке конкретные GPIO не заданы; PA1, PB0, PB1 и диапазоны настройки согласованы с опубликованными ниже app.c / app.h.</p>
+<p>Кнопки A и B выбраны здесь как START/RESET и MODE для удобства. В методичке конкретные GPIO не заданы; PA1, PB0, PB1 и диапазоны настройки согласованы с готовым main.c ниже.</p>
 
 <h3>Настрой CubeMX</h3>
 <ol>
@@ -3994,7 +3994,765 @@ void assert_failed(uint8_t *file, uint32_t line)
         </div><a href="assets/mps/lb5-logic.svg" download>Скачать полную схему SVG</a></figcaption></figure>
 <p>В методичке задан TIM4 и объект первого порядка. Для реализации выбраны PA1, PB0, PB1, период расчёта 10 мс, постоянная времени объекта 0,40 с и коэффициент передачи 1. Диапазоны ручки в трёх режимах – 0–100 %, Kp 0–8 и Ki 0–20 с⁻¹.</p>
 
-<h3>Положи файлы и вставь код</h3>
+<h3 id="lb5-main">Готовый main.c для ЛР5</h3>
+<ol>
+  <li>В CubeMX выбери SysTick как Timebase Source. В Project Manager → Code Generator сними флажок <b>Generate peripheral initialization as a pair of .c/.h files per peripheral</b>. Сгенерируй проект с настройками ЛР5 выше, включая прерывание TIM6.</li>
+  <li>Открой код ниже и нажми <b>Копировать весь код</b>. В <code>Core/Src/main.c</code> выдели всё, вставь код и сохрани. При скачивании замени этот же файл содержимым <code>lb5-main.c</code>. В проекте должен остаться один файл с функцией <code>main()</code>.</li>
+  <li>Если переходишь со старого варианта, исключи из сборки прежний <code>app.c</code>. Проверь, что отдельные <code>adc.c</code> и <code>tim.c</code> не дублируют дескрипторы. Оставь сгенерированные HAL, <code>stm32f4xx_hal_msp.c</code> и <code>stm32f4xx_it.c</code>. В последнем обработчик <code>TIM6_DAC_IRQHandler</code> должен вызывать <code>HAL_TIM_IRQHandler(&amp;htim6)</code>.</li>
+  <li>Выполни Build Project → Debug As → STM32 C/C++ Application → Resume (F8). До старта горит оранжевый LED. Нажми A для запуска. После повторной генерации CubeMX снова вставь полный файл, так как генератор может его перезаписать.</li>
+</ol>
+<details class="mps-code mps-code-full"><summary><span class="mps-badge-full">ПОЛНЫЙ main.c</span> <span>ЛР5 – весь main.c с настройкой периферии и ПИ-регулятором</span></summary><div class="mps-code-actions"><button type="button" data-mps-copy="mps-code-9">Копировать весь код</button><span class="mps-copy-status" role="status"></span><a class="mps-code-dl" href="assets/mps/lb5-main.c" download>Скачать .c</a></div><pre tabindex="0"><code id="mps-code-9">/* ЛР5 – ПИ-регулятор, STM32F407VG, HSE 8 МГц, SysTick.
+ * Замени Core/Src/main.c после генерации проекта CubeMX.
+ * Требуются HAL, MSP и TIM6_DAC_IRQHandler из проекта ЛР5.
+ * Не компилируй одновременно с app.c или отдельными adc.c и tim.c.
+ */
+#include &quot;main.h&quot;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+#include &quot;stm32f4xx_hal.h&quot;
+
+/* --- Назначение выводов (STM32F407G-DISC1 / MB997) ------------------------- */
+#define APP_BTN_START_PORT      GPIOB
+#define APP_BTN_START_PIN       GPIO_PIN_0    /* P1 pin 22, Pull-up, к GND */
+#define APP_BTN_MODE_PORT       GPIOB
+#define APP_BTN_MODE_PIN        GPIO_PIN_1    /* P1 pin 21, Pull-up, к GND */
+
+#define APP_LED_PORT            GPIOD
+#define APP_LED_MODE_SP_PIN     GPIO_PIN_13   /* LD3 Orange – режим Setpoint */
+#define APP_LED_MODE_KP_PIN     GPIO_PIN_14   /* LD5 Red    – режим Kp       */
+#define APP_LED_MODE_KI_PIN     GPIO_PIN_15   /* LD6 Blue   – режим Ki       */
+/* PD12 (LD4 Green) управляется аппаратно каналом TIM4_CH1 (ШИМ 100 Гц). */
+
+/* --- Параметры дискретизации, объекта и регулятора ------------------------- */
+#define APP_SAMPLE_TIME_S       0.01f         /* Ts = 10 мс (TIM6: 100 Гц)   */
+#define APP_PLANT_TAU_S         0.40f         /* Постоянная времени To, с    */
+#define APP_PLANT_GAIN          1.00f         /* Коэффициент передачи Ko     */
+/* Точная ZOH-дискретизация: alpha = 1 - exp(-Ts / To) = 1 - exp(-0.025) */
+#define APP_PLANT_ALPHA         0.02469009f
+
+#define APP_OUT_MIN_PCT         0.0f
+#define APP_OUT_MAX_PCT         100.0f
+
+#define APP_SP_DEFAULT_PCT      50.0f         /* Начальная уставка, %        */
+#define APP_KP_DEFAULT          2.0f          /* Начальный Kp                */
+#define APP_KI_DEFAULT          0.0f          /* Начальный Ki (чистый П)     */
+
+#define APP_KP_MAX              8.0f          /* Диапазон Kp: 0..8           */
+#define APP_KI_MAX              20.0f         /* Диапазон Ki: 0..20 (1/с)    */
+
+/* --- Параметры АЦП, потенциометра и антидребезга --------------------------- */
+#define APP_ADC_MAX_CODE        4095U         /* 12-битный АЦП: 0..4095      */
+#define APP_POT_DEADZONE_COUNTS 24U           /* Захват точных 0 % и 100 %   */
+#define APP_POT_UNLOCK_DELTA    60U           /* Порог сдвига ручки (~1,5 %) */
+#define APP_BTN_DEBOUNCE_TICKS  3U            /* 3 * 10 мс = 30 мс           */
+#define APP_ADC_POLL_GUARD      20000U        /* Защита ожидания EOC без SysTick */
+
+/* --- Режимы настройки потенциометром --------------------------------------- */
+typedef enum
+{
+  APP_MODE_SETPOINT = 0U,
+  APP_MODE_KP       = 1U,
+  APP_MODE_KI       = 2U,
+  APP_MODE_COUNT    = 3U
+} AppMode_t;
+
+/* --- Глобальные переменные для STM32CubeMonitor и Live Expressions --------- */
+extern volatile float    g_setpoint;          /* Уставка r(t), 0..100 %      */
+extern volatile float    g_plant_y;           /* Выход объекта y(t), 0..100 %*/
+extern volatile float    g_error;             /* Ошибка e(t) = r - y, %      */
+extern volatile float    g_control_u;         /* Управление u(t), 0..100 %   */
+extern volatile float    g_pi_p_term;         /* Составляющая P = Kp * e, %  */
+extern volatile float    g_pi_i_term;         /* Составляющая I (anti-windup), % */
+extern volatile float    g_kp;                /* Текущий Kp, 0..8            */
+extern volatile float    g_ki;                /* Текущий Ki, 0..20 (1/с)     */
+extern volatile uint16_t g_adc_raw;           /* Сырой код АЦП PA1, 0..4095  */
+extern volatile uint16_t g_adc_filtered;      /* Сглаженный код АЦП, 0..4095 */
+extern volatile uint32_t g_pwm_ccr;           /* Значение TIM4-&gt;CCR1, 0..100 */
+extern volatile uint8_t  g_mode;              /* Режим: 0=SP, 1=Kp, 2=Ki     */
+extern volatile uint8_t  g_running;           /* 0=СТОП/СБРОС, 1=РАБОТА      */
+extern volatile uint8_t  g_pot_unlocked;      /* 1=ручка сдвинута в режиме   */
+extern volatile uint32_t g_tick_count;        /* Счётчик тиков TIM6 (10 мс)  */
+extern volatile uint32_t g_elapsed_ms;        /* Время переходного процесса, мс */
+extern volatile uint32_t g_adc_error_count;   /* Счётчик ошибок/таймаутов АЦП*/
+
+/* --- Публичный интерфейс модуля -------------------------------------------- */
+
+/**
+  * @brief  Сбросить внутреннее состояние модуля к начальным значениям.
+  *         Полезно также для автономного тестирования логики без периферии.
+  */
+void App_ResetState(uint32_t pwm_max_ccr);
+
+/**
+  * @brief  Инициализация модуля: привязка дескрипторов HAL, старт TIM4 PWM и TIM6 IT.
+  * @param  hadc      Дескриптор ADC1 (&amp;hadc1), канал PA1 (ADC1_IN1).
+  * @param  htim_pwm  Дескриптор TIM4 (&amp;htim4), канал TIM_CHANNEL_1 (PD12).
+  * @param  htim_ctrl Дескриптор TIM6 (&amp;htim6), период 10 мс (100 Гц).
+  * @retval HAL_OK при успешном запуске, иначе HAL_ERROR / код ошибки HAL.
+  */
+HAL_StatusTypeDef App_Init(ADC_HandleTypeDef *hadc,
+                           TIM_HandleTypeDef *htim_pwm,
+                           TIM_HandleTypeDef *htim_ctrl);
+
+/**
+  * @brief  Обработчик прерывания переполнения таймера (вызывать из HAL_TIM_PeriodElapsedCallback).
+  */
+void App_OnTimPeriodElapsed(TIM_HandleTypeDef *htim);
+
+/**
+  * @brief  Один детерминированный шаг логики управления (период Ts = 10 мс).
+  *         Вызывается из App_OnTimPeriodElapsed; также может вызываться напрямую в тестах.
+  * @param  adc_raw           12-битный код АЦП (0..4095).
+  * @param  adc_ok            1, если преобразование АЦП успешно; 0 при ошибке.
+  * @param  btn_start_pressed 1, если кнопка START/RESET (PB0) физически замкнута на GND.
+  * @param  btn_mode_pressed  1, если кнопка MODE (PB1) физически замкнута на GND.
+  */
+void App_ProcessTick(uint16_t adc_raw,
+                     uint8_t adc_ok,
+                     uint8_t btn_start_pressed,
+                     uint8_t btn_mode_pressed);
+
+ADC_HandleTypeDef hadc1;
+TIM_HandleTypeDef htim4, htim6;
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_ADC1_Init(void);
+static void MX_TIM4_Init(void);
+static void MX_TIM6_Init(void);
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  MX_ADC1_Init();
+  MX_TIM4_Init();
+  MX_TIM6_Init();
+  __HAL_TIM_CLEAR_FLAG(&amp;htim6, TIM_FLAG_UPDATE);
+  if (App_Init(&amp;hadc1, &amp;htim4, &amp;htim6) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  while (1)
+  {
+    __WFI();
+  }
+}
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  App_OnTimPeriodElapsed(htim);
+}
+
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Configure the main internal regulator output voltage
+  */
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+  /** Initializes the RCC Oscillators according to the specified parameters
+  * in the RCC_OscInitTypeDef structure.
+  */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+  RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+  RCC_OscInitStruct.PLL.PLLM = 8;
+  RCC_OscInitStruct.PLL.PLLN = 336;
+  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+  RCC_OscInitStruct.PLL.PLLQ = 7;
+  if (HAL_RCC_OscConfig(&amp;RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
+
+  if (HAL_RCC_ClockConfig(&amp;RCC_ClkInitStruct, FLASH_LATENCY_5) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+/**
+  * @brief ADC1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_ADC1_Init(void)
+{
+
+
+  ADC_ChannelConfTypeDef sConfig = {0};
+
+  /** Configure the global features of the ADC (Clock, Resolution, Data Alignment and number of conversion)
+  */
+  hadc1.Instance = ADC1;
+  hadc1.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV4;
+  hadc1.Init.Resolution = ADC_RESOLUTION_12B;
+  hadc1.Init.ScanConvMode = DISABLE;
+  hadc1.Init.ContinuousConvMode = DISABLE;
+  hadc1.Init.DiscontinuousConvMode = DISABLE;
+  hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+  hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
+  hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
+  hadc1.Init.NbrOfConversion = 1;
+  hadc1.Init.DMAContinuousRequests = DISABLE;
+  hadc1.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+  if (HAL_ADC_Init(&amp;hadc1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /** Configure for the selected ADC regular channel its corresponding rank in the sequencer and its sample time.
+  */
+  sConfig.Channel = ADC_CHANNEL_1;
+  sConfig.Rank = 1;
+  sConfig.SamplingTime = ADC_SAMPLETIME_84CYCLES;
+  if (HAL_ADC_ConfigChannel(&amp;hadc1, &amp;sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+}
+
+/**
+  * @brief TIM4 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM4_Init(void)
+{
+
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+
+  __HAL_RCC_TIM4_CLK_ENABLE();
+  htim4.Instance = TIM4;
+  htim4.Init.Prescaler = 8399;
+  htim4.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim4.Init.Period = 99;
+  htim4.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim4.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+  if (HAL_TIM_Base_Init(&amp;htim4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&amp;htim4, &amp;sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_Init(&amp;htim4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim4, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim4, &amp;sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  HAL_TIM_MspPostInit(&amp;htim4);
+
+}
+
+/**
+  * @brief TIM6 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM6_Init(void)
+{
+
+
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  htim6.Instance = TIM6;
+  htim6.Init.Prescaler = 8399;
+  htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim6.Init.Period = 99;
+  htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&amp;htim6) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim6, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+}
+
+/**
+  * @brief GPIO Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_GPIO_Init(void)
+{
+  GPIO_InitTypeDef gpio = {0};
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
+  __HAL_RCC_GPIOD_CLK_ENABLE();
+  gpio.Pin = APP_BTN_START_PIN | APP_BTN_MODE_PIN;
+  gpio.Mode = GPIO_MODE_INPUT;
+  gpio.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOB, &amp;gpio);
+
+  gpio.Pin = APP_LED_MODE_SP_PIN | APP_LED_MODE_KP_PIN | APP_LED_MODE_KI_PIN;
+  HAL_GPIO_WritePin(APP_LED_PORT, gpio.Pin, GPIO_PIN_RESET);
+  gpio.Mode = GPIO_MODE_OUTPUT_PP;
+  gpio.Pull = GPIO_NOPULL;
+  gpio.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(APP_LED_PORT, &amp;gpio);
+  /* PA1 и PD12 AF2 инициализируются в сгенерированном HAL MSP. */
+}
+
+void Error_Handler(void)
+{
+  __disable_irq();
+  while (1) {}
+}
+
+/* --- Экспортируемые глобальные переменные (STM32CubeMonitor / Live Watch) -- */
+volatile float    g_setpoint        = APP_SP_DEFAULT_PCT;
+volatile float    g_plant_y         = 0.0f;
+volatile float    g_error           = 0.0f;
+volatile float    g_control_u       = 0.0f;
+volatile float    g_pi_p_term       = 0.0f;
+volatile float    g_pi_i_term       = 0.0f;
+volatile float    g_kp              = APP_KP_DEFAULT;
+volatile float    g_ki              = APP_KI_DEFAULT;
+volatile uint16_t g_adc_raw         = 0U;
+volatile uint16_t g_adc_filtered    = 0U;
+volatile uint32_t g_pwm_ccr         = 0U;
+volatile uint8_t  g_mode            = (uint8_t)APP_MODE_SETPOINT;
+volatile uint8_t  g_running         = 0U;
+volatile uint8_t  g_pot_unlocked    = 0U;
+volatile uint32_t g_tick_count      = 0U;
+volatile uint32_t g_elapsed_ms      = 0U;
+volatile uint32_t g_adc_error_count = 0U;
+
+/* --- Внутренние типы и статическое состояние модуля ------------------------ */
+typedef struct
+{
+  uint8_t stable_state;   /* Подтверждённое состояние: 0=отпущена, 1=нажата */
+  uint8_t counter;        /* Счётчик подряд идущих отличных выборок         */
+} DebounceBtn_t;
+
+static ADC_HandleTypeDef *s_hadc      = NULL;
+static TIM_HandleTypeDef *s_htim_pwm  = NULL;
+static TIM_HandleTypeDef *s_htim_ctrl = NULL;
+
+static uint32_t      s_pwm_max_ccr    = 100U;  /* ARR + 1 (для ARR=99 равно 100) */
+static uint8_t       s_pot_seeded     = 0U;
+static uint16_t      s_mode_entry_adc = 0U;
+static DebounceBtn_t s_btn_start      = {0U, 0U};
+static DebounceBtn_t s_btn_mode       = {0U, 0U};
+
+/* --- Вспомогательные функции ----------------------------------------------- */
+
+static float ClampFloat(float value, float lo, float hi)
+{
+  if (value &lt; lo)
+  {
+    return lo;
+  }
+  if (value &gt; hi)
+  {
+    return hi;
+  }
+  return value;
+}
+
+static uint16_t AbsDiffU16(uint16_t a, uint16_t b)
+{
+  return (a &gt;= b) ? (uint16_t)(a - b) : (uint16_t)(b - a);
+}
+
+/**
+  * @brief  Отработка антидребезга кнопки. Возвращает 1 строго по фронту нажатия.
+  */
+static uint8_t DebounceUpdate(DebounceBtn_t *btn, uint8_t raw_pressed)
+{
+  uint8_t pressed = (raw_pressed != 0U) ? 1U : 0U;
+
+  if (pressed == btn-&gt;stable_state)
+  {
+    btn-&gt;counter = 0U;
+    return 0U;
+  }
+
+  btn-&gt;counter++;
+  if (btn-&gt;counter &gt;= APP_BTN_DEBOUNCE_TICKS)
+  {
+    btn-&gt;stable_state = pressed;
+    btn-&gt;counter      = 0U;
+    return (pressed != 0U) ? 1U : 0U;
+  }
+
+  return 0U;
+}
+
+/**
+  * @brief  Нормализация сглаженного кода АЦП в диапазон [0.0f, 1.0f] с мёртвой зоной по краям.
+  *         Опора VREF+ общая с линией 3V питания потенциометра (рациометрическое измерение).
+  */
+static float NormalizePot(uint16_t code)
+{
+  if (code &lt;= APP_POT_DEADZONE_COUNTS)
+  {
+    return 0.0f;
+  }
+  if (code &gt;= (uint16_t)(APP_ADC_MAX_CODE - APP_POT_DEADZONE_COUNTS))
+  {
+    return 1.0f;
+  }
+
+  float span = (float)(APP_ADC_MAX_CODE - (2U * APP_POT_DEADZONE_COUNTS));
+  return (float)(code - APP_POT_DEADZONE_COUNTS) / span;
+}
+
+/**
+  * @brief  Одиночное чтение АЦП без обращения к SysTick (исключает взаимоблокировку в ISR).
+  */
+static uint8_t ReadAdcSingleNonBlockingTick(uint16_t *out_raw)
+{
+  if ((s_hadc == NULL) || (out_raw == NULL))
+  {
+    return 0U;
+  }
+
+  if (HAL_ADC_Start(s_hadc) != HAL_OK)
+  {
+    return 0U;
+  }
+
+  uint32_t guard = APP_ADC_POLL_GUARD;
+  while ((__HAL_ADC_GET_FLAG(s_hadc, ADC_FLAG_EOC) == RESET) &amp;&amp; (guard &gt; 0U))
+  {
+    guard--;
+  }
+
+  uint8_t ok = 0U;
+  if (__HAL_ADC_GET_FLAG(s_hadc, ADC_FLAG_EOC) != RESET)
+  {
+    uint32_t val = HAL_ADC_GetValue(s_hadc);
+    if (val &gt; APP_ADC_MAX_CODE)
+    {
+      val = APP_ADC_MAX_CODE;
+    }
+    *out_raw = (uint16_t)val;
+    ok = 1U;
+  }
+
+  (void)HAL_ADC_Stop(s_hadc);
+  return ok;
+}
+
+/**
+  * @brief  Обновить три светодиода индикации активного режима (PD13/PD14/PD15).
+  */
+static void ApplyModeLeds(uint8_t mode)
+{
+  HAL_GPIO_WritePin(APP_LED_PORT, APP_LED_MODE_SP_PIN,
+                    (mode == (uint8_t)APP_MODE_SETPOINT) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(APP_LED_PORT, APP_LED_MODE_KP_PIN,
+                    (mode == (uint8_t)APP_MODE_KP) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(APP_LED_PORT, APP_LED_MODE_KI_PIN,
+                    (mode == (uint8_t)APP_MODE_KI) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+
+/**
+  * @brief  Сбросить динамические переменные контура (объект, интегратор, выход ШИМ).
+  *         Уставка r, коэффициенты Kp/Ki и выбранный режим сохраняются.
+  */
+static void ResetDynamicState(void)
+{
+  g_plant_y    = 0.0f;
+  g_error      = 0.0f;
+  g_control_u  = 0.0f;
+  g_pi_p_term  = 0.0f;
+  g_pi_i_term  = 0.0f;
+  g_pwm_ccr    = 0U;
+  g_elapsed_ms = 0U;
+}
+
+/* --- Публичные функции ----------------------------------------------------- */
+
+void App_ResetState(uint32_t pwm_max_ccr)
+{
+  s_pwm_max_ccr    = (pwm_max_ccr &gt; 0U) ? pwm_max_ccr : 100U;
+  s_pot_seeded     = 0U;
+  s_mode_entry_adc = 0U;
+  s_btn_start.stable_state = 0U;
+  s_btn_start.counter      = 0U;
+  s_btn_mode.stable_state  = 0U;
+  s_btn_mode.counter       = 0U;
+
+  g_setpoint        = APP_SP_DEFAULT_PCT;
+  g_kp              = APP_KP_DEFAULT;
+  g_ki              = APP_KI_DEFAULT;
+  g_adc_raw         = 0U;
+  g_adc_filtered    = 0U;
+  g_mode            = (uint8_t)APP_MODE_SETPOINT;
+  g_running         = 0U;
+  g_pot_unlocked    = 0U;
+  g_tick_count      = 0U;
+  g_adc_error_count = 0U;
+  ResetDynamicState();
+}
+
+HAL_StatusTypeDef App_Init(ADC_HandleTypeDef *hadc,
+                           TIM_HandleTypeDef *htim_pwm,
+                           TIM_HandleTypeDef *htim_ctrl)
+{
+  if ((hadc == NULL) || (htim_pwm == NULL) || (htim_ctrl == NULL))
+  {
+    return HAL_ERROR;
+  }
+
+  s_hadc      = hadc;
+  s_htim_pwm  = htim_pwm;
+  s_htim_ctrl = htim_ctrl;
+
+  uint32_t arr_plus_one = __HAL_TIM_GET_AUTORELOAD(s_htim_pwm) + 1U;
+  App_ResetState(arr_plus_one);
+
+  /* Начальное чтение потенциометра, чтобы зафиксировать точку входа без ложного сдвига */
+  uint16_t init_adc = 0U;
+  if (ReadAdcSingleNonBlockingTick(&amp;init_adc) != 0U)
+  {
+    g_adc_raw        = init_adc;
+    g_adc_filtered   = init_adc;
+    s_mode_entry_adc = init_adc;
+    s_pot_seeded     = 1U;
+  }
+
+  ApplyModeLeds(g_mode);
+  __HAL_TIM_SET_COMPARE(s_htim_pwm, TIM_CHANNEL_1, 0U);
+
+  HAL_StatusTypeDef st = HAL_TIM_PWM_Start(s_htim_pwm, TIM_CHANNEL_1);
+  if (st != HAL_OK)
+  {
+    return st;
+  }
+
+  return HAL_TIM_Base_Start_IT(s_htim_ctrl);
+}
+
+void App_ProcessTick(uint16_t adc_raw,
+                     uint8_t adc_ok,
+                     uint8_t btn_start_pressed,
+                     uint8_t btn_mode_pressed)
+{
+  g_tick_count++;
+
+  /* 1. Обработка потенциометра (АЦП + лёгкое экспоненциальное сглаживание) */
+  if (adc_ok != 0U)
+  {
+    uint16_t clamped_raw = (adc_raw &gt; APP_ADC_MAX_CODE) ? (uint16_t)APP_ADC_MAX_CODE : adc_raw;
+    g_adc_raw = clamped_raw;
+
+    if (s_pot_seeded == 0U)
+    {
+      g_adc_filtered   = clamped_raw;
+      s_mode_entry_adc = clamped_raw;
+      s_pot_seeded     = 1U;
+    }
+    else
+    {
+      /* EMA: 0.75 * prev + 0.25 * raw с направленным округлением без застревания */
+      uint32_t bias = (clamped_raw &gt; g_adc_filtered) ? 3U : 0U;
+      uint32_t acc = (3U * (uint32_t)g_adc_filtered) + (uint32_t)clamped_raw + bias;
+      g_adc_filtered = (uint16_t)(acc &gt;&gt; 2U);
+    }
+  }
+  else
+  {
+    g_adc_error_count++;
+  }
+
+  /* 2. Обработка кнопки MODE (цикл: Setpoint -&gt; Kp -&gt; Ki -&gt; Setpoint) */
+  if (DebounceUpdate(&amp;s_btn_mode, btn_mode_pressed) != 0U)
+  {
+    uint8_t next_mode = (uint8_t)(g_mode + 1U);
+    if (next_mode &gt;= (uint8_t)APP_MODE_COUNT)
+    {
+      next_mode = (uint8_t)APP_MODE_SETPOINT;
+    }
+    g_mode           = next_mode;
+    s_mode_entry_adc = g_adc_filtered;
+    g_pot_unlocked   = 0U;
+  }
+
+  /* 3. Применение потенциометра к активному параметру после сдвига ручки */
+  if (s_pot_seeded != 0U)
+  {
+    if (g_pot_unlocked == 0U)
+    {
+      if (AbsDiffU16(g_adc_filtered, s_mode_entry_adc) &gt;= APP_POT_UNLOCK_DELTA)
+      {
+        g_pot_unlocked = 1U;
+      }
+    }
+
+    if (g_pot_unlocked != 0U)
+    {
+      float norm = NormalizePot(g_adc_filtered);
+      switch (g_mode)
+      {
+        case (uint8_t)APP_MODE_SETPOINT:
+          g_setpoint = norm * APP_OUT_MAX_PCT;
+          break;
+        case (uint8_t)APP_MODE_KP:
+          g_kp = norm * APP_KP_MAX;
+          break;
+        case (uint8_t)APP_MODE_KI:
+          g_ki = norm * APP_KI_MAX;
+          if (g_ki == 0.0f)
+          {
+            g_pi_i_term = 0.0f;
+          }
+          break;
+        default:
+          g_mode = (uint8_t)APP_MODE_SETPOINT;
+          break;
+      }
+    }
+  }
+
+  /* 4. Обработка кнопки START/RESET */
+  if (DebounceUpdate(&amp;s_btn_start, btn_start_pressed) != 0U)
+  {
+    if (g_running == 0U)
+    {
+      /* Запуск: обнулить модель объекта и интегратор, активировать регулятор */
+      ResetDynamicState();
+      g_running = 1U;
+    }
+    else
+    {
+      /* Повторное нажатие: остановить процесс и сбросить выходные переменные */
+      g_running = 0U;
+      ResetDynamicState();
+    }
+  }
+
+  /* 5. Выполнение шага ПИ-регулятора и модели объекта 1-го порядка */
+  if (g_running == 0U)
+  {
+    g_error     = 0.0f;
+    g_pi_p_term = 0.0f;
+    g_pi_i_term = 0.0f;
+    g_control_u = 0.0f;
+    g_pwm_ccr   = 0U;
+    return;
+  }
+
+  float r  = ClampFloat(g_setpoint, APP_OUT_MIN_PCT, APP_OUT_MAX_PCT);
+  float y  = g_plant_y;
+  float kp = g_kp;
+  float ki = g_ki;
+
+  /* Ошибка e[k] = r[k] - y[k] */
+  float e = r - y;
+  float p_term = kp * e;
+  float i_term = g_pi_i_term;
+
+  /* Интегральная составляющая + Anti-windup (ограничение + условное замораживание) */
+  if (ki &gt; 0.0f)
+  {
+    float i_cand = ClampFloat(i_term + (ki * e * APP_SAMPLE_TIME_S),
+                              APP_OUT_MIN_PCT, APP_OUT_MAX_PCT);
+    float u_pre = p_term + i_cand;
+    uint8_t sat_high = ((u_pre &gt; APP_OUT_MAX_PCT) &amp;&amp; (e &gt; 0.0f)) ? 1U : 0U;
+    uint8_t sat_low  = ((u_pre &lt; APP_OUT_MIN_PCT) &amp;&amp; (e &lt; 0.0f)) ? 1U : 0U;
+
+    if ((sat_high == 0U) &amp;&amp; (sat_low == 0U))
+    {
+      i_term = i_cand;
+    }
+  }
+  else
+  {
+    i_term = 0.0f;
+  }
+
+  /* Выход регулятора u[k] с ограничением [0, 100] % */
+  float u = ClampFloat(p_term + i_term, APP_OUT_MIN_PCT, APP_OUT_MAX_PCT);
+
+  /* Пересчёт u[k] -&gt; регистр сравнения ШИМ CCR1 [0 .. ARR+1] */
+  float ccr_f = ((u * (float)s_pwm_max_ccr) / APP_OUT_MAX_PCT) + 0.5f;
+  uint32_t ccr = (ccr_f &gt; 0.0f) ? (uint32_t)ccr_f : 0U;
+  if (ccr &gt; s_pwm_max_ccr)
+  {
+    ccr = s_pwm_max_ccr;
+  }
+
+  /* Фиксация текущих величин в глобальных переменных */
+  g_error     = e;
+  g_pi_p_term = p_term;
+  g_pi_i_term = i_term;
+  g_control_u = u;
+  g_pwm_ccr   = ccr;
+
+  /* Шаг модели апериодического объекта 1-го порядка (ZOH):
+     To * dy/dt + y = Ko * u  =&gt;  y[k+1] = y[k] + alpha * (Ko * u[k] - y[k]) */
+  float y_next = y + (APP_PLANT_ALPHA * ((APP_PLANT_GAIN * u) - y));
+  g_plant_y    = ClampFloat(y_next, APP_OUT_MIN_PCT, APP_OUT_MAX_PCT);
+  g_elapsed_ms += 10U;
+}
+
+void App_OnTimPeriodElapsed(TIM_HandleTypeDef *htim)
+{
+  if ((htim == NULL) || (htim != s_htim_ctrl))
+  {
+    return;
+  }
+
+  uint16_t raw = 0U;
+  uint8_t adc_ok = ReadAdcSingleNonBlockingTick(&amp;raw);
+
+  /* Кнопки подключены к GND с внутренней подтяжкой Pull-up: LOW = нажата */
+  uint8_t btn_start = (HAL_GPIO_ReadPin(APP_BTN_START_PORT, APP_BTN_START_PIN) == GPIO_PIN_RESET)
+                      ? 1U : 0U;
+  uint8_t btn_mode  = (HAL_GPIO_ReadPin(APP_BTN_MODE_PORT, APP_BTN_MODE_PIN) == GPIO_PIN_RESET)
+                      ? 1U : 0U;
+
+  App_ProcessTick(raw, adc_ok, btn_start, btn_mode);
+
+  if (s_htim_pwm != NULL)
+  {
+    __HAL_TIM_SET_COMPARE(s_htim_pwm, TIM_CHANNEL_1, g_pwm_ccr);
+  }
+  ApplyModeLeds(g_mode);
+}</code></pre></details>
+<details><summary>Альтернатива для проекта с отдельными app.c и app.h</summary>
+<p>Используй этот способ только с исходным main.c от CubeMX. Он удобен при частой генерации кода. С полным файлом выше эти шаги совмещать нельзя.</p>
+<div class="mps-files"><a href="assets/mps/lb5-app.c" download>Скачать app.c</a><a href="assets/mps/lb5-app.h" download>Скачать app.h</a></div>
 <ol>
   <li>Сохрани модуль как <code>Core/Src/app.c</code> и <code>Core/Inc/app.h</code>. Если браузер скачал их как <code>lb5-app.c</code> и <code>lb5-app.h</code>, убери префикс <code>lb5-</code>. В <code>Core/Src/main.c</code> используй пользовательские секции ниже.</li>
   <li>В <code>USER CODE BEGIN Includes</code> добавь <code>#include "app.h"</code>. Если CubeMX вынес дескрипторы из <code>main.c</code>, подключи также <code>adc.h</code> и <code>tim.h</code>.</li>
@@ -4010,7 +4768,7 @@ void assert_failed(uint8_t *file, uint32_t line)
   </li>
   <li>В сгенерированном <code>stm32f4xx_it.c</code> проверь вызов <code>HAL_TIM_IRQHandler(&amp;htim6)</code> внутри <code>TIM6_DAC_IRQHandler</code>. Собери <b>Build Project</b>, прошей через <b>Debug As → STM32 C/C++ Application</b> и нажми <b>Resume</b>, если отладчик остановился на старте.</li>
 </ol>
-<details class="mps-code"><summary><span>Исходник ПИ-регулятора – app.c</span></summary><div class="mps-code-actions"><button type="button" data-mps-copy="mps-code-9">Копировать весь код</button><span class="mps-copy-status" role="status"></span></div><pre tabindex="0"><code id="mps-code-9">/**
+<details class="mps-code"><summary><span>Исходник ПИ-регулятора – app.c</span></summary><div class="mps-code-actions"><button type="button" data-mps-copy="mps-code-10">Копировать весь код</button><span class="mps-copy-status" role="status"></span></div><pre tabindex="0"><code id="mps-code-10">/**
   ******************************************************************************
   * @file           : app.c (сайтовый ассет: lb5-app.c)
   * @brief          : Реализация программного ПИ-регулятора и модели объекта 1-го порядка
@@ -4434,7 +5192,7 @@ void App_OnTimPeriodElapsed(TIM_HandleTypeDef *htim)
   }
   ApplyModeLeds(g_mode);
 }</code></pre></details>
-<details class="mps-code"><summary><span>Пины и константы – app.h</span></summary><div class="mps-code-actions"><button type="button" data-mps-copy="mps-code-10">Копировать весь код</button><span class="mps-copy-status" role="status"></span></div><pre tabindex="0"><code id="mps-code-10">/**
+<details class="mps-code"><summary><span>Пины и константы – app.h</span></summary><div class="mps-code-actions"><button type="button" data-mps-copy="mps-code-16">Копировать весь код</button><span class="mps-copy-status" role="status"></span></div><pre tabindex="0"><code id="mps-code-16">/**
   ******************************************************************************
   * @file           : app.h (сайтовый ассет: lb5-app.h)
   * @brief          : Модуль ПИ-регулятора и модели объекта 1-го порядка (ЛР5 МПС)
@@ -4575,6 +5333,8 @@ void App_ProcessTick(uint16_t adc_raw,
 #endif
 
 #endif /* APP_H */</code></pre></details>
+
+</details>
 
 <h3>Проверь на плате и сними графики</h3>
 <ol>
