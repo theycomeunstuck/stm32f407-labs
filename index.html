@@ -140,6 +140,7 @@
 <article class="mps-work">
   <header>
     <h2 id="lb1">ЛР1 – линейный индикатор (GPIO + TIM6)</h2>
+<p class="lab-aftercare-jump"><a href="#mps-lb1-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
     <p>Самая быстрая работа: <b>внешних проводов и макетки нет вообще</b>. Работают только встроенная синяя кнопка <b>B1 (PA0)</b> и четыре светодиода по кругу <b>PD12–PD15</b>. Твой вариант 10 соответствует <b>варианту 2</b> методички из восьми вариантов (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>).</p>
   </header>
 
@@ -917,9 +918,42 @@ if (!app_have_last_tick || now_ms != app_last_tick_ms) {
     }
 }</code></pre></details>
   </details>
+
+<!-- lab-aftercare:mps:1:start -->
+<section class="lab-aftercare" id="mps-lb1-check-report" aria-labelledby="mps-lb1-check-report-title">
+<p class="lab-aftercare-kicker">Практический чек-лист</p>
+<h3 id="mps-lb1-check-report-title">После выполнения – проверка и отчёт</h3>
+<p>Код уже загружен – проверь автомат на встроенной кнопке B1. Внешние провода для этой работы не нужны. Ниже сценарий основного варианта 2 / 10, а не архивного светофора.</p>
+<div class="lab-aftercare-part"><h4>1. Что сделать сейчас</h4>
+<ol>
+  <li>В CubeIDE нажми Resume (F8), если программа остановлена отладчиком. Нажми B2 RESET: шкала должна начать с нуля.</li>
+  <li>Трижды коротко нажми и отпусти B1, каждый раз удерживая заметно меньше 500 мс. После отпусканий последовательно загораются PD12, PD13 и PD14. Затем удержи B1 около секунды и отпусти – уровень уменьшается на один.</li>
+  <li>Доведи уровень до трёх и сделай ещё одно короткое нажатие. Отдельно проверь длинное нажатие при нулевом уровне. Повтори каждый сценарий, чтобы заметить двойной счёт от дребезга.</li>
+</ol>
+</div>
+<div class="lab-aftercare-part"><h4>2. Как понять, что всё работает</h4>
+<ul>
+  <li>Обычный уровень – 0…3. Действие выполняется после отпускания B1; удержание не должно непрерывно добавлять светодиоды.</li>
+  <li>Выход за границы 3 → 4 или 0 → −1 вызывает мигание всех четырёх LED в течение 1 с, затем сброс в 0. Частота мигания в данном коде – 5 Гц.</li>
+  <li>TIM6 имеет шаг 1 мс: при частоте таймера 84 МГц PSC = 83, ARR = 999. Антидребезг – 20 мс, граница длинного нажатия – строго больше 500 мс.</li>
+</ul>
+</div>
+<div class="lab-aftercare-part"><h4>3. Что сохранить для отчёта</h4>
+<ul>
+  <li>Фото платы и состояния шкалы; короткое видео удобно для подтверждения мигания, если преподаватель принимает видео.</li>
+  <li>Снимки Clock Configuration, PA0 Input / Pull-down, PD12–PD15 Output и TIM6 с включённым прерыванием. Приведи расчёт периода таймера.</li>
+  <li>Таблицу всех сценариев ниже с фактическим результатом, алгоритм автомата и свой исходный код. Укажи именно выполненный вариант.</li>
+</ul>
+<p class="lab-aftercare-note">Это список материалов для подготовки отчёта. Обязательный состав сверь со своим заданием и требованиями преподавателя; в результатах укажи только фактически выполненное.</p></div>
+<div class="lab-aftercare-record"><h4>Строка для своей таблицы</h4>
+<p>Начальный уровень | короткое / длинное нажатие | ожидаемый уровень или мигание | фактический результат</p></div>
+<p class="lab-aftercare-trouble"><b>Если результат не совпал.</b> Если нажатия не учитываются, сначала проверь Resume, Pull-down на PA0 и TIM6 global interrupt. Если время отличается – HSE = 8 МГц и фактическую частоту TIM6. Не меняй прошивку на архивный вариант во время проверки.</p>
+</section>
+<!-- lab-aftercare:mps:1:end -->
 </article>
 
-<article class="mps-work"><h2 id="lb2">ЛР2 – АЦП и пороги напряжения (ADC1 + TIM6)</h2><p>Вторая обязательная работа на завтра (вариантов в методичке нет – задание общее). Микроконтроллер каждые <b>10 мс</b> измеряет аналоговое напряжение на <b>PA0 (ADC1_IN0)</b>, переводит 12-битный код (0…4095) в милливольты и последовательно зажигает 4 встроенных LED при превышении <b>200, 400, 600 и 800 мВ на PA0</b> (что с делителем Voltage Sensor 1:5 ровно равно <b>1, 2, 3 и 4 В</b> на входе!). Всё наблюдается в реальном времени в <b>STM32CubeMonitor</b>.</p>
+<article class="mps-work"><h2 id="lb2">ЛР2 – АЦП и пороги напряжения (ADC1 + TIM6)</h2>
+<p class="lab-aftercare-jump"><a href="#mps-lb2-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>Вторая обязательная работа на завтра (вариантов в методичке нет – задание общее). Микроконтроллер каждые <b>10 мс</b> измеряет аналоговое напряжение на <b>PA0 (ADC1_IN0)</b>, переводит 12-битный код (0…4095) в милливольты и последовательно зажигает 4 встроенных LED при превышении <b>200, 400, 600 и 800 мВ на PA0</b> (что с делителем Voltage Sensor 1:5 ровно равно <b>1, 2, 3 и 4 В</b> на входе!). Всё наблюдается в реальном времени в <b>STM32CubeMonitor</b>.</p>
 
 <div class="mps-tldr">
   <div class="mps-tldr-item"><div class="mps-tldr-k">Вариант</div><div class="mps-tldr-v">Общее задание (без вариантов)</div></div>
@@ -1614,8 +1648,42 @@ int main(void)
     for (;;) { __asm volatile(&quot;wfi&quot;); }
 }</code></pre></details>
 </details>
+
+<!-- lab-aftercare:mps:2:start -->
+<section class="lab-aftercare" id="mps-lb2-check-report" aria-labelledby="mps-lb2-check-report-title">
+<p class="lab-aftercare-kicker">Практический чек-лист</p>
+<h3 id="mps-lb2-check-report-title">После выполнения – проверка и отчёт</h3>
+<p>После подключения и прошивки сначала проверь светодиоды, затем запиши графики в CubeMonitor. Пороговые значения относятся к напряжению на PA0; режим прямого подключения и делитель 1:5 дают разный ход ручки.</p>
+<div class="lab-aftercare-part"><h4>1. Что сделать сейчас</h4>
+<ol>
+  <li>Нажми Resume в CubeIDE и плавно поверни потенциометр от минимума к максимуму. Наблюдай накопительное включение PD12–PD15. Любое изменение проводов выполняй только при отключённом USB; на PA0 нельзя подавать 5 В напрямую.</li>
+  <li>Для CubeMonitor заверши сеанс отладки CubeIDE кнопкой Terminate, оставив питание USB. В узлах STLINK in / out выбери один и тот же ST-LINK и свежий <code>Debug/*.elf</code> именно загруженной сборки. Добавь переменные, выполни Deploy, открой Dashboard и нажми START.</li>
+  <li>Запиши пять устойчивых положений ручки: минимум, примерно четверть, середина, три четверти и максимум. На каждом запиши <code>adc_raw</code>, <code>voltage_mv</code> и четыре состояния LED. Сними общий проход ручки и ступенчатые изменения.</li>
+</ol>
+</div>
+<div class="lab-aftercare-part"><h4>2. Как понять, что всё работает</h4>
+<ul>
+  <li><code>adc_raw</code> – 0…4095. <code>voltage_mv</code> – напряжение на PA0, вычисленное с <code>VREF_MV = 3300</code> по умолчанию. Реальный максимум зависит от питания и схемы.</li>
+  <li>PD12, PD13, PD14, PD15 включаются соответственно при <b>строгом превышении</b> 200, 400, 600, 800 мВ. При 200 мВ первый ещё выключен; выше 800 мВ включены все. В прямом режиме 3V все LED могут загореться уже в первой трети хода.</li>
+  <li><code>sample_count</code> увеличивается примерно на 100 за секунду, <code>adc_read_errors</code> остаётся 0. <code>led12_state</code>…<code>led15_state</code> на графике имеют уровни 0 / 1000 – это масштаб отображения.</li>
+  <li><code>voltage_in_mv = 5 × voltage_mv</code> имеет смысл как входное напряжение только при фактически установленном делителе Voltage Sensor 1:5. Для прямого подключения используй <code>voltage_mv</code>.</li>
+</ul>
+</div>
+<div class="lab-aftercare-part"><h4>3. Что сохранить для отчёта</h4>
+<ul>
+  <li>Фото реальной схемы с видимыми PA0, GND и питанием; явно подпиши «прямое 3V» или «Voltage Sensor 1:5».</li>
+  <li>Снимки настроек тактирования, ADC1_IN0 и TIM6; график <code>adc_raw</code> вместе с напряжением и отдельный график напряжения с состояниями четырёх LED.</li>
+  <li>Свою таблицу пяти положений и переходов через пороги, формулу пересчёта АЦП, исходный код. Если сравниваешь с мультиметром, запиши измеренные VREF и напряжение на PA0, а не принимай 3300 мВ за измерение.</li>
+</ul>
+<p class="lab-aftercare-note">Это список материалов для подготовки отчёта. Обязательный состав сверь со своим заданием и требованиями преподавателя; в результатах укажи только фактически выполненное.</p></div>
+<div class="lab-aftercare-record"><h4>Строка для своей таблицы</h4>
+<p>Положение ручки | adc_raw | PA0, мВ | LED12 / 13 / 14 / 15 | мультиметр, мВ (если измерял)</p></div>
+<p class="lab-aftercare-trouble"><b>Если результат не совпал.</b> Если плата реагирует, а график стоит – проверь освобождение ST-LINK, выбранный ELF, START и имена переменных. Если АЦП постоянно 0 или 4095 – отключи USB и проверь общий GND и движок потенциометра; не переставляй провода под питанием.</p>
+</section>
+<!-- lab-aftercare:mps:2:end -->
 </article>
-<article class="mps-work"><h2 id="lb3">ЛР3 – конвейер и сигнализация (3 таймера + ИК)</h2><p>Самая эффектная работа: три независимых таймера работают параллельно без единого <code>HAL_Delay()</code>! Для твоего <b>варианта 10</b>: бегущий огонёк «конвейера» на PD12–PD15 делает <b>5 шагов/с (TIM7)</b>, ИК-датчик на PA0 срабатывает примерно на <b>1,5 см</b> и мгновенно останавливает конвейер, зуммер на PB1 даёт ровно <b>3 писка по 5 Гц (TIM10)</b>, авария <b>запоминается</b>, и снять её можно только внешней кнопкой на PB0!</p>
+<article class="mps-work"><h2 id="lb3">ЛР3 – конвейер и сигнализация (3 таймера + ИК)</h2>
+<p class="lab-aftercare-jump"><a href="#mps-lb3-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>Самая эффектная работа: три независимых таймера работают параллельно без единого <code>HAL_Delay()</code>! Для твоего <b>варианта 10</b>: бегущий огонёк «конвейера» на PD12–PD15 делает <b>5 шагов/с (TIM7)</b>, ИК-датчик на PA0 срабатывает примерно на <b>1,5 см</b> и мгновенно останавливает конвейер, зуммер на PB1 даёт ровно <b>3 писка по 5 Гц (TIM10)</b>, авария <b>запоминается</b>, и снять её можно только внешней кнопкой на PB0!</p>
 
 <div class="mps-tldr">
   <div class="mps-tldr-item"><div class="mps-tldr-k">Вариант 10</div><div class="mps-tldr-v">TIM7 = 5 Гц · ИК ≈ 1,5 см · Зуммер = 5 Гц (3 раза)</div></div>
@@ -2305,8 +2373,41 @@ void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *adc)
     HAL_ADC_Stop_IT(adc);
 }</code></pre></details>
 </details>
+
+<!-- lab-aftercare:mps:3:start -->
+<section class="lab-aftercare" id="mps-lb3-check-report" aria-labelledby="mps-lb3-check-report-title">
+<p class="lab-aftercare-kicker">Практический чек-лист</p>
+<h3 id="mps-lb3-check-report-title">После выполнения – проверка и отчёт</h3>
+<p>Проверь обнаружение, фиксацию тревоги и ручной сброс как три отдельных действия. Это сценарий варианта 10 с ИК-датчиком на PA0, внешней кнопкой на PB0 и зуммером на PB1.</p>
+<div class="lab-aftercare-part"><h4>1. Что сделать сейчас</h4>
+<ol>
+  <li>До питания сверь сборку с тренажёром, включая проверку контактов кнопки омметром и совместимость зуммера. До окончательного подключения OUT к PA0 измерь выход датчика: он должен оставаться в пределах питания 3V платы. Перекоммутация – только без USB.</li>
+  <li>После запуска убери объект, затем поднеси белую поверхность примерно на 1,5 см и при необходимости отрегулируй датчик. Наблюдай <code>adc_value</code> до и после обнаружения. Для этого кода тревога включается при значении ниже 2000 в трёх последовательных отсчётах.</li>
+  <li>Убери поверхность – тревога должна сохраниться. Нажми внешнюю кнопку A на PB0 для сброса. Повтори полный цикл. Синяя B1 подключена к PA0, поэтому для сброса в этой работе её не используй.</li>
+</ol>
+</div>
+<div class="lab-aftercare-part"><h4>2. Как понять, что всё работает</h4>
+<ul>
+  <li>До тревоги работает последовательность LED. При тревоге включается аварийная индикация и предусмотренный программой звуковой сигнал; удаление объекта само по себе её не снимает.</li>
+  <li><code>alarm_flag</code> меняется 0 → 1 и после сброса возвращается в 0; <code>alarm_plot</code> показывает 0 / 1000. При оставшемся объекте тревога может включиться снова.</li>
+  <li><code>tim6_cnt</code> и <code>adc_ok_cnt</code> растут примерно на 100 в секунду, <code>adc_errors</code> – 0. TIM7 задаёт 5 шагов LED в секунду, а не пять полных обходов. TIM10 даёт 10 переключений зуммера в секунду, то есть 5 полных циклов.</li>
+</ul>
+</div>
+<div class="lab-aftercare-part"><h4>3. Что сохранить для отчёта</h4>
+<ul>
+  <li>Фото схемы с распиновкой и типом зуммера, результат проверки напряжения OUT, расстояние и положение поверхности при испытании.</li>
+  <li>Снимки ADC, GPIO, трёх таймеров и их расчёты. График <code>adc_value</code> и <code>alarm_plot</code> с отмеченными моментами обнаружения, удаления объекта и сброса.</li>
+  <li>Таблицу состояний «нет объекта → обнаружение → объект убран → сброс», реальные результаты повторов, код и объяснение фиксации тревоги.</li>
+</ul>
+<p class="lab-aftercare-note">Это список материалов для подготовки отчёта. Обязательный состав сверь со своим заданием и требованиями преподавателя; в результатах укажи только фактически выполненное.</p></div>
+<div class="lab-aftercare-record"><h4>Строка для своей таблицы</h4>
+<p>Действие | adc_value | alarm_flag | LED / звук | ожидаемый и фактический результат</p></div>
+<p class="lab-aftercare-trouble"><b>Если результат не совпал.</b> Если сброс сразу возвращает тревогу – сначала убери объект и посмотри ADC. Если кнопка не работает – при отключённом питании проверь выбранную пару контактов и Pull-up PB0. Не подключай неизвестный мощный зуммер напрямую к GPIO.</p>
+</section>
+<!-- lab-aftercare:mps:3:end -->
 </article>
-<article class="mps-work"><h2 id="lb4">ЛР4 – управление яркостью через ШИМ (TIM4_CH1)</h2><p>Бонусная работа, которую реально дожать за последние 25–30 минут, потому что <b>проводов всего три</b>! Потенциометр на <b>PA1</b> (НЕ PA0!) управляет заполнением аппаратного ШИМ таймера <b>TIM4_CH1</b> на встроенном зелёном светодиоде <b>PD12 (LD4)</b>. Сначала показываешь отдельные вспышки на <b>5 Гц</b> в CubeMonitor (3 режима: ~10 %, 50 %, 100 %), затем меняешь в CubeMX ровно 2 числа на <b>1 кГц</b> – мерцание пропадает, яркость регулируется идеально плавно! Вариантов в методичке нет.</p>
+<article class="mps-work"><h2 id="lb4">ЛР4 – управление яркостью через ШИМ (TIM4_CH1)</h2>
+<p class="lab-aftercare-jump"><a href="#mps-lb4-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>Бонусная работа, которую реально дожать за последние 25–30 минут, потому что <b>проводов всего три</b>! Потенциометр на <b>PA1</b> (НЕ PA0!) управляет заполнением аппаратного ШИМ таймера <b>TIM4_CH1</b> на встроенном зелёном светодиоде <b>PD12 (LD4)</b>. Сначала показываешь отдельные вспышки на <b>5 Гц</b> в CubeMonitor (3 режима: ~10 %, 50 %, 100 %), затем меняешь в CubeMX ровно 2 числа на <b>1 кГц</b> – мерцание пропадает, яркость регулируется идеально плавно! Вариантов в методичке нет.</p>
 
 <div class="mps-tldr">
   <div class="mps-tldr-item"><div class="mps-tldr-k">Вариант</div><div class="mps-tldr-v">Общее задание (2 этапа: 5 Гц → 1 кГц)</div></div>
@@ -3581,8 +3682,41 @@ void assert_failed(uint8_t *file, uint32_t line)
 <details class="qa" data-id="mps-10" data-l="1"><summary><span class="lvl l1">база</span><span class="qt">Почему при 5 Гц светодиод мерцает, а при 1 кГц горит ровно с плавной яркостью?</span></summary><div class="ans"><div class="short">Человеческий глаз различает отдельные вспышки ниже ~50–60 Гц (инерционность зрения). При 1 кГц (период 1 мс) импульсы сливаются в ровное свечение, а воспринимаемая яркость определяется средней долей времени, когда диод включён.</div><div class="more"><b>Почему так:</b> Реальный светодиод при этом всё так же мгновенно переключается между 0 и 3,3 В – аналоговое напряжение на PD12 не меняется.</div><div class="rate"><button type="button" data-rate="1">✅ знаю</button><button type="button" data-rate="0">🔁 повторить</button></div></div></details>
 <details class="qa" data-id="mps-11" data-l="2"><summary><span class="lvl l2">средний</span><span class="qt">В чём компромисс между частотой ШИМ и разрешением регулировки яркости?</span></summary><div class="ans"><div class="short">При фиксированной частоте счётчика <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cyrillic_fallback mtight">счёта</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">TIM</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> произведение <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">PWM</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> постоянно. Чем выше разрешение (больше <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span>), тем ниже частота ШИМ – и наоборот.</div><div class="more"><b>Почему так:</b> Выбор <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">83</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">999</span></span></span></span> (1 МГц / 1000) – золотая середина: 1 кГц без мерцания и 1000 ступеней (шаг 0,1 %).</div><div class="rate"><button type="button" data-rate="1">✅ знаю</button><button type="button" data-rate="0">🔁 повторить</button></div></div></details>
 <details class="qa" data-id="mps-12" data-l="2"><summary><span class="lvl l2">средний</span><span class="qt">Чем коэффициент заполнения отличается от скважности и зачем при 100 % писать <code>CCR1 = ARR + 1</code>?</span></summary><div class="ans"><div class="short">Коэффициент заполнения <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cyrillic_fallback mtight">имп</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> (10 %, 50 %, 100 %), а скважность – обратная величина <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cyrillic_fallback mtight">имп</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> (10, 2, 1). При <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> условие <code>CNT &lt; CCR1</code> выполняется на каждом такте <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span>, поэтому выход не проседает в 0 ни на один такт.</div><div class="more"><b>Почему так:</b> А добавление <code>+ 2047</code> перед делением на 4095 реализует честное математическое округление без <code>float</code>.</div><div class="rate"><button type="button" data-rate="1">✅ знаю</button><button type="button" data-rate="0">🔁 повторить</button></div></div></details>
+
+<!-- lab-aftercare:mps:4:start -->
+<section class="lab-aftercare" id="mps-lb4-check-report" aria-labelledby="mps-lb4-check-report-title">
+<p class="lab-aftercare-kicker">Практический чек-лист</p>
+<h3 id="mps-lb4-check-report-title">После выполнения – проверка и отчёт</h3>
+<p>Проверь две настройки ШИМ отдельно: сначала медленные импульсы 5 Гц, затем регулировку яркости на 1 кГц. Потенциометр подключён к PA1, встроенный зелёный LED – к PD12 / TIM4_CH1.</p>
+<div class="lab-aftercare-part"><h4>1. Что сделать сейчас</h4>
+<ol>
+  <li>Запусти первую сборку: TIM4 от 84 МГц, PSC = 8399, ARR = 1999. В диагностическом коде первые 2 с действует тест 50 %, затем управление переходит к потенциометру. Дождись <code>startup_test_done = 1</code>.</li>
+  <li>Установи около 10 %, 50 % и 100 % по <code>duty_percent</code>. Запиши форму и длительность импульсов на 5 Гц. Для точных времён используй осциллограф или логический анализатор, если он доступен; CubeMonitor даёт лишь обзор.</li>
+  <li>Для второго опыта измени TIM4 на PSC = 83, ARR = 999, пересобери и загрузи код. При работе CubeMonitor заново выбери ELF этой сборки. Проверь плавное изменение средней яркости на 1 кГц.</li>
+</ol>
+</div>
+<div class="lab-aftercare-part"><h4>2. Как понять, что всё работает</h4>
+<ul>
+  <li>Для первой настройки период – 200 мс, высокий уровень при 10 / 50 / 100 % занимает около 20 / 100 / 200 мс. При 100 % LED горит постоянно.</li>
+  <li>Для второй настройки период – 1 мс; отдельные импульсы глазом не различимы. CubeMonitor не обязан достоверно разрешать сигнал частотой 1 кГц.</li>
+  <li><code>adc_raw</code> изменяется с ручкой, <code>duty_percent</code> – 0…100, <code>duty_cycle</code> содержит CCR в пределах 0…ARR+1. <code>adc_start_errors</code> и <code>adc_read_errors</code> должны оставаться 0.</li>
+</ul>
+</div>
+<div class="lab-aftercare-part"><h4>3. Что сохранить для отчёта</h4>
+<ul>
+  <li>Фото схемы PA1 / 3V / GND, снимки ADC и назначения PD12 в AF2 TIM4_CH1. Внешний провод к встроенному LED не нужен.</li>
+  <li>Две конфигурации PSC / ARR и расчёты частоты. Таблицу для трёх коэффициентов заполнения в каждом режиме: ADC, CCR, проценты, период и длительность высокого уровня, если измерены.</li>
+  <li>Графики или осциллограммы с подписями частоты и масштаба времени, вывод о мерцании и яркости, исходный код. Расчётные длительности и измеренные значения выдели отдельно.</li>
+</ul>
+<p class="lab-aftercare-note">Это список материалов для подготовки отчёта. Обязательный состав сверь со своим заданием и требованиями преподавателя; в результатах укажи только фактически выполненное.</p></div>
+<div class="lab-aftercare-record"><h4>Строка для своей таблицы</h4>
+<p>Режим 5 Гц / 1 кГц | duty_percent | CCR | расчёт T / tвыс | измерение (если есть) | наблюдение LED</p></div>
+<p class="lab-aftercare-trouble"><b>Если результат не совпал.</b> Если яркость не меняется – проверь окончание стартового теста, PA1 и назначение именно PD12, а не PB6. Если наблюдаются только редкие точки – проверь частоту опроса мониторинга: это ещё не означает неправильный ШИМ.</p>
+</section>
+<!-- lab-aftercare:mps:4:end -->
 </article>
-<article class="mps-work"><h2 id="lb5">ЛР5 – программный ПИ-регулятор</h2><p>ПИ-регулятор (пропорционально-интегральный) уменьшает ошибку между уставкой – желаемым значением – и выходом программной модели объекта. Коэффициент <b>Kp</b> задаёт реакцию на текущую ошибку, <b>Ki</b> – на её накопление со временем. Один потенциометр настраивает уставку и коэффициенты, две кнопки выбирают параметр и запускают опыт. Зелёный <b>LD4 (PD12)</b> показывает величину управления через ШИМ – долю времени, пока светодиод включён.</p>
+<article class="mps-work"><h2 id="lb5">ЛР5 – программный ПИ-регулятор</h2>
+<p class="lab-aftercare-jump"><a href="#mps-lb5-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>ПИ-регулятор (пропорционально-интегральный) уменьшает ошибку между уставкой – желаемым значением – и выходом программной модели объекта. Коэффициент <b>Kp</b> задаёт реакцию на текущую ошибку, <b>Ki</b> – на её накопление со временем. Один потенциометр настраивает уставку и коэффициенты, две кнопки выбирают параметр и запускают опыт. Зелёный <b>LD4 (PD12)</b> показывает величину управления через ШИМ – долю времени, пока светодиод включён.</p>
 <div class="mps-files"><a href="assets/mps/lb5-app.c" download>Скачать app.c</a><a href="assets/mps/lb5-app.h" download>Скачать app.h</a></div>
 
 <h3>Интерактивная пошаговая сборка на фото стенда</h3>
@@ -4464,6 +4598,38 @@ void App_ProcessTick(uint16_t adc_raw,
   <p>Для отдельного опыта на трёх уставках начни с Kp ≈ 4,5 и Ki ≈ 15. Расчёт даёт около 0,30 / 0,70 / 0,97 с до полосы ±2 % при уставках 25 / 50 / 75 %. Подтверди результат своим графиком.</p>
 </details>
 <p>Код модуля скомпилирован для Cortex-M4 с заголовками STM32CubeF4. В 12 программных испытаниях проверены кнопки, ШИМ, насыщение и переходные процессы. Фактическую прошивку и графики проверь на плате.</p>
+
+<!-- lab-aftercare:mps:5:start -->
+<section class="lab-aftercare" id="mps-lb5-check-report" aria-labelledby="mps-lb5-check-report-title">
+<p class="lab-aftercare-kicker">Практический чек-лист</p>
+<h3 id="mps-lb5-check-report-title">После выполнения – проверка и отчёт</h3>
+<p>После сборки проверь кнопки и настройку параметров, затем проведи опыты П- и ПИ-регулирования. Объект здесь – программная модель; зелёный LED показывает управляющий ШИМ, а не непосредственно выход объекта.</p>
+<div class="lab-aftercare-part"><h4>1. Что сделать сейчас</h4>
+<ol>
+  <li>При выключенном USB проверь PA1, PB0 и PB1 по тренажёру. Включи плату: исходно SP = 50, Kp = 2, Ki = 0, модель остановлена. Кнопка B / MODE меняет режим SP → Kp → Ki; его показывают оранжевый, красный и синий LED.</li>
+  <li>После смены режима сдвинь ручку минимум на 60 отсчётов ADC, чтобы разблокировать изменение. Диапазоны: SP 0…100, Kp 0…8, Ki 0…20 с⁻¹. Кнопкой A / START запусти модель с нуля; следующее нажатие остановит и сбросит динамику, сохранив параметры.</li>
+  <li>В CubeMonitor запиши на общей оси времени <code>g_setpoint</code>, <code>g_plant_y</code>, <code>g_control_u</code>. Сначала сравни Ki = 0 при нескольких Kp, затем включи Ki и сравни несколько сочетаний. Каждый опыт запускай заново и записывай все параметры.</li>
+</ol>
+</div>
+<div class="lab-aftercare-part"><h4>2. Как понять, что всё работает</h4>
+<ul>
+  <li><code>g_mode</code> – 0 / 1 / 2, <code>g_running</code> – состояние запуска, <code>g_pot_unlocked</code> – разблокировка ручки. <code>g_tick_count</code> растёт примерно на 100 за секунду, <code>g_adc_error_count</code> остаётся 0.</li>
+  <li>У данной модели с единичным усилением П-регулятор оставляет статическую ошибку: при SP = 50 расчётные установившиеся значения для Kp = 0,5 / 2 / 8 – примерно 16,7 / 33,3 / 44,4. Это ориентиры модели, не готовые результаты опыта.</li>
+  <li>ПИ-регулятор при подходящих коэффициентах уменьшает установившуюся ошибку; характер перехода зависит от Kp и Ki. Управление ограничено 0…100. Колебательный переход только изменением Kp при Ki = 0 для этой модели ожидать не следует.</li>
+</ul>
+</div>
+<div class="lab-aftercare-part"><h4>3. Что сохранить для отчёта</h4>
+<ul>
+  <li>Фото подключения, настройки ADC и таймеров, описание программной модели и формулы регулятора с ограничением и защитой интегратора.</li>
+  <li>Собственные графики задания, выхода и управления для П- и ПИ-опытов; на каждом подпиши SP, Kp, Ki и момент START. При сравнении заданий используй, например, 25 / 50 / 75 и запиши реальные значения.</li>
+  <li>Таблицу коэффициентов, установившейся ошибки, перерегулирования и времени установления. Заранее выбери полосу ±2 % или ±5 % и считай время от START. Укажи источник данных и приложи код.</li>
+</ul>
+<p class="lab-aftercare-note">Это список материалов для подготовки отчёта. Обязательный состав сверь со своим заданием и требованиями преподавателя; в результатах укажи только фактически выполненное.</p></div>
+<div class="lab-aftercare-record"><h4>Строка для своей таблицы</h4>
+<p>№ опыта | SP | Kp | Ki, с⁻¹ | yуст | ошибка | перерегулирование | время и полоса установления</p></div>
+<p class="lab-aftercare-trouble"><b>Если результат не совпал.</b> Если ручка не действует – проверь режим и <code>g_pot_unlocked</code>, затем сдвинь её дальше. Если графики стоят – <code>g_running</code>, TIM6, START в мониторинге и актуальный ELF. В этой работе PB1 – вход MODE; зуммер к нему не подключают.</p>
+</section>
+<!-- lab-aftercare:mps:5:end -->
 </article>
 
 <aside class="mps-work">

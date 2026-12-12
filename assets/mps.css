@@ -929,3 +929,29 @@ body[data-page="objekty"] .mps-work h2 { scroll-margin-top: 72px; }
   .lw-btn-all { margin-left: 0; width: 100%; }
   .lw-leg-sep { margin-left: 0; }
 }
+
+/* lab-aftercare:start */
+.lab-aftercare-jump { margin: 12px 0 20px; }
+.lab-aftercare-jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); font-size: 15px; font-weight: 650; line-height: 1.5; text-decoration: none; }
+.lab-aftercare-jump a:hover { border-color: var(--link); text-decoration: underline; }
+.lab-aftercare-jump a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.lab-aftercare { scroll-margin-top: 24px; margin: 32px 0 20px; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--line); border-top: 4px solid var(--link); border-radius: 14px; background: var(--surface); color: var(--ink); overflow-wrap: anywhere; }
+.lab-aftercare .lab-aftercare-kicker { margin: 0 0 8px; color: var(--link); font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.lab-aftercare h3 { margin: 0 0 12px; font-size: clamp(21px, 3vw, 27px); line-height: 1.25; }
+.lab-aftercare h4 { margin: 0 0 10px; font-size: 17px; line-height: 1.4; }
+.lab-aftercare-part { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; }
+.lab-aftercare ol, .lab-aftercare ul { padding-left: 24px; margin: 0; }
+.lab-aftercare li { margin: 0 0 10px; padding-left: 3px; line-height: 1.65; }
+.lab-aftercare li:last-child { margin-bottom: 0; }
+.lab-aftercare code { white-space: normal; overflow-wrap: anywhere; }
+.lab-aftercare .lab-aftercare-note { margin: 14px 0 0; font-size: 14px; line-height: 1.6; }
+.lab-aftercare-record { padding: 14px 16px; margin-top: 20px; border-radius: 9px; background: var(--soft); border: 1px solid var(--line); }
+.lab-aftercare-record h4 { font-size: 14px; }
+.lab-aftercare-record p { margin: 0; font-size: 14px; line-height: 1.7; }
+.lab-aftercare .lab-aftercare-trouble { margin: 18px 0 0; line-height: 1.65; }
+@media (max-width: 600px) {
+  .lab-aftercare { margin-top: 24px; padding: 17px 15px; }
+  .lab-aftercare-jump a { width: 100%; box-sizing: border-box; }
+  .lab-aftercare li { line-height: 1.6; }
+}
+/* lab-aftercare:end */
