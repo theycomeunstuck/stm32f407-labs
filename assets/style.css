@@ -268,6 +268,11 @@ svg.dg{font-family:system-ui,"Segoe UI",sans-serif;font-size:15px;color:var(--in
   body{font-size:16px}
   .hero{padding:16px}
 }
+@media (max-width:560px){
+  .top{gap:4px;padding-inline:8px;justify-content:space-between}
+  .top a.brand,.top .grow{display:none}
+  .top a.always-tab{font-size:13.5px;padding:3px 6px}
+}
 @media print{
   .top,.side,.pager,.qa-tools,.rate{display:none!important}
   .layout{display:block}

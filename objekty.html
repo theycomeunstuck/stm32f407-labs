@@ -7,13 +7,14 @@
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/mps.css">
+<link rel="stylesheet" href="assets/objekty-tests.css">
 <script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-page="objekty">
-<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html" aria-current="page">Объекты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html" aria-current="page">Объекты</a><a class="always-tab" href="objekty-tests.html">Билеты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
 <div class="layout">
 <aside class="side" id="side">
-  <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html" aria-current="page">⚙️ Объекты</a><a href="index.html">🔌 МПС – сборка</a></nav>
+  <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html" aria-current="page">⚙️ Объекты</a><a href="objekty-tests.html">🎯 Билеты ЛР2–ЛР4</a><a href="index.html">🔌 МПС – сборка</a></nav>
   <div class="side-h">На этой странице</div><nav class="toc"><a href="#lb1">ЛР1 – Знакомство со средой моделирования CLASSiC-3.01</a><a href="#lb2">ЛР2 – Характеристики типовых динамических звеньев</a><a href="#lb3">ЛР3 – Устойчивость стационарных систем автоматического управления</a><a href="#lb4">ЛР4 – Настройка регуляторов одноконтурных систем (МО и СО)</a><a href="#lb5">ЛР5 – Добро пожаловать в Engee (база Julia, матрицы и маски)</a><a href="#lb6">ЛР6 – Основы программирования в Engee (функции, ветвления и циклы)</a><a href="#lb7">ЛР7 – Визуальное моделирование в Engee (непрерывная и дискретная динамика)</a><a href="#lb8">ЛР8 – Моделирование САУ в Engee (объект мотор–линза и ПИД-регулятор)</a></nav>
   
 </aside>
@@ -75,7 +76,16 @@
     </a>
   </div>
 
+  <div class="exam-promo-card">
+    <div>
+      <b>Тренажёр билетов-тестов к защите ЛР2–ЛР4 (75 вопросов)</b>
+      <span>Приоритет: ЛР2 (36 вопр.) → ЛР3 (24 вопр.) → ЛР4 (15 вопр.). 5 готовых билетов, 9 тем, SVG-графики и разбор ошибок.</span>
+    </div>
+    <a class="exam-btn" href="objekty-tests.html">Открыть тренажёр</a>
+  </div>
+
   <nav class="mps-jump" aria-label="Лабораторные работы по Объектам">
+    <a href="objekty-tests.html">🎯 Билеты и тесты ЛР2–ЛР4</a>
     <a href="#lb1">ЛР1 · CLASSiC</a>
     <a href="#lb2">ЛР2 · Звенья</a>
     <a href="#lb3">ЛР3 · Устойчивость</a>
@@ -193,7 +203,10 @@
 <article class="mps-work">
   <header>
     <h2 id="lb2">ЛР2 – Характеристики типовых динамических звеньев</h2>
-<p class="lab-aftercare-jump"><a href="#objekty-lb2-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<div class="lab-links-row">
+  <p class="lab-aftercare-jump"><a href="#objekty-lb2-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+  <p class="lab-quiz-jump"><a href="objekty-tests.html#ticket=ticket-lb2-core">🎯 Пройти билет-тест по ЛР2</a></p>
+</div>
     <p>Моделирование восьми типовых звеньев САУ в <b>CLASSiC-3.01</b>: связь между дифференциальным уравнением, передаточной функцией, полюсами/нулями, переходными и частотными характеристиками, а также реальными исполнительными механизмами.</p>
   </header>
 
@@ -328,7 +341,10 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <article class="mps-work">
   <header>
     <h2 id="lb3">ЛР3 – Устойчивость стационарных систем автоматического управления</h2>
-<p class="lab-aftercare-jump"><a href="#objekty-lb3-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<div class="lab-links-row">
+  <p class="lab-aftercare-jump"><a href="#objekty-lb3-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+  <p class="lab-quiz-jump"><a href="objekty-tests.html#ticket=ticket-lb3">🎯 Пройти билет-тест по ЛР3</a></p>
+</div>
     <p>Комплексная проверка устойчивости замкнутой САУ скоростью двигателя постоянного тока МИ-42 (с ЭМУ-50А3) в <b>CLASSiC-3.01</b> четырьмя независимыми способами: по полюсам, по критериям Найквиста, Михайлова и Рауса–Гурвица, плюс экспериментальный выход на границу устойчивости.</p>
   </header>
 
@@ -469,7 +485,10 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <article class="mps-work">
   <header>
     <h2 id="lb4">ЛР4 – Настройка регуляторов одноконтурных систем (МО и СО)</h2>
-<p class="lab-aftercare-jump"><a href="#objekty-lb4-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<div class="lab-links-row">
+  <p class="lab-aftercare-jump"><a href="#objekty-lb4-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+  <p class="lab-quiz-jump"><a href="objekty-tests.html#ticket=ticket-lb4">🎯 Пройти билет-тест по ЛР4</a></p>
+</div>
     <p>Изучение типовых законов регулирования (П, И, ПИ, ПД, ПИД) и сравнение двух инженерных методик настройки в <b>CLASSiC-3.01</b>: <b>модульного оптимума (МО)</b> с ПИ-регулятором и <b>симметричного оптимума (СО)</b> с ПИД-регулятором при отработке задания (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>) и возмущения (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>).</p>
   </header>
 

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Объекты – билеты-тесты ЛР2–ЛР4</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mps.css">
+<link rel="stylesheet" href="assets/objekty-tests.css">
+<script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="objekty-tests">
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="objekty-tests.html" aria-current="page">Билеты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<div class="layout">
+<aside class="side" id="side">
+  <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html">⚙️ Объекты</a><a href="objekty-tests.html" aria-current="page">🎯 Билеты ЛР2–ЛР4</a><a href="index.html">🔌 МПС – сборка</a></nav>
+  <div class="side-h">В тренажёре</div>
+  <nav class="toc">
+    <a href="#home" id="exam-home-link">Обзор и статистика</a>
+    <a href="#guide">Вводный гайд (5 минут)</a>
+    <a href="#tickets">Готовые билеты (1–5)</a>
+    <a href="#topics">Подготовка по темам (9)</a>
+    <a href="#modes">Случайный билет и ошибки</a>
+  </nav>
+  <div class="side-h">Конспекты</div>
+  <nav class="toc">
+    <a href="objekty.html#lb2">ЛР2 · Типовые звенья</a>
+    <a href="objekty.html#lb3">ЛР3 · Устойчивость САУ</a>
+    <a href="objekty.html#lb4">ЛР4 · Регуляторы (МО и СО)</a>
+  </nav>
+</aside>
+<main id="exam-root" tabindex="-1">
+  <p>Загружаем банк вопросов ЛР2–ЛР4…</p>
+</main>
+</div>
+
+<template id="objekty-guide-template">
+  <details class="exam-guide" id="guide">
+    <summary><span>Вводный гайд: шпаргалка к защите ЛР2–ЛР4</span><span class="exam-guide-time">5 минут</span></summary>
+    <div class="exam-guide-body">
+      <p>На защите в CLASSiC-3.01 спрашивают не зазубривание таблиц, а <strong>связь между формулой, полюсами, графиками и реальным механизмом</strong>. Пройди этот конспект, прежде чем открывать билеты.</p>
+      <div data-exam-fig="guide-overview" data-exam-cap="Сводная шпаргалка: ЛР2 (типовые реакции), ЛР3 (Найквист и Михайлов), ЛР4 (ЛАЧХ МО и СО)"></div>
+      <ol>
+        <li><strong>Приоритет №1 – ЛР2 (типовые звенья).</strong> Все 8 звеньев получаются из ДУ <code>a₀y″ + a₁y′ + a₂y = b₀x′ + b₁x</code>. Элементарных три (№ 1, 5, 7), статических четыре (№ 1–4, <code>a₂ ≠ 0</code> и <code>b₁ ≠ 0</code>). У звена 2-го порядка при <code>T₁ ≥ 2T₂</code> полюсы вещественные (апериодическое), при <code>T₁ &lt; 2T₂</code> – комплексные (колебательное). Увеличение <code>k → 2k</code> удваивает амплитуды и поднимает ЛАЧХ на <strong>+6,02 дБ</strong>, не меняя полюсов, фазы и относительного <code>σ</code>.</li>
+        <li><strong>Приоритет №2 – ЛР3 (устойчивость).</strong> Исследуется САУ скоростью ДПТ МИ-42 с ЭМУ-50А3 (4-й порядок). Все 4 критерия должны согласоваться: левые полюсы (<code>Re p &lt; 0</code>); Найквист не охватывает <code>(−1; j0)</code>; Михайлов для <code>W(s) = D(s)/1</code> обходит 4 квадранта против часовой стрелки; по Гурвицу границу задаёт <code>Δ₃ = 0</code> (<code>Kос,кр ≈ 0,5836</code>, <code>ω₀ = ωπ ≈ 4,93 рад/с</code>).</li>
+        <li><strong>Приоритет №3 – ЛР4 (регуляторы МО и СО).</strong> 5 законов: П, И, ПИ, ПД, ПИД. В CLASSiC-3.01 ПИД задаётся тремя ветвями после <code>kр</code>: <code>PROP = (Tи + Tд)/Tи</code>, <code>INT = 1/(Tи·s)</code>, <code>DIF = Tд·s</code>. Для объекта без интегратора (<code>T₀₂ ≤ 4T₀₁</code>) – <strong>МО</strong> (ПИ, <code>σ ≈ 4,3 %</code>, лучше по заданию). Для объекта с интегратором (<code>T₀₁ &lt; T₀₂</code>) – <strong>СО</strong> (ПИД, <code>σ ≈ 43 %</code>, симметричная ЛАЧХ <code>−40/−20/−40</code>, полностью гасит линейное возмущение).</li>
+      </ol>
+
+      <div class="tablewrap exam-guide-table">
+        <table>
+          <thead><tr><th>№ и звено ЛР2</th><th>W(s)</th><th>Полюсы / нули</th><th>Реальный исполнительный механизм</th></tr></thead>
+          <tbody>
+            <tr><td>1. Пропорциональное</td><td><code>k</code></td><td>нет</td><td>Моментный двигатель (ток → момент, натяжение ленты)</td></tr>
+            <tr><td>2. Апериодическое 1-го пор.</td><td><code>k / (Ts + 1)</code></td><td><code>−1/T</code></td><td>ДПТ без индуктивности якоря (напряжение → скорость, конвейер)</td></tr>
+            <tr><td>3. Апериодическое 2-го пор.</td><td><code>k / (T₂²s² + T₁s + 1)</code>, <code>T₁ ≥ 2T₂</code></td><td>2 вещ. &lt; 0</td><td>Электропривод подачи станка (с учётом индуктивности и механики)</td></tr>
+            <tr><td>4. Колебательное 2-го пор.</td><td><code>k / (T₂²s² + T₁s + 1)</code>, <code>T₁ &lt; 2T₂</code></td><td><code>−α ± jωd</code></td><td>Привод каретки с упругим ремнём (позиционирование головки)</td></tr>
+            <tr><td>5. Идеальное интегрирующее</td><td><code>k / s</code></td><td><code>0</code></td><td>Гидроцилиндр без утечек (расход → перемещение штока)</td></tr>
+            <tr><td>6. Реальное интегрирующее</td><td><code>k / (s(Ts + 1))</code></td><td><code>0</code> и <code>−1/T</code></td><td>Привод поворотного стола (напряжение → угол поворота)</td></tr>
+            <tr><td>7. Идеальное дифференцирующее</td><td><code>ks</code></td><td>нуль <code>0</code></td><td>Вязкий демпфер (перемещение → сила сопротивления)</td></tr>
+            <tr><td>8. Реальное дифференцирующее</td><td><code>ks / (Ts + 1)</code></td><td>нуль <code>0</code>, полюс <code>−1/T</code></td><td>Демпфер с упругим креплением в манипуляторе</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="exam-guide-examples">
+        <summary>7 типовых ловушек на защите (прочитай перед тестом)</summary>
+        <ol>
+          <li><strong>Обрезанная ЛАЧХ в CLASSiC-3.01.</strong> По умолчанию старт идёт с <code>ω = 1 рад/с</code> – обязательно снижай до <code>0,001 рад/с</code>, иначе пропадают низкие частоты и начало АФХ.</li>
+          <li><strong>Число <code>1e−4932</code> в полиноме.</strong> Это машинный ноль программы, а не ошибка модели.</li>
+          <li><strong>Абсолютный выброс vs относительное <code>σ</code> (%).</strong> При удвоении <code>k</code> уровень и пик удваиваются оба, поэтому относительное <code>σ</code> остаётся прежним!</li>
+          <li><strong>Резонанс бывает не у каждого колебательного звена.</strong> Колебания на <code>h(t)</code> есть при <code>0 &lt; ζ &lt; 1</code>, а пик на АЧХ появляется только при <code>ζ &lt; √2/2 ≈ 0,707</code>.</li>
+          <li><strong>Где размыкать контур для Найквиста.</strong> Размыкай перед входом ЭМУ и назначай выход на блок ОС – иначе <code>Kос</code> выпадет из петли.</li>
+          <li><strong>Колебательная граница по Гурвицу.</strong> Для полинома 4-го порядка границу задаёт <code>Δ₃ = 0</code>, а не <code>a₀ = 0</code> (равенство <code>a₀ = 0</code> даёт нулевой корень, а не мнимую пару <code>±jω₀</code>).</li>
+          <li><strong>Почему <code>ωср</code> у МО ниже <code>1/(2T₀₁)</code>.</strong> Асимптотическая ломаная выше реальной кривой возле частоты сопряжения <code>1/T₀₁</code>; точная частота среза ≈ <code>0,455/T₀₁</code> (примерно на 9 % ниже <code>0,5/T₀₁</code>).</li>
+        </ol>
+      </details>
+
+      <a class="exam-btn secondary" href="#tickets">Перейти к билетам</a>
+    </div>
+  </details>
+</template>
+
+<dialog class="exam-zoom-dialog" id="exam-zoom-dialog" aria-labelledby="exam-zoom-title">
+  <div class="exam-zoom-head">
+    <b id="exam-zoom-title">Схема к вопросу</b>
+    <button type="button" class="exam-btn secondary" id="exam-zoom-close" aria-label="Закрыть схему">Закрыть</button>
+  </div>
+  <div class="exam-zoom-body" id="exam-zoom-body"></div>
+</dialog>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<script src="assets/app.js"></script>
+<script src="assets/objekty-figures.js"></script>
+<script src="assets/objekty-bank.js"></script>
+<script src="assets/objekty-trainer.js"></script>
+</body>
+</html>
