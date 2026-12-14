@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАУ – билеты-тесты и база знаний (ЛР1–ЛР6 + ПР3)</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/exam.css">
+<script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="tau-tests" data-subject="tau">
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="tickets.html" aria-current="page">Билеты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<div class="layout">
+<aside class="side" id="side">
+  <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html">⚙️ Объекты</a><a href="index.html">🔌 МПС – сборка</a></nav>
+  <div class="side-h">В тренажёре</div>
+  <nav class="toc">
+    <a href="#home" id="exam-home-link">Обзор и статистика</a>
+    <a href="#guide">Быстрый гайд с нуля</a>
+    <a href="#tickets">Готовые билеты (1–7)</a>
+    <a href="#topics">Подготовка по темам (6)</a>
+    <a href="#modes">Случайный билет и ошибки</a>
+  </nav>
+  <div class="side-h">Другие предметы</div>
+  <nav class="toc">
+    <a href="tickets.html">Все билеты (каталог)</a>
+    <a href="objekty-tests.html">Объекты (ЛР2–ЛР4)</a>
+    <a href="mps-tests.html">МПС (ЛР1–ЛР5)</a>
+  </nav>
+</aside>
+<main id="exam-root" tabindex="-1">
+  <p>Загружаем банк вопросов ТАУ (ЛР1–ЛР6 + ПР3)…</p>
+</main>
+</div>
+
+<template id="tau-guide-template">
+  <details class="exam-guide" id="guide">
+    <summary><span>Быстрый гайд с нуля: база знаний ТАУ (ЛР1–ЛР6 + ПР3)</span><span class="exam-guide-time">7–9 минут</span></summary>
+    <div class="exam-guide-body">
+      <p>Компактный конспект по всем шести лабораторным и ПР3 (Simulink / Multisim): где важно <strong>один раз понять механику</strong>, а где <strong>достаточно опираться на готовые формулы и критерии</strong>.</p>
+
+      <div class="exam-guide-grid">
+        <div class="exam-guide-mini">
+          <div data-exam-fig="tau-guide-links" data-exam-cap="ЛР1 · Реакции h(t) пяти типовых звеньев"></div>
+          <div class="exam-html-legend">
+            <span><i style="background:var(--c1)"></i>пропорц. / апериод.</span>
+            <span><i style="background:var(--c2)"></i>колебательное</span>
+            <span><i style="background:var(--c3)"></i>интегратор</span>
+          </div>
+        </div>
+        <div class="exam-guide-mini">
+          <div data-exam-fig="tau-guide-quality" data-exam-cap="ЛР4 · Прямые показатели качества на h(t)"></div>
+          <div class="exam-html-legend">
+            <span><i style="background:var(--c1)"></i>h(t) и h<sub>max</sub></span>
+            <span><i style="background:var(--good)"></i>коридор ±5 %</span>
+            <span><i style="background:var(--bad)"></i>e<sub>ст</sub></span>
+          </div>
+        </div>
+      </div>
+
+      <section class="guide-part">
+        <h3>Часть 1. ЛР1 и ПР3 – временные характеристики и RC/ОУ-модели</h3>
+        <p>Переходная характеристика <code>h(t)</code> – реакция на ступеньку <code>1(t)</code>; импульсная (весовая) <code>w(t) = h′(t)</code> – реакция на дельта-импульс <code>δ(t)</code>.</p>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>Смысл <code>K</code>, <code>T</code> и <code>ξ</code>:</strong> <code>K</code> масштабирует амплитуду (или скорость накопления у интегратора); <code>T</code> задаёт масштаб времени (больше <code>T</code> – медленнее процесс, относительное <code>σ</code> при фиксированном <code>ξ</code> не меняется!); рост <code>ξ</code> гасит колебания и уменьшает выброс.</li>
+              <li><strong>Численный импульс в Simulink:</strong> идеальный <code>δ(t)</code> бесконечен, поэтому его заменяют узким прямоугольником единичной площади <code>A · Δt = 1</code> (например, <code>2000 × 0,0005 с</code>). А для блока <code>Derivative</code> ступеньку сдвигают на один шаг <code>dt</code>, иначе решатель выдаст ноль в <code>t = 0</code>.</li>
+              <li><strong>Физика ПР3:</strong> активный интегратор на ОУ (<code>R</code> на входе, <code>C</code> в ОС) даёт линейный рост («рампу») со скоростью <code>K = 1/(RC)</code>; пассивная дифференцирующая RC-цепь (<code>C</code> на входе, <code>R</code> на землю) пропускает только фронты в виде коротких «иголок» с <code>T = RC</code>.</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Отложить доказательство</span>
+            <ul>
+              <li>Формально различай распределения <code>δ(t)</code> и <code>δ′(t)</code> только на уровне смысла: в численном графике это конечные пики, зависящие от шага <code>dt</code>.</li>
+              <li>Реакции 5 звеньев держи одной строкой в таблице ниже.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tablewrap exam-guide-table">
+          <table>
+            <thead><tr><th>Звено ЛР1</th><th>W(s)</th><th>h(t) на ступеньку 1(t)</th><th>w(t) на импульс δ(t)</th></tr></thead>
+            <tbody>
+              <tr><td>Пропорциональное</td><td><code>K</code></td><td><code>K · 1(t)</code></td><td><code>K · δ(t)</code></td></tr>
+              <tr><td>Интегрирующее</td><td><code>K / s</code></td><td><code>K t · 1(t)</code></td><td><code>K · 1(t)</code></td></tr>
+              <tr><td>Дифференцирующее</td><td><code>K s</code></td><td><code>K · δ(t)</code></td><td><code>K · δ′(t)</code></td></tr>
+              <tr><td>Апериодическое 1-го пор.</td><td><code>K / (Ts + 1)</code></td><td><code>K(1 − e<sup>−t/T</sup>)</code></td><td><code>(K/T)e<sup>−t/T</sup></code></td></tr>
+              <tr><td>Колебательное 2-го пор.</td><td><code>K / (T²s² + 2ξTs + 1)</code></td><td>затух. колебания около <code>K</code></td><td>затух. синусоида</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-part">
+        <h3>Часть 2. ЛР2 – частотные характеристики и Model Linearizer</h3>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>Две формулы Боде:</strong> амплитуду переводим как <code>L(ω) = 20 lg|W(jω)|</code> дБ; фазу считаем через <code>−atan2(Im, Re)</code> (в градусах умножением на <code>180/π</code>), потому что обычный <code>atan</code> теряет квадрант после <code>−90°</code>!</li>
+              <li><strong>Эксперимент с синусоидой:</strong> частоты берём равномерно по логарифмической шкале (<code>0,1ω<sub>n</sub> … 10ω<sub>n</sub></code>) и перед замером ждём затухания переходного процесса (ориентир <code>~5T/ξ</code> для колебательного звена).</li>
+              <li><strong>Резонансный пик:</strong> <code>ω<sub>n</sub> = 1/T</code>, пик на <code>ω<sub>r</sub> = ω<sub>n</sub>√(1 − 2ξ²)</code> высотой <code>M<sub>max</sub> = 1/[2ξ√(1 − ξ²)]</code>. На редкой дискретной сетке измеренный максимум обычно чуть ниже теоретического.</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Запомнить одной строкой</span>
+            <ul>
+              <li>Точки линейного анализа в Simulink: <code>Input Perturbation</code> на входе и <code>Output Measurement</code> на выходе.</li>
+              <li>При линеаризации блок <code>Continuous Derivative</code> заменяется регуляризованным <code>s/(cs + 1)</code> (<code>c ≈ 10<sup>−4</sup> с</code>) – это относится к модели линеаризации, а не к идеальному расчёту.</li>
+              <li><code>τ<sub>φ</sub> = −φ<sub>рад</sub>/ω</code> – эквивалентный сдвиг по фазе на данной частоте, а не постоянное транспортное запаздывание.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-part">
+        <h3>Часть 3. ЛР3 и ЛР4 – свёртывание схем и показатели качества</h3>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>4 правила ЛР3:</strong> последовательно – <code>W₁·W₂</code>; параллельно – <code>W₁ + W₂</code>; отрицательная ОС – <code>G/(1 + GH)</code>; положительная ОС – <code>G/(1 − GH)</code>.</li>
+              <li><strong>Перенос без ошибок:</strong> при сдвиге узла ветвления <em>вправо</em> за блок <code>W</code> в ответвлении ставим <code>1/W</code> (чтобы сигнал остался прежним!); при сдвиге <em>влево</em> – умножаем на <code>W</code>. Всегда проверяй упрощённую ПФ и исходную схему на одном <code>Scope</code>!</li>
+              <li><strong>Качество ЛР4:</strong> <code>σ = (h<sub>max</sub> − h<sub>уст</sub>)/h<sub>уст</sub> · 100 %</code>; <code>t<sub>рег</sub></code> – момент <em>последнего</em> входа и удержания внутри коридора <code>±5 %</code>; <code>t<sub>н</sub></code> – первое достижение <code>h<sub>уст</sub></code>; <code>e<sub>ст</sub> = 1 − h<sub>уст</sub></code> (для единичной ступеньки: <code>1/(1+K)</code> в статической петле и <code>0</code> при наличии интегратора).</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Отложить доказательство</span>
+            <ul>
+              <li>Прямые формулы через <code>ln σ</code> для нетиповых систем не зубри – в ЛР4 показатели снимают курсорами прямо с графика <code>h(t)</code>.</li>
+              <li>Влияние <code>ξ</code>: меньше <code>ξ</code> → больше <code>σ</code>, больше колебаний <code>N</code> и обычно больше <code>t<sub>рег</sub></code>; слишком большое <code>ξ &gt; 1</code> убирает выброс, но затягивает нарастание.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-part">
+        <h3>Часть 4. ЛР5 и ЛР6 – алгебраические и частотные критерии устойчивости</h3>
+        <p>Для типовой замкнутой системы с разомкнутой ПФ <code>W(s) = K / [s(T₁s + 1)(T₂s + 1)]</code> характеристический полином равен <code>D(s) = T₁T₂s³ + (T₁ + T₂)s² + s + K</code>.</p>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>Гурвиц (3-й порядок):</strong> одних положительных коэффициентов мало! Нужен главный минор <code>Δ₂ = a₂a₁ − a₃a₀ &gt; 0</code>. Подстановка даёт красивую формулу границы: <code>K<sub>кр</sub> = (T₁ + T₂) / (T₁T₂)</code>.</li>
+              <li><strong>Раус:</strong> число смен знака в первом столбце равно числу корней с <code>Re &gt; 0</code>. Нулевая строка сигнализирует о симметричной паре корней (например <code>±jω₀</code>) – её заменяют производной вспомогательного полинома из строки выше.</li>
+              <li><strong>Найквист и Михайлов:</strong> при устойчивом разомкнутом контуре годограф <code>L(jω)</code> не должен охватывать <code>(−1; j0)</code>; полюс <code>s = 0</code> обходится малой дугой. По Михайлову вектор <code>D(jω)</code> для 3-го порядка должен стартовать на <code>+Re</code> и последовательно пройти 3 квадранта (<code>I → II → III</code>), не попадая в <code>(0; 0)</code> (эквивалентно перемежаемости корней <code>Re</code> и <code>Im</code>).</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Запомнить одной строкой</span>
+            <ul>
+              <li>Запас по фазе <code>γ</code> измеряется при <code>|L| = 1</code> (<code>0 дБ</code>) до <code>−180°</code>.</li>
+              <li>Запас по модулю <code>L<sub>з</sub></code> измеряется при <code>φ = −180°</code> до <code>0 дБ</code>.</li>
+              <li>Запас по усилению равен <code>K<sub>кр</sub> / K</code> (в децибелах – <code>20 lg(K<sub>кр</sub>/K)</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <details class="exam-guide-examples">
+        <summary>6 частых ловушек на защите ТАУ</summary>
+        <ol>
+          <li>Положительность всех коэффициентов полинома 3-й степени – необходимое, но <em>не достаточное</em> условие устойчивости (нужно ещё <code>Δ₂ &gt; 0</code>).</li>
+          <li>В ЛР2 забывают <code>atan2</code> и используют <code>atan</code> – фаза «перескакивает» вместо плавного перехода через <code>−90°</code> к <code>−180°</code>.</li>
+          <li>Время регулирования <code>t<sub>рег</sub></code> считают по <em>первому</em> входу в коридор <code>±5 %</code>, а нужно по <em>последнему</em> (после которого сигнал больше не выходит!).</li>
+          <li>При переносе узла ветвления путают <code>W</code> и <code>1/W</code> – проверяй, что выражение сигнала в ответвлении не изменилось.</li>
+          <li>В ЛР4 для объекта с единичной ОС статическая ошибка <code>e<sub>ст</sub></code> рассчитывается от <code>h<sub>уст</sub></code>, а перерегулирование <code>σ</code> – в процентах именно от <code>h<sub>уст</sub></code>, а не от входа!</li>
+          <li>Для системы с интегратором <code>1/s</code> на годографе Найквиста забывают обходную дугу вокруг <code>s = 0</code>.</li>
+        </ol>
+      </details>
+
+      <a class="exam-btn secondary" href="#tickets">Перейти к билетам</a>
+    </div>
+  </details>
+</template>
+
+<dialog class="exam-zoom-dialog" id="exam-zoom-dialog" aria-labelledby="exam-zoom-title">
+  <div class="exam-zoom-head">
+    <b id="exam-zoom-title">Схема к вопросу</b>
+    <button type="button" class="exam-btn secondary" id="exam-zoom-close" aria-label="Закрыть схему">Закрыть</button>
+  </div>
+  <div class="exam-zoom-body" id="exam-zoom-body"></div>
+</dialog>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<script src="assets/app.js"></script>
+<script src="assets/exam-engine.js"></script>
+<script src="assets/tau-figures.js"></script>
+<script src="assets/tau-bank.js"></script>
+<script>
+window.mountExam(document.getElementById("exam-root"), {
+  subjectId: "tau",
+  storageKey: "tau.exam.tau.v2",
+  title: "Билеты-тесты по ТАУ (ЛР1–ЛР6 + ПР3)",
+  lead: "Короткая база знаний и тренажёр по всему курсу лабораторных работ в Simulink: временные и частотные характеристики, RC/ОУ-модели, структурные схемы, показатели качества, Гурвиц/Раус и Найквист/Михайлов.",
+  allModeTitle: "Весь банк ТАУ (ЛР1–ЛР6 + ПР3)",
+  ticketsLead: "Шесть билетов по лабораторным работам (ЛР1 + ПР3, ЛР2–ЛР6) и итоговый микс на 24 вопроса.",
+  weightedLabel: "Учитывать веса разделов курса",
+  defaultSize: 20,
+  data: window.TAU_EXAM_DATA,
+  figures: window.TAU_FIGURES,
+  guideTemplateId: "tau-guide-template",
+  subjectLinks: [
+    { label: "Все предметы", href: "tickets.html" },
+    { label: "Объекты", href: "objekty-tests.html" },
+    { label: "МПС", href: "mps-tests.html" },
+    { label: "ТАУ", href: "tau-tests.html", current: true },
+  ],
+});
+</script>
+</body>
+</html>

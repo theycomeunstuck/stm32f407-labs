@@ -7,14 +7,15 @@
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/mps.css">
+<link rel="stylesheet" href="assets/exam.css">
 <script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body data-page="mps">
-<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="objekty-tests.html">Билеты</a><a class="always-tab" href="index.html" aria-current="page">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<body data-page="mps" data-subject="mps">
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="tickets.html">Билеты</a><a class="always-tab" href="index.html" aria-current="page">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
 <div class="layout">
 <aside class="side" id="side">
   <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html">⚙️ Объекты</a><a href="index.html" aria-current="page">🔌 МПС – сборка</a></nav>
-  <div class="side-h">На этой странице</div><nav class="toc"><a href="#rules">5 правил, чтобы ничего не сжечь и не застрять</a><a href="#lb1">ЛР1 – линейный индикатор (GPIO + TIM6)</a><a href="#lb2">ЛР2 – АЦП и пороги напряжения (ADC1 + TIM6)</a><a href="#lb3">ЛР3 – конвейер и сигнализация (3 таймера + ИК)</a><a href="#lb4">ЛР4 – управление яркостью через ШИМ (TIM4_CH1)</a><a href="#lb5">ЛР5 – программный ПИ-регулятор</a><a href="#refs">Документация ST</a></nav>
+  <div class="side-h">На этой странице</div><nav class="toc"><a href="#mps-quick-guide">Быстрый гайд с нуля</a><a href="#rules">5 правил, чтобы ничего не сжечь и не застрять</a><a href="#lb1">ЛР1 – линейный индикатор (GPIO + TIM6)</a><a href="#lb2">ЛР2 – АЦП и пороги напряжения (ADC1 + TIM6)</a><a href="#lb3">ЛР3 – конвейер и сигнализация (3 таймера + ИК)</a><a href="#lb4">ЛР4 – управление яркостью через ШИМ (TIM4_CH1)</a><a href="#lb5">ЛР5 – программный ПИ-регулятор</a><a href="#refs">Документация ST</a></nav>
 
 </aside>
 <main>
@@ -51,7 +52,16 @@
     </a>
   </div>
 
+  <div class="exam-promo-card">
+    <div>
+      <b>Тренажёр билетов-тестов по МПС (ЛР1–ЛР5 · 60 вопросов)</b>
+      <span>6 готовых билетов, 6 тем, SVG-схемы тактирования, АЦП, ШИМ и ПИ-регулятора, разбор ошибок.</span>
+    </div>
+    <a class="exam-btn" href="mps-tests.html">Открыть тренажёр</a>
+  </div>
+
   <nav class="mps-jump" aria-label="Лабораторные работы">
+    <a href="#mps-quick-guide">⚡ Быстрый гайд с нуля</a>
     <a href="#rules">⚡ 5 правил и база CubeMX</a>
     <a href="#wiring-cheat">🔌 Шпаргалка по пинам (ЛР2–ЛР4)</a>
     <a href="#lb1">ЛР1 · Линейный индикатор</a>
@@ -63,6 +73,34 @@
 </header>
 
 <article class="mps-work">
+  <details class="exam-guide" id="mps-quick-guide">
+    <summary><span>Быстрый гайд с нуля: STM32F407G-DISC1 и ЛР1–ЛР5</span><span class="exam-guide-time">4–5 минут</span></summary>
+    <div class="exam-guide-body">
+      <p>Короткий разбор базы перед защитой: что важно <strong>понять один раз</strong>, а что достаточно <strong>держать под рукой как правило</strong>. Полная версия со схемами – на <a href="mps-tests.html#guide">странице тренажёра МПС</a>.</p>
+      <div class="guide-cols">
+        <div class="guide-box guide-deep">
+          <span class="guide-kicker">Понять один раз</span>
+          <ul>
+            <li><strong>Таймеры (единая формула):</strong> <code>f<sub>update</sub> = f<sub>TIM</sub> / [(PSC+1)(ARR+1)]</code>. При делителе шины APB &gt; 1 таймерный такт удваивается: <code>TIM6/TIM7/TIM4</code> на APB1 → <strong>84 МГц</strong>, <code>TIM10</code> на APB2 → <strong>168 МГц</strong> (<code>PSC = 16799</code>).</li>
+            <li><strong>Безопасность входов:</strong> на аналоговые <code>PA0</code> и <code>PA1</code> нельзя подавать 5 В; <code>GND</code> всегда подключается первым, USB – последним; <code>Serial Wire</code> бережёт отладку <code>PA13/PA14</code>.</li>
+            <li><strong>12-битный АЦП:</strong> коды <code>0…4095</code>; в целых числах пишем <code>(adc_raw * 3300) / 4095</code>. Время выборки (84 или 480 тактов) ≠ период таймера (10 мс) ≠ таймаут <code>PollForConversion</code>.</li>
+            <li><strong>ШИМ и ПИ-регулятор:</strong> при <code>f<sub>PWM</sub> = 1 кГц</code> глаз усредняет свет; для честных 100 % пишут <code>CCR1 = ARR + 1</code>. В ЛР5 контур 10 мс считает <code>e = r − y</code>, <code>K<sub>p</sub>·e</code>, накапливает <code>K<sub>i</sub>·e·0,01</code> с антинасыщением.</li>
+          </ul>
+        </div>
+        <div class="guide-box guide-skim">
+          <span class="guide-kicker">Держать в памяти как правило</span>
+          <ul>
+            <li>В CubeMX всегда меняй <code>HSE</code> на <strong>8 МГц</strong>; перед CubeMonitor нажимай <code>Terminate</code> в CubeIDE.</li>
+            <li>Светодиоды Discovery: <code>PD12</code> зелёный, <code>PD13</code> оранжевый, <code>PD14</code> красный, <code>PD15</code> синий.</li>
+            <li>В ЛР2 при ровно <code>600 мВ</code> горят только <code>PD12</code> и <code>PD13</code> (строгое <code>&gt;</code>); <code>if</code> подряд, а не <code>else if</code>.</li>
+            <li>В ЛР3 правило <code>2×f</code> для писков зуммера (3 писка = 6 фронтов) и <code>== 5</code> для однократного сброса.</li>
+            <li>В ЛР4 и ЛР5 потенциометр идёт на <strong><code>PA1</code></strong> (внешний ряд P1), а не на <code>PA0</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <a class="exam-btn" href="mps-tests.html">Пройти билеты-тесты по МПС (60 вопросов)</a>
+    </div>
+  </details>
   <h2 id="rules">5 правил, чтобы ничего не сжечь и не застрять</h2>
   <div class="box warn"><div class="box-h"><span aria-hidden="true">⚠️</span> Прочитай за 30 секунд до начала пары</div>
     <ol>
@@ -141,6 +179,7 @@
   <header>
     <h2 id="lb1">ЛР1 – линейный индикатор (GPIO + TIM6)</h2>
 <p class="lab-aftercare-jump"><a href="#mps-lb1-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<p class="lab-quiz-jump"><a href="mps-tests.html#ticket=ticket-mps-lb1">🎯 Билет-тест по ЛР1 (14 вопросов)</a></p>
     <p>Самая быстрая работа: <b>внешних проводов и макетки нет вообще</b>. Работают только встроенная синяя кнопка <b>B1 (PA0)</b> и четыре светодиода по кругу <b>PD12–PD15</b>. Твой вариант 10 соответствует <b>варианту 2</b> методички из восьми вариантов (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>).</p>
   </header>
 
@@ -953,7 +992,8 @@ if (!app_have_last_tick || now_ms != app_last_tick_ms) {
 </article>
 
 <article class="mps-work"><h2 id="lb2">ЛР2 – АЦП и пороги напряжения (ADC1 + TIM6)</h2>
-<p class="lab-aftercare-jump"><a href="#mps-lb2-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>Вторая обязательная работа на завтра (вариантов в методичке нет – задание общее). Микроконтроллер каждые <b>10 мс</b> измеряет аналоговое напряжение на <b>PA0 (ADC1_IN0)</b>, переводит 12-битный код (0…4095) в милливольты и последовательно зажигает 4 встроенных LED при превышении <b>200, 400, 600 и 800 мВ на PA0</b> (что с делителем Voltage Sensor 1:5 ровно равно <b>1, 2, 3 и 4 В</b> на входе!). Всё наблюдается в реальном времени в <b>STM32CubeMonitor</b>.</p>
+<p class="lab-aftercare-jump"><a href="#mps-lb2-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<p class="lab-quiz-jump"><a href="mps-tests.html#ticket=ticket-mps-lb2">🎯 Билет-тест по ЛР2 (14 вопросов)</a></p><p>Вторая обязательная работа на завтра (вариантов в методичке нет – задание общее). Микроконтроллер каждые <b>10 мс</b> измеряет аналоговое напряжение на <b>PA0 (ADC1_IN0)</b>, переводит 12-битный код (0…4095) в милливольты и последовательно зажигает 4 встроенных LED при превышении <b>200, 400, 600 и 800 мВ на PA0</b> (что с делителем Voltage Sensor 1:5 ровно равно <b>1, 2, 3 и 4 В</b> на входе!). Всё наблюдается в реальном времени в <b>STM32CubeMonitor</b>.</p>
 
 <div class="mps-tldr">
   <div class="mps-tldr-item"><div class="mps-tldr-k">Вариант</div><div class="mps-tldr-v">Общее задание (без вариантов)</div></div>
@@ -1683,7 +1723,8 @@ int main(void)
 <!-- lab-aftercare:mps:2:end -->
 </article>
 <article class="mps-work"><h2 id="lb3">ЛР3 – конвейер и сигнализация (3 таймера + ИК)</h2>
-<p class="lab-aftercare-jump"><a href="#mps-lb3-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>Самая эффектная работа: три независимых таймера работают параллельно без единого <code>HAL_Delay()</code>! Для твоего <b>варианта 10</b>: бегущий огонёк «конвейера» на PD12–PD15 делает <b>5 шагов/с (TIM7)</b>, ИК-датчик на PA0 срабатывает примерно на <b>1,5 см</b> и мгновенно останавливает конвейер, зуммер на PB1 даёт ровно <b>3 писка по 5 Гц (TIM10)</b>, авария <b>запоминается</b>, и снять её можно только внешней кнопкой на PB0!</p>
+<p class="lab-aftercare-jump"><a href="#mps-lb3-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<p class="lab-quiz-jump"><a href="mps-tests.html#ticket=ticket-mps-lb3">🎯 Билет-тест по ЛР3 (12 вопросов)</a></p><p>Самая эффектная работа: три независимых таймера работают параллельно без единого <code>HAL_Delay()</code>! Для твоего <b>варианта 10</b>: бегущий огонёк «конвейера» на PD12–PD15 делает <b>5 шагов/с (TIM7)</b>, ИК-датчик на PA0 срабатывает примерно на <b>1,5 см</b> и мгновенно останавливает конвейер, зуммер на PB1 даёт ровно <b>3 писка по 5 Гц (TIM10)</b>, авария <b>запоминается</b>, и снять её можно только внешней кнопкой на PB0!</p>
 
 <div class="mps-tldr">
   <div class="mps-tldr-item"><div class="mps-tldr-k">Вариант 10</div><div class="mps-tldr-v">TIM7 = 5 Гц · ИК ≈ 1,5 см · Зуммер = 5 Гц (3 раза)</div></div>
@@ -2407,7 +2448,8 @@ void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *adc)
 <!-- lab-aftercare:mps:3:end -->
 </article>
 <article class="mps-work"><h2 id="lb4">ЛР4 – управление яркостью через ШИМ (TIM4_CH1)</h2>
-<p class="lab-aftercare-jump"><a href="#mps-lb4-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>Бонусная работа, которую реально дожать за последние 25–30 минут, потому что <b>проводов всего три</b>! Потенциометр на <b>PA1</b> (НЕ PA0!) управляет заполнением аппаратного ШИМ таймера <b>TIM4_CH1</b> на встроенном зелёном светодиоде <b>PD12 (LD4)</b>. Сначала показываешь отдельные вспышки на <b>5 Гц</b> в CubeMonitor (3 режима: ~10 %, 50 %, 100 %), затем меняешь в CubeMX ровно 2 числа на <b>1 кГц</b> – мерцание пропадает, яркость регулируется идеально плавно! Вариантов в методичке нет.</p>
+<p class="lab-aftercare-jump"><a href="#mps-lb4-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<p class="lab-quiz-jump"><a href="mps-tests.html#ticket=ticket-mps-lb4">🎯 Билет-тест по ЛР4 (10 вопросов)</a></p><p>Бонусная работа, которую реально дожать за последние 25–30 минут, потому что <b>проводов всего три</b>! Потенциометр на <b>PA1</b> (НЕ PA0!) управляет заполнением аппаратного ШИМ таймера <b>TIM4_CH1</b> на встроенном зелёном светодиоде <b>PD12 (LD4)</b>. Сначала показываешь отдельные вспышки на <b>5 Гц</b> в CubeMonitor (3 режима: ~10 %, 50 %, 100 %), затем меняешь в CubeMX ровно 2 числа на <b>1 кГц</b> – мерцание пропадает, яркость регулируется идеально плавно! Вариантов в методичке нет.</p>
 
 <div class="mps-tldr">
   <div class="mps-tldr-item"><div class="mps-tldr-k">Вариант</div><div class="mps-tldr-v">Общее задание (2 этапа: 5 Гц → 1 кГц)</div></div>
@@ -3716,7 +3758,8 @@ void assert_failed(uint8_t *file, uint32_t line)
 <!-- lab-aftercare:mps:4:end -->
 </article>
 <article class="mps-work"><h2 id="lb5">ЛР5 – программный ПИ-регулятор</h2>
-<p class="lab-aftercare-jump"><a href="#mps-lb5-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p><p>ПИ-регулятор (пропорционально-интегральный) уменьшает ошибку между уставкой – желаемым значением – и выходом программной модели объекта. Коэффициент <b>Kp</b> задаёт реакцию на текущую ошибку, <b>Ki</b> – на её накопление со временем. Один потенциометр настраивает уставку и коэффициенты, две кнопки выбирают параметр и запускают опыт. Зелёный <b>LD4 (PD12)</b> показывает величину управления через ШИМ – долю времени, пока светодиод включён.</p>
+<p class="lab-aftercare-jump"><a href="#mps-lb5-check-report">После выполнения: что проверить и сохранить для отчёта <span aria-hidden="true">↓</span></a></p>
+<p class="lab-quiz-jump"><a href="mps-tests.html#ticket=ticket-mps-lb5">🎯 Билет-тест по ЛР5 (10 вопросов)</a></p><p>ПИ-регулятор (пропорционально-интегральный) уменьшает ошибку между уставкой – желаемым значением – и выходом программной модели объекта. Коэффициент <b>Kp</b> задаёт реакцию на текущую ошибку, <b>Ki</b> – на её накопление со временем. Один потенциометр настраивает уставку и коэффициенты, две кнопки выбирают параметр и запускают опыт. Зелёный <b>LD4 (PD12)</b> показывает величину управления через ШИМ – долю времени, пока светодиод включён.</p>
 <div class="mps-files"><a href="#lb5-main">Копировать main.c ↓</a><a href="assets/mps/lb5-main.c" download>Скачать main.c</a></div>
 
 <h3>Интерактивная пошаговая сборка на фото стенда</h3>

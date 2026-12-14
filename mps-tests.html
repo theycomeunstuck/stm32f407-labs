@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МПС – билеты-тесты и быстрый гайд ЛР1–ЛР5</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/exam.css">
+<script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="mps-tests" data-subject="mps">
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="tickets.html" aria-current="page">Билеты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<div class="layout">
+<aside class="side" id="side">
+  <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html">⚙️ Объекты</a><a href="index.html">🔌 МПС – сборка</a></nav>
+  <div class="side-h">В тренажёре</div>
+  <nav class="toc">
+    <a href="#home" id="exam-home-link">Обзор и статистика</a>
+    <a href="#guide">Быстрый гайд с нуля</a>
+    <a href="#tickets">Готовые билеты (1–6)</a>
+    <a href="#topics">Подготовка по темам (6)</a>
+    <a href="#modes">Случайный билет и ошибки</a>
+  </nav>
+  <div class="side-h">Сборка и код</div>
+  <nav class="toc">
+    <a href="index.html#rules">5 правил и база CubeMX</a>
+    <a href="index.html#lb1">ЛР1 · GPIO и TIM6</a>
+    <a href="index.html#lb2">ЛР2 · ADC1 и пороги</a>
+    <a href="index.html#lb3">ЛР3 · 3 таймера + ИК</a>
+    <a href="index.html#lb4">ЛР4 · ШИМ TIM4_CH1</a>
+    <a href="index.html#lb5">ЛР5 · ПИ-регулятор</a>
+  </nav>
+</aside>
+<main id="exam-root" tabindex="-1">
+  <p>Загружаем банк вопросов МПС (ЛР1–ЛР5)…</p>
+</main>
+</div>
+
+<template id="mps-guide-template">
+  <details class="exam-guide" id="guide">
+    <summary><span>Быстрый гайд с нуля: STM32F407G-DISC1 и ЛР1–ЛР5</span><span class="exam-guide-time">6–8 минут</span></summary>
+    <div class="exam-guide-body">
+      <p>Короткая база для защиты МПС без зубрёжки автогенерируемого <code>main.c</code>: что важно <strong>понять один раз</strong> (и тогда любая частота, пин и формула выводятся сами), а что достаточно <strong>просто узнавать или держать в таблице</strong>.</p>
+
+      <div class="exam-guide-grid">
+        <div class="exam-guide-mini">
+          <div data-exam-fig="mps-guide-clocks" data-exam-cap="Дерево тактирования HSE → PLL → APB1/APB2"></div>
+          <div class="exam-html-legend">
+            <span><i style="background:var(--c1)"></i>APB1: шина 42 / TIM 84 МГц</span>
+            <span><i style="background:var(--c2)"></i>APB2: шина 84 / TIM 168 МГц</span>
+          </div>
+        </div>
+        <div class="exam-guide-mini">
+          <div data-exam-fig="mps-guide-pins" data-exam-cap="Ключевые выводы STM32F407G-DISC1 (ЛР1–ЛР5)"></div>
+          <div class="exam-html-legend">
+            <span><i style="background:var(--bad)"></i>питание (5V ≠ PA0/PA1!)</span>
+            <span><i style="background:var(--c3)"></i>аналоговые PA0 / PA1</span>
+            <span><i style="background:var(--c1)"></i>PB0 / PB1 / LED</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="guide-part">
+        <h3>Часть 0. Железо и 5 правил, которые нельзя нарушить</h3>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>Почему <code>GND</code> подключают первым, а USB – последним:</strong> без общей земли АЦП измеряет «воздух», а перемыкать провода под питанием опасно для платы.</li>
+              <li><strong>Почему 5 В нельзя прямо на <code>PA0</code> / <code>PA1</code>:</strong> в аналоговом режиме вход ограничен питанием ядра (~3,0…3,3 В). Питание <code>5V</code> допустимо только на вход делителя Voltage Sensor 1:5 (на выходе <code>S</code> безопасные <code>0…1 В</code>).</li>
+              <li><strong>Почему <code>Serial Wire</code> обязателен:</strong> без <code>SYS → Debug: Serial Wire</code> после первой прошивки отключатся <code>PA13/PA14</code>, и ST-LINK потеряет доступ к плате.</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Держать в памяти как правило</span>
+            <ul>
+              <li>В CubeMX всегда ставь внешний кварц <code>HSE = 8 МГц</code> (по умолчанию 25 МГц – таймеры замедлятся примерно в 3 раза).</li>
+              <li>Перед открытием STM32CubeMonitor нажми красный квадрат <code>Terminate</code> в CubeIDE: ST-LINK работает только с одной программой одновременно.</li>
+              <li>Встроенные LED платы: <code>PD12</code> – зелёный (LD4), <code>PD13</code> – оранжевый (LD3), <code>PD14</code> – красный (LD5), <code>PD15</code> – синий (LD6).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-part">
+        <h3>Часть 1. Таймеры, прерывания и одна формула на все лабы</h3>
+        <div class="guide-example-box">
+          <strong>Единственная формула таймера:</strong> <code>f<sub>update</sub> = f<sub>TIM</sub> / [(PSC + 1) · (ARR + 1)]</code>.<br>
+          Если делитель шины APB больше 1, таймерный такт удваивается:<br>
+          • <code>TIM6, TIM7, TIM4</code> (APB1 <code>/4 = 42 МГц</code>) → <code>f<sub>TIM</sub> = 84 МГц</code>. При <code>PSC = 83, ARR = 999</code> → <strong>1000 Гц (1 мс)</strong>.<br>
+          • <code>TIM10</code> (APB2 <code>/2 = 84 МГц</code>) → <code>f<sub>TIM</sub> = 168 МГц</code>. Для того же шага 0,1 мс нужен <code>PSC = 16799</code> (вдвое больше!).
+        </div>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>Неблокирующий код против <code>HAL_Delay</code>:</strong> прерывание таймера считает время в фоне, а основной цикл сравнивает <code>(uint32_t)(now_ms - since) &gt;= interval</code>. Это не стопорит кнопку и работает даже при переполнении счётчика через 49 суток.</li>
+              <li><strong>Зачем <code>volatile</code>:</strong> компилятор не имеет права кэшировать переменную в регистре, если её меняет ISR. Но <code>volatile</code> не делает операции «чтение–изменение–запись» атомарными.</li>
+              <li><strong>Правило <code>2×f</code> для мигания и писка:</strong> один полный период содержит два фронта (вкл и выкл). Поэтому для писка <code>5 Гц</code> нужен <code>TIM10</code> на <code>10 Гц</code>, а 3 писка = 6 переключений.</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Отложить углубление</span>
+            <ul>
+              <li>Автокод CubeMX целиком не учи – ориентируйся в <code>SystemClock_Config</code>, <code>MX_GPIO_Init</code>, <code>MX_TIMx_Init</code>, <code>MX_ADC1_Init</code> и <code>HAL_TIM_PeriodElapsedCallback</code>.</li>
+              <li><code>GPIO_SPEED_FREQ_LOW</code> задаёт крутизну электрического фронта, а не частоту переключения светодиодов в алгоритме.</li>
+              <li>В ЛР3 условие сброса <code>== 5</code> (а не <code>&gt;= 5</code>) срабатывает один раз за нажатие, а <code>__HAL_TIM_CLEAR_FLAG</code> убирает старый флаг <code>UIF</code> перед первым писком.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-part">
+        <h3>Часть 2. 12-битный АЦП (ЛР2, ЛР3) и ШИМ (ЛР4)</h3>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>0…4095 и порядок операций:</strong> 12 бит дают <code>2<sup>12</sup> = 4096</code> уровней (от 0 до 4095). В целых числах пишем <code>(adc_raw * 3300) / 4095</code>: если разделить раньше, для всех кодов &lt; 4095 выйдет 0!</li>
+              <li><strong>Три разных времени в ЛР2:</strong> период <code>TIM6</code> (10 мс) – как часто меряем; <code>SamplingTime</code> (84 или 480 тактов АЦП при 21 МГц) – сколько заряжается входной конденсатор (для высокоомного ИК-датчика нужно 480!); таймаут в <code>PollForConversion(..., 10)</code> – аварийный предел ожидания в мс.</li>
+              <li><strong>ШИМ (<code>TIM4_CH1</code> на <code>PD12</code>):</strong> в PWM mode 1 выход равен «1», пока <code>CNT &lt; CCR1</code>. На <code>5 Гц</code> видны вспышки и график в CubeMonitor; на <code>1 кГц</code> (<code>PSC=83, ARR=999</code>) глаз усредняет импульсы в плавную яркость. Для честных 100 % без провала на 1 такт пишут <code>CCR1 = ARR + 1</code>.</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Запомнить одной строкой</span>
+            <ul>
+              <li><code>if</code> подряд дают накопительную шкалу (на ровно <code>600 мВ</code> горят только <code>PD12, PD13</code>); <code>else if</code> оставил бы один диод.</li>
+              <li><code>led12_state = 0 / 1000</code> – масштаб только для удобства графика в CubeMonitor (не 1 В и не ШИМ).</li>
+              <li>Заполнение <code>D = t<sub>имп</sub>/T</code>, скважность <code>S = T/t<sub>имп</sub> = 1/D</code>; добавление <code>+ 2047</code> перед делением на <code>4095</code> даёт математическое округление без <code>float</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-part">
+        <h3>Часть 3. Программный ПИ-регулятор (ЛР5) и сводка ЛР1–ЛР5</h3>
+        <div class="guide-cols">
+          <div class="guide-box guide-deep">
+            <span class="guide-kicker">Понять один раз</span>
+            <ul>
+              <li><strong>Контур каждые 10 мс:</strong> ошибка <code>e = r − y</code>, пропорциональная часть <code>K<sub>p</sub>·e</code>, интегральная добавляет <code>K<sub>i</sub>·e·0,01</code>. Выход ограничен <code>0…100 %</code> с защитой от накопления интеграла при насыщении (антинасыщение).</li>
+              <li><strong>Дискретный объект 1-го порядка (<code>T = 0,40 с</code>):</strong> <code>y[k+1] = y[k] + (1 − e<sup>−0,01/0,40</sup>)·(u[k] − y[k]) ≈ y[k] + 0,02469·(u[k] − y[k])</code>.</li>
+            </ul>
+          </div>
+          <div class="guide-box guide-skim">
+            <span class="guide-kicker">Справка по пинам и режимам</span>
+            <ul>
+              <li>В ЛР4 и ЛР5 потенциометр подключён к <code>PA1</code> (<code>ADC1_IN1</code>, внешний ряд P1), а НЕ к <code>PA0</code>!</li>
+              <li>В ЛР5 кнопка <code>MODE</code> (<code>PB1</code>) циклически меняет <code>Setpoint (0–100 %) → K<sub>p</sub> (0–8) → K<sub>i</sub> (0–20 с<sup>−1</sup>)</code>, а параметр начинает меняться только после сдвига ручки примерно на 1,5 % шкалы.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tablewrap exam-guide-table">
+          <table>
+            <thead><tr><th>Работа</th><th>Пины и периферия</th><th>Таймеры (PSC / ARR)</th><th>Главный подвох</th></tr></thead>
+            <tbody>
+              <tr><td>ЛР1</td><td><code>B1 → PA0</code> (Pull-down), <code>PD12–PD15</code></td><td><code>TIM6</code>: 83 / 999 (1 мс)</td><td>Неблокирующий антидребезг 20 мс и <code>volatile</code></td></tr>
+              <tr><td>ЛР2</td><td><code>PA0</code> (<code>ADC1_IN0</code>), делитель 1:5</td><td><code>TIM6</code>: 8399 / 99 (10 мс)</td><td><code>if</code> vs <code>else if</code>, порядок <code>raw*3300/4095</code></td></tr>
+              <tr><td>ЛР3</td><td><code>PA0</code> ИК, <code>PB0</code> кнопка, <code>PB1</code> зуммер</td><td><code>TIM6</code> 8399/99 · <code>TIM7</code> · <code>TIM10</code> 16799/…</td><td><code>TIM10</code> на APB2 (168 МГц!) и <code>2×f</code></td></tr>
+              <tr><td>ЛР4</td><td><code>PA1</code> (<code>ADC1_IN1</code>), <code>PD12</code> (<code>TIM4_CH1</code>)</td><td>5 Гц: 8399/1999 · 1 кГц: 83/999</td><td>Ловушка <code>PA1</code> вместо <code>PA0</code>, <code>CCR1=ARR+1</code></td></tr>
+              <tr><td>ЛР5</td><td><code>PA1</code>, <code>PB0</code> START, <code>PB1</code> MODE, <code>PD12</code></td><td><code>TIM4</code> и <code>TIM6</code>: 8399 / 99</td><td>Антинасыщение и сдвиг ручки 1,5 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="exam-guide-examples">
+        <summary>6 быстрых проверок перед защитой</summary>
+        <ol>
+          <li>В CubeMonitor обязательно загружать <code>Debug/*.elf</code> той же самой сборки, что прошита в плату.</li>
+          <li>В ЛР2 при <code>voltage_mv = 600</code> горят только <code>PD12</code> и <code>PD13</code> (условие строгое <code>&gt; 600</code>).</li>
+          <li>Компромисс ШИМ: при фиксированном <code>f<sub>счёта</sub></code> произведение <code>f<sub>PWM</sub> · (ARR + 1)</code> постоянно.</li>
+          <li>Если TIM6 не вызывает callback, проверь <code>Start_IT</code>, NVIC, тактирование и <code>HAL_TIM_IRQHandler</code>.</li>
+          <li>В ЛР2 внутри ISR стоит блокирующий <code>PollForConversion</code>: в улучшенном варианте проверяют статусы HAL и выносят ожидание из прерывания (IT/DMA).</li>
+          <li>В ЛР3 время выборки увеличено до 480 тактов (~23,6 мкс при 21 МГц), потому что выход ИК-датчика высокоомный.</li>
+        </ol>
+      </details>
+
+      <a class="exam-btn secondary" href="#tickets">Перейти к билетам</a>
+    </div>
+  </details>
+</template>
+
+<dialog class="exam-zoom-dialog" id="exam-zoom-dialog" aria-labelledby="exam-zoom-title">
+  <div class="exam-zoom-head">
+    <b id="exam-zoom-title">Схема к вопросу</b>
+    <button type="button" class="exam-btn secondary" id="exam-zoom-close" aria-label="Закрыть схему">Закрыть</button>
+  </div>
+  <div class="exam-zoom-body" id="exam-zoom-body"></div>
+</dialog>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<script src="assets/app.js"></script>
+<script src="assets/exam-engine.js"></script>
+<script src="assets/mps-figures.js"></script>
+<script src="assets/mps-bank.js"></script>
+<script>
+window.mountExam(document.getElementById("exam-root"), {
+  subjectId: "mps",
+  storageKey: "tau.exam.mps.v2",
+  title: "Билеты-тесты по МПС (ЛР1–ЛР5)",
+  lead: "Подготовка к защите лабораторных работ на STM32F407G-DISC1: безопасность, дерево тактирования и формулы PSC/ARR, GPIO, 12-битный АЦП, три таймера с TIM10 (168 МГц), ШИМ TIM4 и программный ПИ-регулятор.",
+  allModeTitle: "Весь банк МПС (ЛР1–ЛР5)",
+  ticketsLead: "Пять билетов по отдельным лабораторным и итоговый смешанный билет на 20 вопросов.",
+  weightedLabel: "Учитывать веса разделов (ЛР1–ЛР2 по 25 %, ЛР3 – 20 %, ЛР4–ЛР5 по 15 %)",
+  defaultSize: 20,
+  data: window.MPS_EXAM_DATA,
+  figures: window.MPS_FIGURES,
+  guideTemplateId: "mps-guide-template",
+  subjectLinks: [
+    { label: "Все предметы", href: "tickets.html" },
+    { label: "Объекты", href: "objekty-tests.html" },
+    { label: "МПС", href: "mps-tests.html", current: true },
+    { label: "ТАУ", href: "tau-tests.html" },
+  ],
+});
+</script>
+</body>
+</html>

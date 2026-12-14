@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Билеты-тесты – Объекты, МПС, ТАУ</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/exam.css">
+<script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="tickets" data-subject="hub">
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="tickets.html" aria-current="page">Билеты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<div class="layout">
+<aside class="side" id="side">
+  <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html">⚙️ Объекты</a><a href="index.html">🔌 МПС – сборка</a></nav>
+  <div class="side-h">Тренажёры</div>
+  <nav class="toc">
+    <a href="objekty-tests.html">Объекты (ЛР2–ЛР4)</a>
+    <a href="mps-tests.html">МПС (ЛР1–ЛР5)</a>
+    <a href="tau-tests.html">ТАУ (ЛР1–ЛР6 + ПР3)</a>
+  </nav>
+  <div class="side-h">Быстрые гайды</div>
+  <nav class="toc">
+    <a href="objekty-tests.html#guide">Гайд по Объектам</a>
+    <a href="mps-tests.html#guide">Гайд по МПС</a>
+    <a href="tau-tests.html#guide">Гайд по ТАУ</a>
+  </nav>
+</aside>
+<main id="exam-root" tabindex="-1">
+  <header class="exam-hero">
+    <h1>Билеты-тесты и базы знаний</h1>
+    <p>Единый каталог для подготовки к защите по трём предметам. У каждого раздела есть быстрый гайд с нуля («понять один раз» против «достаточно знать поверхностно»), готовые билеты, фильтрация по темам, работа над ошибками и интерактивные SVG-графики.</p>
+    <div class="exam-pill-strip">
+      <span class="exam-pill tone-1">Объекты · 93 вопроса</span>
+      <span class="exam-pill tone-2">МПС · 60 вопросов</span>
+      <span class="exam-pill tone-3">ТАУ · 68 вопросов</span>
+    </div>
+  </header>
+
+  <section class="exam-hub-grid" aria-label="Выбор предмета">
+    <article class="exam-hub-card" data-subject="objekty">
+      <span class="exam-badge tone-1">CLASSiC-3.01 · ЛР2–ЛР4</span>
+      <h2>Объекты управления</h2>
+      <p>Типовые звенья и механизмы, 4 критерия устойчивости (корни, Найквист, Михайлов, Гурвиц), модульный и симметричный оптимумы.</p>
+      <div class="exam-hub-meta">
+        <span>93 вопроса</span>
+        <span>5 билетов</span>
+        <span>9 тем</span>
+      </div>
+      <div class="exam-hub-foot">
+        <div class="exam-lab-bar-head"><b>Прогресс</b><span data-hub-stat="objekty">0 / 93</span></div>
+        <progress class="exam-progress tone-1" data-hub-bar="objekty" max="93" value="0" aria-label="Прогресс по Объектам"></progress>
+        <div class="exam-hub-links">
+          <a class="exam-btn" href="objekty-tests.html">Открыть билеты</a>
+          <a class="exam-btn secondary" href="objekty-tests.html#guide">Быстрый гайд</a>
+        </div>
+        <a class="exam-small" href="objekty.html">Конспект и шпаргалка CLASSiC →</a>
+      </div>
+    </article>
+
+    <article class="exam-hub-card" data-subject="mps">
+      <span class="exam-badge tone-2">STM32F407G-DISC1 · ЛР1–ЛР5</span>
+      <h2>МПС (микропроцессоры)</h2>
+      <p>Безопасность 3 В / 5 В, дерево тактирования и формула PSC/ARR, GPIO и антидребезг, 12-битный АЦП, три таймера с TIM10 (168 МГц), ШИМ TIM4 и программный ПИ-регулятор.</p>
+      <div class="exam-hub-meta">
+        <span>60 вопросов</span>
+        <span>6 билетов</span>
+        <span>6 тем</span>
+      </div>
+      <div class="exam-hub-foot">
+        <div class="exam-lab-bar-head"><b>Прогресс</b><span data-hub-stat="mps">0 / 60</span></div>
+        <progress class="exam-progress tone-2" data-hub-bar="mps" max="60" value="0" aria-label="Прогресс по МПС"></progress>
+        <div class="exam-hub-links">
+          <a class="exam-btn" href="mps-tests.html">Открыть билеты</a>
+          <a class="exam-btn secondary" href="mps-tests.html#guide">Быстрый гайд</a>
+        </div>
+        <a class="exam-small" href="index.html">Сборка на плате и код main.c →</a>
+      </div>
+    </article>
+
+    <article class="exam-hub-card" data-subject="tau">
+      <span class="exam-badge tone-3">Simulink · ЛР1–ЛР6 + ПР3</span>
+      <h2>ТАУ (автоматическое управление)</h2>
+      <p>Временные и частотные характеристики типовых звеньев, RC/ОУ-модели, свёртывание структурных схем, показатели качества, Гурвиц/Раус и Найквист/Михайлов.</p>
+      <div class="exam-hub-meta">
+        <span>68 вопросов</span>
+        <span>7 билетов</span>
+        <span>6 тем</span>
+      </div>
+      <div class="exam-hub-foot">
+        <div class="exam-lab-bar-head"><b>Прогресс</b><span data-hub-stat="tau">0 / 68</span></div>
+        <progress class="exam-progress tone-3" data-hub-bar="tau" max="68" value="0" aria-label="Прогресс по ТАУ"></progress>
+        <div class="exam-hub-links">
+          <a class="exam-btn" href="tau-tests.html">Открыть билеты</a>
+          <a class="exam-btn secondary" href="tau-tests.html#guide">Быстрый гайд</a>
+        </div>
+        <span class="exam-small exam-muted">База знаний встроена в страницу</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="exam-panel">
+    <h2 style="margin-top:0;border-top:0;padding-top:0">Как готовиться быстрее</h2>
+    <ol>
+      <li>Сначала открой <strong>«Быстрый гайд»</strong> нужного предмета – он разделён на то, что стоит понять один раз (и не зубрить), и то, что достаточно узнавать по таблице.</li>
+      <li>Пройди <strong>готовые билеты</strong> по лабораторным работам: все графики интерактивные (до проверки без спойлеров, после проверки – с расшифровкой), любой рисунок открывается крупно.</li>
+      <li>Нажми <strong>«Отметить»</strong> на спорных вопросах и в конце добей разделы <strong>«Все ошибки»</strong> и <strong>«Отмеченные»</strong> – прогресс хранится отдельно для каждого предмета прямо в браузере.</li>
+    </ol>
+  </section>
+</main>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  const cfg = [
+    ["objekty", "tau.exam.objekty.v2", "tau.objekty.exam.v1", 93],
+    ["mps", "tau.exam.mps.v2", null, 60],
+    ["tau", "tau.exam.tau.v2", null, 68],
+  ];
+  for (const [id, key, legacy, total] of cfg) {
+    let ok = 0;
+    try {
+      const raw = localStorage.getItem(key) || (legacy ? localStorage.getItem(legacy) : null);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.stats && typeof parsed.stats === "object") {
+          ok = Object.values(parsed.stats).filter((s) => s && s.last === "right").length;
+        }
+      }
+    } catch {}
+    const capped = Math.min(total, ok);
+    const stat = document.querySelector('[data-hub-stat="' + id + '"]');
+    const bar = document.querySelector('[data-hub-bar="' + id + '"]');
+    if (stat) stat.textContent = capped + " / " + total;
+    if (bar) { bar.max = total; bar.value = capped; }
+  }
+})();
+</script>
+</body>
+</html>
