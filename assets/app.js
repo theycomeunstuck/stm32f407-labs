@@ -16,8 +16,38 @@
     root.dataset.theme = cur === "dark" ? "light" : "dark";
     store.set("tau.theme", root.dataset.theme);
   };
-  document.getElementById("menu").onclick = (e) => { e.stopPropagation(); document.body.classList.toggle("menu-open"); };
-  document.addEventListener("click", (e) => { if (!e.target.closest(".side") || e.target.closest(".side a")) document.body.classList.remove("menu-open"); });
+  const menuBtn = document.getElementById("menu");
+  const sideEl = document.getElementById("side");
+  const mobileMq = window.matchMedia("(max-width: 900px)");
+  const syncMenuA11y = () => {
+    const open = document.body.classList.contains("menu-open");
+    if (menuBtn) {
+      if (sideEl && sideEl.id) menuBtn.setAttribute("aria-controls", sideEl.id);
+      menuBtn.setAttribute("aria-expanded", String(open));
+    }
+    if (sideEl) {
+      sideEl.inert = mobileMq.matches && !open;
+    }
+  };
+  const closeMenu = (restoreFocus) => {
+    if (!document.body.classList.contains("menu-open")) return;
+    document.body.classList.remove("menu-open");
+    syncMenuA11y();
+    if (restoreFocus && menuBtn) menuBtn.focus();
+  };
+  if (menuBtn) {
+    menuBtn.onclick = (e) => {
+      e.stopPropagation();
+      document.body.classList.toggle("menu-open");
+      syncMenuA11y();
+    };
+  }
+  if (mobileMq.addEventListener) mobileMq.addEventListener("change", () => { if (!mobileMq.matches) document.body.classList.remove("menu-open"); syncMenuA11y(); });
+  else if (mobileMq.addListener) mobileMq.addListener(() => { if (!mobileMq.matches) document.body.classList.remove("menu-open"); syncMenuA11y(); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".side") || e.target.closest(".side a")) closeMenu(false);
+  });
+  syncMenuA11y();
 
   /* прогресс по вопросам */
   function progress(slug) {
@@ -109,7 +139,12 @@
   const lb = document.getElementById("lightbox");
   $$(".shot .zoom").forEach((b) => { b.onclick = () => { const img = b.querySelector("img"); lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.hidden = false; }; });
   lb.onclick = () => { lb.hidden = true; };
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.hidden = true; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!lb.hidden) lb.hidden = true;
+      else closeMenu(true);
+    }
+  });
 
   /* интерактивы */
   $$("[data-widget]").forEach((el) => {

@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Объекты – билеты-тесты ЛР2–ЛР4</title>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/mps.css">
-<link rel="stylesheet" href="assets/objekty-tests.css">
+<link rel="stylesheet" href="assets/exam.css">
 <script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body data-page="objekty-tests">
-<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="objekty-tests.html" aria-current="page">Билеты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
+<body data-page="objekty-tests" data-subject="objekty">
+<header class="top"><button type="button" id="menu" aria-label="Меню">☰</button><a class="brand" href="index.html">Лабы · Справочник</a><span class="grow"></span><a class="always-tab" href="infobez.html">Инфобез</a><a class="always-tab" href="objekty.html">Объекты</a><a class="always-tab" href="tickets.html" aria-current="page">Билеты</a><a class="always-tab" href="index.html">МПС</a><button type="button" id="theme" aria-label="Тема">◐</button></header>
 <div class="layout">
 <aside class="side" id="side">
   <nav class="side-main"><a href="infobez.html">🛡️ Инфобез</a><a href="objekty.html">⚙️ Объекты</a><a href="index.html">🔌 МПС – сборка</a></nav>
@@ -36,52 +35,88 @@
 
 <template id="objekty-guide-template">
   <details class="exam-guide" id="guide">
-    <summary><span>Быстрый гайд с нуля: как понять ЛР2–ЛР4 без зубрёжки</span><span class="exam-guide-time">6–8 минут</span></summary>
+    <summary><span>Быстрый гайд с нуля: как понять ЛР2–ЛР4 без зубрёжки</span><span class="exam-guide-time">7–9 минут</span></summary>
     <div class="exam-guide-body">
-      <p>Этот разбор написан с нуля: где выгодно <strong>один раз понять физику</strong> (тогда ответ выводится сам), а где <strong>не нужно углубляться</strong> – хватает поверхностного правила для защиты и тестов.</p>
-      <div data-exam-fig="guide-overview" data-exam-cap="Сводная шпаргалка: ЛР2 (типовые реакции), ЛР3 (Найквист и Михайлов), ЛР4 (ЛАЧХ МО и СО)"></div>
+      <p>Разбор с нуля: где выгодно <strong>один раз понять физику и связи</strong> (ответ выводится сам), а где <strong>можно отложить доказательство</strong> и опираться на готовое правило или таблицу.</p>
+
+      <div class="exam-guide-grid">
+        <div class="exam-guide-mini">
+          <div data-exam-fig="guide-lr2-overview" data-exam-cap="ЛР2 · Реакции h(t) на ступеньку"></div>
+          <div class="exam-html-legend">
+            <span><i style="background:var(--c1)"></i>апериод. 1-го</span>
+            <span><i style="background:var(--c2)"></i>колебательное</span>
+            <span><i style="background:var(--c3)"></i>интегратор</span>
+            <span><i style="background:var(--exam-tone-4)"></i>реальн. дифф.</span>
+          </div>
+        </div>
+        <div class="exam-guide-mini">
+          <div data-exam-fig="guide-lr3-overview" data-exam-cap="ЛР3 · Найквист и Михайлов"></div>
+          <div class="exam-html-legend">
+            <span><i style="background:var(--c1)"></i>Найквист L(jω)</span>
+            <span><i style="background:var(--c3)"></i>Михайлов D(jω)</span>
+            <span><i style="background:var(--bad)"></i>крит. точка (−1; 0)</span>
+          </div>
+        </div>
+        <div class="exam-guide-mini">
+          <div data-exam-fig="guide-lr4-overview" data-exam-cap="ЛР4 · Асимптоты ЛАЧХ МО и СО"></div>
+          <div class="exam-html-legend">
+            <span><i style="background:var(--c1)"></i>МО: −20 / −40 дБ/дек</span>
+            <span><i style="background:var(--c3)"></i>СО: −40 / −20 / −40 дБ/дек</span>
+          </div>
+        </div>
+      </div>
 
       <section class="guide-part">
-        <h3>Часть 0. База за минуту: W(s), полюсы и 4 графика</h3>
-        <p>Представь чёрный ящик: слева подали сигнал <code>x(t)</code>, справа получили <code>y(t)</code>. Передаточная функция <code>W(s) = Y(s)/X(s)</code> – это паспорт этого ящика при нулевых начальных условиях.</p>
+        <h3>Часть 0. База на одном примере: W(s) = 2 / (1 + 0,5s)</h3>
+        <p>Передаточная функция <code>W(s) = Y(s)/X(s)</code> – паспорт линейного звена при нулевых начальных условиях. Буква <code>s</code> – переменная Лапласа: при нулевых НУ умножение на <code>s</code> соответствует производной <code>d/dt</code>, а для частотного анализа подставляем <code>s = jω</code>.</p>
+        <div class="guide-example-box">
+          <strong>Один сквозной пример:</strong> возьмём <code>W(s) = 2 / (1 + 0,5s)</code> (<code>k = 2, T = 0,5 с</code>).<br>
+          • <strong>Ступенька <code>1(t)</code>:</strong> <code>h(0) = 0</code>, при <code>t = T = 0,5 с</code> выход <code>h(0,5) ≈ 1,26</code> (63 % от 2), предел <code>h(∞) = 2</code>.<br>
+          • <strong>Импульс <code>δ(t)</code>:</strong> <code>w(t) = h′(t) = 4e<sup>−2t</sup>·1(t)</code> (спад от 4 до 0).<br>
+          • <strong>Синусоида на <code>ω = 2 рад/с</code>:</strong> <code>W(2j) = 2/(1+j) = 1 − j</code> → на АФХ точка <code>(1; −1)</code>, АЧХ <code>|W| = √2 ≈ 1,41</code>, ЛАЧХ <code>20 lg(√2) ≈ +3,01 дБ</code>, ЛФЧХ <code>φ = −45°</code>.
+        </div>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
-            <span class="guide-kicker">Понять один раз (запомнится само)</span>
+            <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>Буква <code>s</code> – это скорость изменения (<code>d/dt</code>).</strong> Если <code>s</code> стоит в числителе, блок реагирует на рывок (производная). Если в знаменателе – блок тормозит или накапливает (инерция / интеграл).</li>
-              <li><strong>Полюсы (корни знаменателя) решают всё:</strong> слева от мнимой оси (<code>Re &lt; 0</code>) – процесс затухает; на самой оси (<code>Re = 0</code>) – граница (<code>±jω</code>) или бесконечное накопление (<code>s = 0</code>); справа (<code>Re &gt; 0</code>) – раскачка. Мнимая часть <code>±jω</code> означает колебания.</li>
-              <li><strong>Смысл 4 графиков:</strong> <code>h(t)</code> – реакция на включение-ступеньку; ЛАЧХ/ЛФЧХ – громкость (в дБ) и отставание по фазе для синусоид разных частот; АФХ – те же амплитуда и фаза на одной кривой в полярных координатах.</li>
+              <li><strong>Децибелы и декада:</strong> <code>L = 20 lg|W(jω)|</code> показывает усиление по амплитуде. <code>0 дБ</code> означает <code>A<sub>вых</sub>/A<sub>вх</sub> = 1</code>. Декада – шаг частоты в 10 раз; наклон <code>−20 дБ/дек</code> означает падение модуля в 10 раз на каждой декаде.</li>
+              <li><strong>Что определяют полюсы и нули:</strong> полюсы (корни знаменателя) задают собственные моды и внутреннюю устойчивость (<code>Re &lt; 0</code> – затухание, <code>Re &gt; 0</code> – рост), а нули (корни числителя) и коэффициенты влияют на форму отклика (например, скачок на старте).</li>
+              <li><strong>Простой <code>s = 0</code>:</strong> даёт постоянную свободную моду; линейный рост на выходе возникает как вынужденный отклик интегратора на постоянный вход.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
-            <span class="guide-kicker">Хватит знать поверхностно (не углубляйся)</span>
+            <span class="guide-kicker">Отложить доказательство</span>
             <ul>
-              <li>Не выводи интеграл Лапласа и не считай вычеты вручную – просто помни определение <code>W(s) = Y(s)/X(s)</code> при нулевых начальных условиях и замену <code>d/dt ↔ s</code>.</li>
-              <li>Не запоминай длинные формулы переходных функций для 2-го порядка: по знаку <code>Re</code> и наличию <code>±j</code> форма кривой видна сразу.</li>
+              <li>Не выводи вручную интеграл Лапласа и формулы обратного преобразования – на защите достаточно перейти от ДУ к <code>W(s)</code> заменой <code>d/dt ↔ s</code>.</li>
+              <li>Не зубри громоздкие аналитические выражения <code>h(t)</code> для 2-го порядка: достаточно знать <code>h(0⁺)</code>, предел, знак <code>Re</code> и условие колебательности.</li>
             </ul>
           </div>
         </div>
       </section>
 
       <section class="guide-part">
-        <h3>Часть 1. ЛР2 – 8 типовых звеньев и механизмы</h3>
-        <p>Элементы разной природы (мотор, цилиндр, демпфер) ведут себя одинаково, если у них одинаковое уравнение <code>a₀y″ + a₁y′ + a₂y = b₀x′ + b₁x</code>.</p>
+        <h3>Часть 1. ЛР2 – узнавание звена за 10 секунд</h3>
+        <p>Сначала приведи ПФ к стандартной форме и сократи общие множители, затем посмотри на чистые степени <code>s</code> в числителе и знаменателе и на инерционный полином.</p>
+        <div class="guide-example-box">
+          <strong>Контрастный тест за секунду:</strong><br>
+          • <code>8s / (1 + 2s)</code> – нуль в 0, полюс в <code>−0,5</code>: на скачке мгновенный бросок до <code>k/T = 4</code> и спад к 0 (реальный дифференциатор № 8).<br>
+          • <code>8 / [s(1 + 2s)]</code> – полюсы <code>0</code> и <code>−0,5</code>: плавный старт из 0, затем линейный рост с наклоном 8 (реальный интегратор № 6).
+        </div>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
-            <span class="guide-kicker">Понять один раз (запомнится само)</span>
+            <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>3 простых «кирпичика»:</strong> усилитель <code>k</code> (просто умножил), интегратор <code>k/s</code> (бак/гидроцилиндр: пока льёшь, уровень растёт бесконечно), дифференциатор <code>ks</code> (сила пропорциональна скорости; в жизни нереализуем, потому что <code>|W| = kω → ∞</code>, поэтому реальный <code>ks/(Ts+1)</code> упирается в потолок <code>k/T</code>).</li>
-              <li><strong>Инерция <code>Ts + 1</code> работает как фильтр НЧ:</strong> медленные сигналы проходят как <code>k</code>, быстрые режутся со спадом <code>−20 дБ/дек</code> и отстают до <code>−90°</code>. За время <code>T</code> выход на скачок доходит до <strong>63 %</strong>.</li>
-              <li><strong>Борьба вязкости и упругости (2-й порядок <code>T₂²s² + T₁s + 1</code>):</strong> если <code>T₁ ≥ 2T₂</code> (<code>ζ ≥ 1</code>) – победила вязкость (плавная S-кривая, вещественные полюсы); если <code>T₁ &lt; 2T₂</code> (<code>ζ &lt; 1</code>) – колебания, а пик на АЧХ появляется только при <code>ζ &lt; 0,707</code>.</li>
-              <li><strong>Удвоение <code>k → 2k</code></strong> просто растягивает график по вертикали вдвое (<strong>+6,02 дБ</strong>). Полюсы, фаза, частоты излома и относительный процент <code>σ</code> не меняются.</li>
+              <li><strong>Инерция <code>Ts + 1</code>:</strong> пропускает низкие частоты как <code>k</code>, а выше <code>ω = 1/T</code> валит модуль на <code>−20 дБ/дек</code> и поворачивает фазу от 0° к <code>−90°</code>.</li>
+              <li><strong>2-й порядок <code>T₂²s² + T₁s + 1</code>:</strong> коэффициент демпфирования <code>ζ = T₁/(2T₂)</code>. При <code>ζ ≥ 1</code> – апериодическое без выброса; при <code>0 &lt; ζ &lt; 1</code> – колебательное, причём резонансный пик на АЧХ возникает только при <code>ζ &lt; 1/√2 ≈ 0,707</code> на частоте <code>ω<sub>r</sub> = ω<sub>n</sub>√(1 − 2ζ²)</code>.</li>
+              <li><strong>Масштаб <code>k → 2k</code>:</strong> умножает <code>h(t)</code>, <code>w(t)</code> и <code>A<sub>вых</sub></code> вдвое (+6,02 дБ на ЛАЧХ), но не меняет полюсы, фазу, частоты излома и относительное перерегулирование <code>σ</code>.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
-            <span class="guide-kicker">Хватит знать поверхностно (не углубляйся)</span>
+            <span class="guide-kicker">Отложить доказательство</span>
             <ul>
-              <li>Таблица коэффициентов <code>a₀..b₁</code> по вариантам наизусть не нужна – просто подставляй их в <code>(b₀s + b₁)/(a₀s² + a₁s + a₂)</code>.</li>
-              <li>Запомни классификации одной строкой: элементарных 3 (№ 1, 5, 7), статических 4 (№ 1–4, где <code>a₂ ≠ 0</code> и <code>b₁ ≠ 0</code>), у интеграторов (№ 5–6) конечного предела на скачок нет.</li>
-              <li>В CLASSiC-3.01 запомни 3 детали: один блок ставится сразу как Вход и Выход, старт частоты меняют на <code>0,001 рад/с</code>, а <code>1e−4932</code> означает ноль.</li>
+              <li>Коэффициенты <code>a₀..b₁</code> наизусть не запоминай – подставляй их в <code>(b₀s + b₁)/(a₀s² + a₁s + a₂)</code>.</li>
+              <li>Расширенные звенья № 9–12 (форсирующее, опережающее/запаздывающее) смотри в «Справке» и решай через нули и полюсы.</li>
+              <li>В CLASSiC-3.01 помни 3 настройки: один блок (Вход и Выход), старт частоты <code>0,001 рад/с</code> и проверку степени полинома при сверхмалых коэффициентах (порядка <code>10<sup>−4932</sup></code>).</li>
             </ul>
           </div>
         </div>
@@ -89,76 +124,82 @@
           <table>
             <thead><tr><th>№ и звено ЛР2</th><th>W(s)</th><th>Полюсы / нули</th><th>Реальный исполнительный механизм</th></tr></thead>
             <tbody>
-              <tr><td>1. Пропорциональное</td><td><code>k</code></td><td>нет</td><td>Моментный двигатель (ток → момент, натяжение ленты)</td></tr>
-              <tr><td>2. Апериодическое 1-го пор.</td><td><code>k / (Ts + 1)</code></td><td><code>−1/T</code></td><td>ДПТ без индуктивности якоря (напряжение → скорость, конвейер)</td></tr>
-              <tr><td>3. Апериодическое 2-го пор.</td><td><code>k / (T₂²s² + T₁s + 1)</code>, <code>T₁ ≥ 2T₂</code></td><td>2 вещ. &lt; 0</td><td>Электропривод подачи станка (с учётом индуктивности и механики)</td></tr>
-              <tr><td>4. Колебательное 2-го пор.</td><td><code>k / (T₂²s² + T₁s + 1)</code>, <code>T₁ &lt; 2T₂</code></td><td><code>−α ± jωd</code></td><td>Привод каретки с упругим ремнём (позиционирование головки)</td></tr>
-              <tr><td>5. Идеальное интегрирующее</td><td><code>k / s</code></td><td><code>0</code></td><td>Гидроцилиндр без утечек (расход → перемещение штока)</td></tr>
-              <tr><td>6. Реальное интегрирующее</td><td><code>k / (s(Ts + 1))</code></td><td><code>0</code> и <code>−1/T</code></td><td>Привод поворотного стола (напряжение → угол поворота)</td></tr>
-              <tr><td>7. Идеальное дифференцирующее</td><td><code>ks</code></td><td>нуль <code>0</code></td><td>Вязкий демпфер (перемещение → сила сопротивления)</td></tr>
-              <tr><td>8. Реальное дифференцирующее</td><td><code>ks / (Ts + 1)</code></td><td>нуль <code>0</code>, полюс <code>−1/T</code></td><td>Демпфер с упругим креплением в манипуляторе</td></tr>
+              <tr><td>1. Пропорциональное</td><td><code>k</code></td><td>нет</td><td>Моментный двигатель (ток → момент)</td></tr>
+              <tr><td>2. Апериодическое 1-го пор.</td><td><code>k / (Ts + 1)</code></td><td><code>−1/T</code></td><td>ДПТ без индуктивности якоря (напряжение → скорость)</td></tr>
+              <tr><td>3. Апериодическое 2-го пор.</td><td><code>k / (T₂²s² + T₁s + 1)</code>, <code>T₁ ≥ 2T₂</code></td><td>2 вещ. &lt; 0</td><td>Электропривод подачи станка (инерция и индуктивность)</td></tr>
+              <tr><td>4. Колебательное 2-го пор.</td><td><code>k / (T₂²s² + T₁s + 1)</code>, <code>T₁ &lt; 2T₂</code></td><td><code>−α ± jω<sub>d</sub></code></td><td>Привод каретки с упругим ремнём</td></tr>
+              <tr><td>5. Идеальное интегрирующее</td><td><code>k / s</code></td><td><code>0</code></td><td>Гидроцилиндр без утечек (расход → ход штока)</td></tr>
+              <tr><td>6. Реальное интегрирующее</td><td><code>k / [s(Ts + 1)]</code></td><td><code>0</code> и <code>−1/T</code></td><td>Привод поворотного стола (напряжение → угол)</td></tr>
+              <tr><td>7. Идеальное дифференцирующее</td><td><code>ks</code></td><td>нуль <code>0</code></td><td>Вязкий демпфер (перемещение → сила)</td></tr>
+              <tr><td>8. Реальное дифференцирующее</td><td><code>ks / (Ts + 1)</code></td><td>нуль <code>0</code>, полюс <code>−1/T</code></td><td>Демпфер с пружиной (модель Максвелла)</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="guide-part">
-        <h3>Часть 2. ЛР3 – Устойчивость САУ и 4 критерия</h3>
-        <p>Все 4 критерия отвечают на один вопрос – <strong>«все ли полюсы замкнутой системы лежат слева от мнимой оси?»</strong> – просто смотрят на него с разных сторон.</p>
+        <h3>Часть 2. ЛР3 – одна петля, четыре способа проверки</h3>
+        <p>Для отрицательной ОС (<code>e = r − Hy</code>) замкнутая ПФ равна <code>W<sub>з</sub> = G/(1 + GH)</code>, а характеристический полином <code>D(s)</code> задаёт числитель выражения <code>1 + L(s) = 0</code> (где <code>L = GH</code>). Все 4 критерия проверяют один факт: лежат ли все корни <code>D(s)</code> слева от мнимой оси.</p>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
-            <span class="guide-kicker">Понять один раз (запомнится само)</span>
+            <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>Почему система вообще идёт вразнос:</strong> представь душ с длинной трубой. Инерция задерживает ответ (фаза уходит к <code>−180°</code>): ты уже крутишь в противоположную сторону, а усиленный сигнал ещё толкает в старую – отрицательная ОС превращается в положительную.</li>
-              <li><strong>Найквист:</strong> размыкаем петлю <strong>перед входом ЭМУ и ставим выход на блоке ОС</strong> (иначе <code>Kос</code> выпадет из контура). Точка <code>(−1; j0)</code> – это усиление ровно 1 и поворот на <code>−180°</code>: не охватили её (при устойчивой разомкнутой САУ) → система устойчива.</li>
-              <li><strong>Два запаса на ЛАЧХ/ЛФЧХ:</strong> на частоте среза <code>ωс</code> (где <code>0 дБ</code>) смотрим запас по фазе <code>γ</code> до <code>−180°</code>; на частоте <code>ωπ</code> (где <code>−180°</code>) смотрим запас по модулю <code>Lз</code> до <code>0 дБ</code>.</li>
-              <li><strong>Михайлов и Гурвиц:</strong> каждый левый корень крутит вектор <code>D(jω)</code> на <code>+90°</code> против часовой стрелки, поэтому для 4-й степени годограф (фиктивный блок <code>W(s) = D(s)/1</code>) проходит 4 квадранта без нуля. Когда <code>Δ₃ = 0</code>, пара полюсов садится прямо на ось <code>Im</code> (<code>Kос,кр</code>), а запас по усилению равен <code>Kос,кр / Kос</code>.</li>
+              <li><strong>Корни и граница:</strong> простая пара <code>±jω₀</code> даёт незатухающие колебания, простой корень <code>0</code> – постоянную моду, а кратные корни на мнимой оси дают нарастание по <code>t<sup>m</sup></code> (неустойчивость).</li>
+              <li><strong>Найквист и запасы:</strong> размыкай петлю перед входом ЭМУ и снимай выход на блоке ОС (иначе выпадет <code>K<sub>ос</sub></code>). Точка <code>(−1; j0)</code> означает <code>|L| = 1</code> и фазу <code>−180°</code>. На ЛАЧХ/ЛФЧХ при <code>0 дБ</code> (<code>ω<sub>с</sub></code>) снимаем запас по фазе <code>γ</code>, а при <code>−180°</code> (<code>ω<sub>π</sub></code>) – запас по модулю <code>L<sub>з</sub></code>.</li>
+              <li><strong>Михайлов vs Раус/Гурвиц:</strong> <code>D(jω)</code> (ввод <code>W = D/1</code>) для устойчивого полинома степени <code>n</code> обходит <code>n</code> квадрантов против часовой стрелки, не попадая в <code>(0; 0)</code>. Раус и Гурвиц – две алгебраические формы одной проверки (для 4-го порядка границу <code>±jω₀</code> задаёт <code>Δ₃ = 0</code>, а нулевой корень – <code>a₀ = 0</code>).</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
-            <span class="guide-kicker">Хватит знать поверхностно (не углубляйся)</span>
+            <span class="guide-kicker">Отложить доказательство</span>
             <ul>
-              <li>Паспортные формулы МИ-42 и ЭМУ-50А3 выводить не нужно: достаточно знать, что модель 4-го порядка, элемент сравнения – встречные обмотки ОУ1/ОУ2, датчик скорости – тахогенератор BR, а момент инерции через редуктор делится на <code>q²</code>.</li>
-              <li>Запомни готовые ориентиры модели: <code>Kос,кр ≈ 0,5836</code>, частота на границе <code>ω₀ = ωπ ≈ 4,93 рад/с</code>; при <code>0,50</code> – медленное затухание, при <code>0,5836</code> – незатухающие колебания, при <code>0,65</code> – раскачка.</li>
-              <li>Обобщённый Найквист (<code>m/2</code> охватов при <code>m</code> правых полюсах) и раскрытую формулу <code>Δ₃</code> просто узнавай по смыслу – доказывать их не требуется.</li>
+              <li><strong>Два набора ЭМУ в исходной методичке ЛР3:</strong> в численной формуле (7) стоят <code>T = 0,5 с</code> и <code>0,2 с</code>, что даёт <code>K<sub>ос,кр</sub> ≈ 0,5836</code> и <code>ω₀ ≈ 4,93 рад/с</code>; в тексте ниже упомянуты <code>0,178 с</code> и <code>0,0478 с</code> (дают <code>≈ 0,81</code>). В билетах расчёты привязаны к формуле (7) и подписаны явно.</li>
+              <li>Вывод принципа аргумента, формулу общей матрицы Гурвица и паспортные параметры МИ-42/ЭМУ-50А3 оставляй как справочные – главное читать знаки и понимать, где теряется устойчивость.</li>
             </ul>
           </div>
         </div>
       </section>
 
       <section class="guide-part">
-        <h3>Часть 3. ЛР4 – Регуляторы, МО и СО</h3>
-        <p>Задача настройки – скомпенсировать большую медленную постоянную времени объекта <code>T₀₂</code>, оставив в контуре только маленькую некомпенсируемую <code>T₀₁</code>.</p>
+        <h3>Часть 3. ЛР4 – выбор регулятора как таблица решений</h3>
+        <p>Задача обоих оптимумов – скомпенсировать большую медленную постоянную времени объекта (<code>T₀₂</code>), оставив в петле малую некомпенсируемую постоянную <code>T₀₁</code>.</p>
+        <div class="tablewrap exam-guide-table">
+          <table>
+            <thead><tr><th>Модель объекта W₀(s)</th><th>Критерий и регулятор</th><th>Параметры (k<sub>р</sub>, T<sub>и</sub>, T<sub>д</sub>)</th></tr></thead>
+            <tbody>
+              <tr><td>(8) <code>k₀ / [(1+T₀₁s)(1+T₀₂s)]</code>, <code>T₀₂ ≤ 4T₀₁</code></td><td>МО · ПИ</td><td><code>T₀₂/(2k₀T₀₁)</code>, <code>T₀₂</code>, <code>0</code></td></tr>
+              <tr><td>(8) при <code>T₀₂ ≥ 4T₀₁</code></td><td>СО · ПИ</td><td><code>T₀₂/(2k₀T₀₁)</code>, <code>4T₀₁</code>, <code>0</code></td></tr>
+              <tr><td>(9) <code>k₀ / [s(1+T₀₁s)(1+T₀₂s)]</code>, <code>T₀₁ &lt; T₀₂</code></td><td>СО · ПИД</td><td><code>1/(2k₀T₀₁)</code>, <code>4T₀₁</code>, <code>T₀₂</code></td></tr>
+              <tr><td>(10) <code>k₀ / [(1+T₀₁s)(1+T₀₂s)(1+T₀₃s)]</code></td><td>МО · ПИД</td><td><code>T₀₂/(2k₀T₀₁)</code>, <code>T₀₂</code>, <code>T₀₃</code></td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
-            <span class="guide-kicker">Понять один раз (запомнится само)</span>
+            <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>Роли каналов ПИД:</strong> <strong>П</strong> реагирует сразу, но на статическом объекте оставляет ошибку; <strong>И</strong> копит ошибку и сводит её к нулю, но замедляет и раскачивает; <strong>Д</strong> работает на опережение по скорости ошибки, но усиливает ВЧ-шум датчика.</li>
-              <li><strong>МО (ПИ-регулятор, «аккуратный водитель»):</strong> для объекта без интегратора (<code>T₀₂ ≤ 4T₀₁</code>). Берём <code>Tи = T₀₂</code> – сокращаем большую инерцию, получаем плавный отклик по заданию (<code>σ ≈ 4,3 %</code>), но всего 1 интегратор в петле (линейное возмущение <code>Z = 1</code> оставляет постоянную ошибку).</li>
-              <li><strong>СО (ПИД-регулятор, «жёсткий стабилизатор»):</strong> для объекта с интегратором (<code>T₀₁ &lt; T₀₂</code>). Симметричная ЛАЧХ <code>−40/−20/−40 дБ/дек</code> вокруг <code>ωср = 1/(2T₀₁)</code>: большой выброс по заданию (<code>σ ≈ 43 %</code>), зато 2 интегратора в петле полностью гасят линейное возмущение <code>Z = 1</code> в ноль.</li>
+              <li><strong>МО vs СО по структуре:</strong> МО компенсирует <code>T₀₂</code> и оставляет 1 интегратор в петле (<code>σ ≈ 4,3 %</code> по заданию, но постоянная ошибка на линейное возмущение <code>Z = 1</code>). СО формирует наклонный средний участок <code>−20 дБ/дек</code> вокруг <code>1/(2T₀₁)</code> и оставляет 2 интегратора (<code>σ ≈ 43 %</code> по заданию, зато возмущение <code>Z = 1</code> отрабатывается в ноль).</li>
+              <li><strong>Полоса установления важна:</strong> у МО первое достижение уровня 1 происходит позже (<code>≈ 4,7 T₀₁</code>), зато вход в коридор <code>±5 %</code> быстрее (<code>≈ 4,1 T₀₁</code>), чем у СО (первое достижение <code>≈ 3,1 T₀₁</code>, а <code>±5 %</code> лишь <code>≈ 14,7 T₀₁</code>).</li>
+              <li><strong>Знак ошибки при выходном возмущении:</strong> при <code>+1</code> на выходе объекта установившееся отклонение равно <code>y<sub>уст</sub> = +0,2 T₀₁</code>, а ошибка <code>e = r − y = −0,2 T₀₁</code>.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
-            <span class="guide-kicker">Хватит знать поверхностно (не углубляйся)</span>
+            <span class="guide-kicker">Справка и редкие нюансы</span>
             <ul>
-              <li>Вывод критериев оптимума через АЧХ не учи – запомни 2 короткие тройки: <strong>МО</strong> (<code>kр = T₀₂/(2k₀T₀₁)</code>, <code>Tи = T₀₂</code>, <code>Tд = 0</code>) и <strong>СО</strong> (<code>kр = 1/(2k₀T₀₁)</code>, <code>Tи = 4T₀₁</code>, <code>Tд = T₀₂</code>).</li>
-              <li>В трёхветвевой схеме CLASSiC-3.01 просто знай <code>PROP = (Tи + Tд)/Tи</code>, <code>INT = 1/(Tи·s)</code>, <code>DIF = Tд·s</code>; для ПИ ставим <code>Tд = 0</code> (тогда <code>DIF = 0</code>, <code>PROP = 1</code>).</li>
-              <li>Знай, что фактическая <code>ωср</code> у МО на ~9 % ниже <code>1/(2T₀₁)</code>, потому что настоящая кривая слегка провисает ниже ломаной асимптоты у частоты сопряжения.</li>
+              <li>Параллельные ветви CLASSiC: <code>PROP = (T<sub>и</sub> + T<sub>д</sub>)/T<sub>и</sub></code>, <code>INT = 1/(T<sub>и</sub>s)</code>, <code>DIF = T<sub>д</sub>s</code>. При обнулении <code>DIF</code> вручную верни <code>PROP = 1</code>.</li>
+              <li>Входной предфильтр <code>1/(1 + 4T₀₁s)</code> перед заданием в СО снижает выброс с 43 % до <code>≈ 8,15 %</code>, не меняя подавление выходной помехи.</li>
+              <li>Увеличение <code>k<sub>р</sub></code> в МО при фиксированном <code>T<sub>и</sub> = T₀₂</code> снижает <code>ζ = 1/√(2g)</code> и <em>увеличивает</em> выброс (при <code>1,5×</code> до <code>≈ 10,85 %</code>).</li>
             </ul>
           </div>
         </div>
       </section>
 
       <details class="exam-guide-examples">
-        <summary>7 типовых ловушек на защите (прочитай перед тестом)</summary>
+        <summary>Быстрая самопроверка: 4 частые ловушки</summary>
         <ol>
-          <li><strong>Обрезанная ЛАЧХ в CLASSiC-3.01.</strong> По умолчанию старт идёт с <code>ω = 1 рад/с</code> – обязательно снижай до <code>0,001 рад/с</code>, иначе пропадают низкие частоты и начало АФХ.</li>
-          <li><strong>Число <code>1e−4932</code> в полиноме.</strong> Это машинный ноль программы, а не ошибка модели.</li>
-          <li><strong>Абсолютный выброс vs относительное <code>σ</code> (%).</strong> При удвоении <code>k</code> уровень и пик удваиваются оба, поэтому относительное <code>σ</code> остаётся прежним!</li>
-          <li><strong>Резонанс бывает не у каждого колебательного звена.</strong> Колебания на <code>h(t)</code> есть при <code>0 &lt; ζ &lt; 1</code>, а пик на АЧХ появляется только при <code>ζ &lt; √2/2 ≈ 0,707</code>.</li>
-          <li><strong>Где размыкать контур для Найквиста.</strong> Размыкай перед входом ЭМУ и назначай выход на блок ОС – иначе <code>Kос</code> выпадет из петли.</li>
-          <li><strong>Колебательная граница по Гурвицу.</strong> Для полинома 4-го порядка границу задаёт <code>Δ₃ = 0</code>, а не <code>a₀ = 0</code> (равенство <code>a₀ = 0</code> даёт нулевой корень, а не мнимую пару <code>±jω₀</code>).</li>
-          <li><strong>Почему <code>ωср</code> у МО ниже <code>1/(2T₀₁)</code>.</strong> Асимптотическая ломаная выше реальной кривой возле частоты сопряжения <code>1/T₀₁</code>; точная частота среза ≈ <code>0,455/T₀₁</code> (примерно на 9 % ниже <code>0,5/T₀₁</code>).</li>
+          <li><strong>Где размыкать контур для Найквиста?</strong> Перед входом ЭМУ, выход – на блоке ОС, иначе потеряешь <code>K<sub>ос</sub></code> в петле.</li>
+          <li><strong>Резонанс у колебательного звена:</strong> колебания на <code>h(t)</code> идут при <code>0 &lt; ζ &lt; 1</code>, а пик на АЧХ – только при <code>ζ &lt; 0,707</code>, причём <code>ω<sub>r</sub> &lt; ω<sub>n</sub></code>.</li>
+          <li><strong>Асимптота vs точная кривая в МО:</strong> реальная частота среза МО около <code>0,455/T₀₁</code> (примерно на 9 % ниже <code>1/(2T₀₁)</code>); у идеального СО <code>ω<sub>ср</sub> = 1/(2T₀₁)</code> точна.</li>
+          <li><strong>Проверка полинома в CLASSiC:</strong> сверхмалый коэффициент порядка <code>10<sup>−4932</sup></code> обычно отражает машинный ноль при выводе, но перед выводами сверь порядок и старшие коэффициенты.</li>
         </ol>
       </details>
 
@@ -177,6 +218,7 @@
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
 <script src="assets/app.js"></script>
+<script src="assets/exam-engine.js"></script>
 <script src="assets/objekty-figures.js"></script>
 <script src="assets/objekty-bank.js"></script>
 <script src="assets/objekty-trainer.js"></script>
