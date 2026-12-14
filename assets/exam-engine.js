@@ -1357,6 +1357,8 @@
 
     function handleHash() {
       const h = safeDecodeHash();
+      const targetId = h.slice(1);
+      const guideTemplate = config.guideTemplateId && document.getElementById(config.guideTemplateId);
       if (h.startsWith("#ticket=")) {
         const tid = h.slice("#ticket=".length);
         if (ticketById[tid]) {
@@ -1369,14 +1371,17 @@
           start(pid);
           return true;
         }
-      } else if (h === "#guide" || h === "#tickets" || h === "#topics" || h === "#modes" || h === "#home") {
+      } else if (["#guide", "#tickets", "#topics", "#modes", "#home"].includes(h) ||
+                 guideTemplate?.content?.getElementById(targetId)) {
         if (screen !== "home") {
           screen = "home";
           render();
         }
-        const target = document.getElementById(h.slice(1));
+        const target = document.getElementById(targetId);
         if (target) {
-          if (target.tagName === "DETAILS") target.open = true;
+          for (let details = target.closest("details"); details; details = details.parentElement.closest("details")) {
+            details.open = true;
+          }
           requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
         }
         return true;
