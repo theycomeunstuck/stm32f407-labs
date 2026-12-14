@@ -1,7 +1,7 @@
 /* Движок интерактивного тренажёра билетов ЛР2–ЛР4 («Объекты»).
  * Опирается на UX референсного тренажёра (режимы, тасовка без повтора порядка,
  * сохранение прогресса, работа над ошибками, разбор с иллюстрациями) и добавляет:
- * приоритетное взвешивание ЛР2 → ЛР3 → ЛР4, фильтр тем, URL-диплинки и зум SVG.
+ * взвешивание вопросов ЛР2 / ЛР3 / ЛР4, фильтр тем, URL-диплинки и зум SVG.
  */
 (() => {
   "use strict";
@@ -150,7 +150,7 @@
       const take = Math.min(targets[k], pools[k].length);
       chosen.push(...pools[k].splice(0, take));
     }
-    // Если в какой-то лабе вопросов не хватило – добираем по приоритету ЛР2 → ЛР3 → ЛР4
+    // Если в какой-то лабе вопросов не хватило – добираем из оставшихся (ЛР2 → ЛР3 → ЛР4)
     for (const k of ["lb2", "lb3", "lb4"]) {
       if (chosen.length >= count) break;
       const need = count - chosen.length;
@@ -306,7 +306,7 @@
       const right = lIds.filter((id) => mem.stats[id]?.last === "right").length;
       const card = el("div", null, "exam-lab-bar-card");
       const head = el("div", null, "exam-lab-bar-head");
-      head.append(el("b", lab.code + " · " + lab.priorityLabel), el("span", right + " / " + lIds.length));
+      head.append(el("b", lab.code + " · " + lab.title), el("span", right + " / " + lIds.length));
       const bar = el("progress", null, "exam-progress is-" + lab.id);
       bar.max = lIds.length;
       bar.value = right;
@@ -337,9 +337,9 @@
     );
     const strip = el("div", null, "exam-prio-strip");
     strip.append(
-      el("span", "№1 · ЛР2: 36 вопросов (типовые звенья)", "exam-prio-pill p-lb2"),
-      el("span", "№2 · ЛР3: 24 вопроса (устойчивость)", "exam-prio-pill p-lb3"),
-      el("span", "№3 · ЛР4: 15 вопросов (МО и СО)", "exam-prio-pill p-lb4")
+      el("span", "ЛР2 · 36 вопросов (типовые звенья)", "exam-prio-pill p-lb2"),
+      el("span", "ЛР3 · 24 вопроса (устойчивость)", "exam-prio-pill p-lb3"),
+      el("span", "ЛР4 · 15 вопросов (МО и СО)", "exam-prio-pill p-lb4")
     );
     hero.append(strip);
     root.append(hero);
@@ -392,7 +392,7 @@
       root.append(frag);
     }
 
-    // 4. Готовые билеты (приоритет ЛР2 → ЛР3 → ЛР4)
+    // 4. Готовые билеты
     const secTickets = el("section");
     secTickets.id = "tickets";
     secTickets.setAttribute("aria-labelledby", "tickets-h");
@@ -400,7 +400,7 @@
     th.id = "tickets-h";
     secTickets.append(
       th,
-      el("p", "Порядок совпадает с приоритетом подготовки: сначала оба билета по ЛР2, затем ЛР3, ЛР4 и итоговый микс.", "exam-muted")
+      el("p", "Пять готовых наборов: два билета по ЛР2, билет по ЛР3, билет по ЛР4 и итоговый микс.", "exam-muted")
     );
     const tGrid = el("div", null, "exam-ticket-grid");
     for (const tk of tickets) {
@@ -525,7 +525,7 @@
       mem.weighted = wChk.checked;
       save();
     });
-    wLbl.append(wChk, document.createTextNode("Учитывать приоритет (50 % ЛР2 · 33 % ЛР3 · 17 % ЛР4)"));
+    wLbl.append(wChk, document.createTextNode("Больше вопросов из ЛР2 и ЛР3 (50 % ЛР2 · 33 % ЛР3 · 17 % ЛР4)"));
     opts.append(numLbl, wLbl);
     const f1 = el("div", null, "exam-card-foot");
     f1.append(opts, btn("Собрать билет", () => start("ticket"), false));
