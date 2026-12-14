@@ -845,6 +845,63 @@
       txt(svg, x0 + w - 8, unitY - 10, "±5 %", { "text-anchor": "end", fill: C.good, "font-size": 11, "font-weight": 700 });
       return svg;
     },
+
+    /* 14. ЛР2: комплексная плоскость для примера W(s) = 2 / (1 + 0,5s) */
+    "lb2-poles-zeros-example": function (opts) {
+      const revealed = Boolean(opts && opts.revealed);
+      const label = revealed
+        ? "Комплексная плоскость s: левая полуплоскость – затухание, правая – рост; полюс звена W(s) = 2/(1+0,5s) расположен в точке s = −2"
+        : "Комплексная плоскость с осями Re и Im (деления от −3 до 3) и крестом в точке s = −2";
+      const svg = makeSvg(540, 248, label, "pzex");
+      const x0 = 24, y0 = 22, w = 492, h = 196;
+      const ox = x0 + w / 2;
+      const oy = y0 + h * 0.54;
+      const step = 70; // 1 ед. = 70 px
+
+      // Полуплоскости: цветная подсветка только в revealed
+      if (revealed) {
+        svg.append(el("rect", { x: x0, y: y0, width: ox - x0, height: h, rx: 6, fill: C.goodsoft, "fill-opacity": "0.65" }));
+        svg.append(el("rect", { x: ox, y: y0, width: x0 + w - ox, height: h, rx: 6, fill: C.badsoft, "fill-opacity": "0.65" }));
+        txt(svg, x0 + (ox - x0) / 2, y0 + 28, "Затухание", { "text-anchor": "middle", fill: C.good, "font-size": 17, "font-weight": 700 });
+        txt(svg, ox + (x0 + w - ox) / 2, y0 + 28, "Рост", { "text-anchor": "middle", fill: C.bad, "font-size": 17, "font-weight": 700 });
+      } else {
+        svg.append(el("rect", { x: x0, y: y0, width: w, height: h, rx: 6, fill: C.soft, "fill-opacity": "0.35", stroke: C.grid, "stroke-width": 1.1 }));
+      }
+
+      // Тонкая сетка по целым значениям Re
+      for (let k = -3; k <= 3; k++) {
+        const gx = ox + k * step;
+        if (k !== 0) {
+          svg.append(el("line", { x1: gx, y1: y0, x2: gx, y2: y0 + h, stroke: C.grid, "stroke-width": 1, "stroke-opacity": "0.6" }));
+        }
+      }
+
+      // Оси Re и Im
+      drawAxes(svg, x0, y0 - 4, x0 + w + 8, y0 + h + 2, ox, oy, svg.dataset.arr, "Re", "Im");
+
+      // Деления и подписи −3..3
+      for (let k = -3; k <= 3; k++) {
+        const gx = ox + k * step;
+        svg.append(el("line", { x1: gx, y1: oy - 4, x2: gx, y2: oy + 4, stroke: C.axis, "stroke-width": 1.4 }));
+        const lbl = k < 0 ? "−" + Math.abs(k) : String(k);
+        txt(svg, k === 0 ? gx + 10 : gx, oy + 21, lbl, { "text-anchor": k === 0 ? "start" : "middle", fill: C.ink, "font-size": 13.5, "font-weight": 600 });
+      }
+
+      // Крест полюса в точке s = −2
+      const px = ox - 2 * step;
+      const crossColor = revealed ? C.good : C.c1;
+      drawCross(svg, px, oy, 9, crossColor, 3.6);
+      if (revealed) {
+        txt(svg, px, oy - 24, "Полюс (s = −2)", { "text-anchor": "middle", fill: crossColor, "font-size": 15, "font-weight": 700 });
+      }
+
+      if (revealed) {
+        txt(svg, x0 + w / 2, y0 + h + 21, "Re p = −2 < 0 → устойчиво; конечных нулей нет", { "text-anchor": "middle", fill: C.ink2, "font-size": 12 });
+      } else {
+        txt(svg, x0 + w / 2, y0 + h + 21, "Единицы осей: с⁻¹", { "text-anchor": "middle", fill: C.ink2, "font-size": 12 });
+      }
+      return svg;
+    },
   };
 
   window.OBJEKTY_FIGURES = FIGURES;
