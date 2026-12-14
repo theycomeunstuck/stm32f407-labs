@@ -103,10 +103,10 @@
     <p>Короткая шпаргалка перед тестами: где стоит <strong>один раз понять физику</strong> (ответ выводится сам), а где <strong>можно отложить доказательство</strong> и опираться на готовое правило или таблицу. Полная версия с обзорными SVG-графиками – на <a href="objekty-tests.html#guide">странице тренажёра</a>.</p>
 
     <section class="guide-part">
-      <h3>Часть 0. База на одном примере: W(s) = 2 / (1 + 0,5s)</h3>
-      <p>Передаточная функция <code>W(s) = Y(s)/X(s)</code> – паспорт звена при нулевых начальных условиях; <code>s</code> – переменная Лапласа (<code>d/dt ↔ s</code>, а на частотах подставляем <code>s = jω</code>).</p>
+      <h3>Часть 0. База на одном примере: <span data-tex="W(s) = \frac{2}{1 + 0{,}5s}">W(s) = 2/(1+0,5s)</span></h3>
+      <p>Передаточная функция <span data-tex="W(s) = \frac{Y(s)}{X(s)}">W(s) = Y(s)/X(s)</span> – паспорт звена при нулевых начальных условиях; <span data-tex="s">s</span> – переменная Лапласа (<span data-tex="\frac{d}{dt} \leftrightarrow s">d/dt ↔ s</span>, а на частотах подставляем <span data-tex="s = j\omega">s = jω</span>).</p>
       <div class="guide-example-box">
-        <strong>Сквозной пример:</strong> <code>h(0) = 0</code>, <code>h(0,5) ≈ 1,26</code> (63 % от 2), <code>h(∞) = 2</code>; <code>w(t) = 4e<sup>−2t</sup>·1(t)</code>; при <code>ω = 2 рад/с</code>: АФХ <code>1 − j</code>, модуль <code>√2</code>, ЛАЧХ <code>+3,01 дБ</code>, фаза <code>−45°</code>.
+        <strong>Сквозной пример:</strong> <span data-tex="h(0) = 0">h(0) = 0</span>, <span data-tex="h(0{,}5) \approx 1{,}26">h(0,5) ≈ 1,26</span> (63 % от 2), <span data-tex="h(\infty) = 2">h(∞) = 2</span>; <span data-tex="w(t) = 4e^{-2t}\cdot 1(t)">w(t) = 4e⁻²ᵗ·1(t)</span>; при <span data-tex="\omega = 2\text{ рад/с}">ω = 2 рад/с</span>: АФХ <span data-tex="1 - j">1 − j</span>, модуль <span data-tex="\sqrt{2}">√2</span>, ЛАЧХ <span data-tex="+3{,}01\text{ дБ}">+3,01 дБ</span>, фаза <span data-tex="-45^\circ">−45°</span>.
       </div>
       <h4>Что такое АЧХ, ФЧХ, ЛАЧХ, ЛФЧХ и АФХ?</h4>
       <div class="tablewrap exam-guide-table">
@@ -122,7 +122,8 @@
         </table>
       </div>
       <h4>Что такое полюсы и нули?</h4>
-      <p><strong>Полюсы</strong> – корни знаменателя передаточной функции. <strong>Нули</strong> – корни числителя. Для <code>W(s) = 2 / (1 + 0,5s)</code> приравниваем знаменатель к нулю: <code>1 + 0,5s = 0 → s = −2</code>.</p>
+      <p><strong>Полюсы</strong> – корни знаменателя передаточной функции. <strong>Нули</strong> – корни числителя. Для нашего примера приравниваем знаменатель к нулю:</p>
+      <div class="eq" data-tex-display="W(s) = \frac{2}{1 + 0{,}5s} \;\Longrightarrow\; 1 + 0{,}5s = 0 \;\Longrightarrow\; s = -2">1 + 0,5s = 0 → s = −2</div>
       <figure class="exam-figure">
         <svg viewBox="0 0 540 248" class="exam-svg" role="img" aria-label="Комплексная плоскость s: левая полуплоскость – затухание, правая – рост; полюс звена W(s) = 2/(1+0,5s) в точке s = −2">
           <defs>
@@ -160,14 +161,14 @@
         <div class="guide-box guide-deep">
           <span class="guide-kicker">Понять один раз</span>
           <ul>
-            <li><strong>Децибелы и декада:</strong> <code>L = 20 lg|W(jω)|</code> задаёт усиление по амплитуде; <code>0 дБ</code> – коэффициент 1; <code>−20 дБ/дек</code> – спад в 10 раз при росте частоты в 10 раз.</li>
-            <li><strong>Полюсы и нули:</strong> полюсы определяют собственные моды и устойчивость (<code>Re &lt; 0</code> – затухание, <code>Re &gt; 0</code> – рост), нули и коэффициенты влияют на форму отклика.</li>
+            <li><strong>Децибелы и декада:</strong> <span data-tex="L = 20\lg|W(j\omega)|">L = 20 lg|W(jω)|</span> задаёт усиление по амплитуде; <span data-tex="0\text{ дБ}">0 дБ</span> – коэффициент 1; <span data-tex="-20\text{ дБ/дек}">−20 дБ/дек</span> – спад в 10 раз при росте частоты в 10 раз.</li>
+            <li><strong>Полюсы и нули:</strong> полюсы определяют собственные моды и устойчивость (<span data-tex="\operatorname{Re} < 0">Re &lt; 0</span> – затухание, <span data-tex="\operatorname{Re} > 0">Re &gt; 0</span> – рост), нули и коэффициенты влияют на форму отклика.</li>
           </ul>
         </div>
         <div class="guide-box guide-skim">
           <span class="guide-kicker">Отложить доказательство</span>
           <ul>
-            <li>Не выводи вручную интеграл Лапласа и аналитические кривые 2-го порядка – ориентируйся по <code>h(0⁺)</code>, пределу, знаку <code>Re</code> и условию колебательности.</li>
+            <li>Не выводи вручную интеграл Лапласа и аналитические кривые 2-го порядка – ориентируйся по <span data-tex="h(0^+)">h(0⁺)</span>, пределу, знаку <span data-tex="\operatorname{Re}">Re</span> и условию колебательности.</li>
           </ul>
         </div>
       </div>
@@ -179,16 +180,16 @@
         <div class="guide-box guide-deep">
           <span class="guide-kicker">Понять один раз</span>
           <ul>
-            <li><strong>Контраст по <code>s</code>:</strong> <code>8s/(1+2s)</code> даёт скачок 4 и спад к 0 (реальный дифференциатор); <code>8/[s(1+2s)]</code> – плавный старт и линейный рост (реальный интегратор).</li>
-            <li><strong>2-й порядок <code>T₂²s² + T₁s + 1</code>:</strong> <code>ζ = T₁/(2T₂)</code>; при <code>ζ ≥ 1</code> выброса нет, при <code>0 &lt; ζ &lt; 1</code> есть колебания, а пик на АЧХ появляется только при <code>ζ &lt; 0,707</code> на <code>ω<sub>r</sub> = ω<sub>n</sub>√(1 − 2ζ²)</code>.</li>
-            <li><strong>Удвоение <code>k → 2k</code>:</strong> добавляет +6,02 дБ на ЛАЧХ, не меняя полюсов, фазы, изломов и <code>σ</code>.</li>
+            <li><strong>Контраст по <span data-tex="s">s</span>:</strong> <span data-tex="\frac{8s}{1 + 2s}">8s/(1+2s)</span> даёт скачок 4 и спад к 0 (реальный дифференциатор); <span data-tex="\frac{8}{s(1 + 2s)}">8/[s(1+2s)]</span> – плавный старт и линейный рост (реальный интегратор).</li>
+            <li><strong>2-й порядок <span data-tex="T_2^2 s^2 + T_1 s + 1">T₂²s² + T₁s + 1</span>:</strong> <span data-tex="\zeta = \frac{T_1}{2T_2}">ζ = T₁/(2T₂)</span>; при <span data-tex="\zeta \ge 1">ζ ≥ 1</span> выброса нет, при <span data-tex="0 < \zeta < 1">0 &lt; ζ &lt; 1</span> есть колебания, а пик на АЧХ появляется только при <span data-tex="\zeta < 0{,}707">ζ &lt; 0,707</span> на <span data-tex="\omega_r = \omega_n\sqrt{1 - 2\zeta^2}">ωr = ωn√(1 − 2ζ²)</span>.</li>
+            <li><strong>Удвоение <span data-tex="k \to 2k">k → 2k</span>:</strong> добавляет <span data-tex="+6{,}02\text{ дБ}">+6,02 дБ</span> на ЛАЧХ, не меняя полюсов, фазы, изломов и <span data-tex="\sigma">σ</span>.</li>
           </ul>
         </div>
         <div class="guide-box guide-skim">
           <span class="guide-kicker">Отложить доказательство</span>
           <ul>
-            <li>Коэффициенты <code>a₀..b₁</code> наизусть не учи – подставляй в <code>(b₀s + b₁)/(a₀s² + a₁s + a₂)</code>.</li>
-            <li>В CLASSiC: один блок (Вход и Выход), старт частоты <code>0,001 рад/с</code>, при <code>10<sup>−4932</sup></code> дополнительно сверяй порядок полинома.</li>
+            <li>Коэффициенты <span data-tex="a_0 \ldots b_1">a₀..b₁</span> наизусть не учи – подставляй в <span data-tex="\frac{b_0 s + b_1}{a_0 s^2 + a_1 s + a_2}">(b₀s + b₁)/(a₀s² + a₁s + a₂)</span>.</li>
+            <li>В CLASSiC: один блок (Вход и Выход), старт частоты <span data-tex="0{,}001\text{ рад/с}">0,001 рад/с</span>, при <span data-tex="10^{-4932}">10⁻⁴⁹³²</span> дополнительно сверяй порядок полинома.</li>
           </ul>
         </div>
       </div>
@@ -200,15 +201,15 @@
         <div class="guide-box guide-deep">
           <span class="guide-kicker">Понять один раз</span>
           <ul>
-            <li><strong>Найквист:</strong> размыкай петлю перед ЭМУ, выход – на блоке ОС (чтобы не потерять <code>K<sub>ос</sub></code>). Точка <code>(−1; j0)</code> задаёт <code>|L| = 1</code> и <code>−180°</code>.</li>
-            <li><strong>Запасы:</strong> <code>γ</code> снимается на <code>ω<sub>с</sub></code> (<code>0 дБ</code>) до <code>−180°</code>; <code>L<sub>з</sub></code> – на <code>ω<sub>π</sub></code> (<code>−180°</code>) до <code>0 дБ</code>.</li>
-            <li><strong>Михайлов и Раус/Гурвиц:</strong> для 4-й степени <code>D(jω)</code> проходит 4 квадранта; колебательную границу даёт <code>Δ₃ = 0</code> (а <code>a₀ = 0</code> – корень в нуле).</li>
+            <li><strong>Найквист:</strong> размыкай петлю перед ЭМУ, выход – на блоке ОС (чтобы не потерять <span data-tex="K_{\text{ос}}">Kос</span>). Точка <span data-tex="(-1;\, j0)">(−1; j0)</span> задаёт <span data-tex="|L| = 1">|L| = 1</span> и <span data-tex="-180^\circ">−180°</span>.</li>
+            <li><strong>Запасы:</strong> <span data-tex="\gamma">γ</span> снимается на <span data-tex="\omega_{\text{с}}">ωс</span> (<span data-tex="0\text{ дБ}">0 дБ</span>) до <span data-tex="-180^\circ">−180°</span>; <span data-tex="L_{\text{з}}">Lз</span> – на <span data-tex="\omega_\pi">ωπ</span> (<span data-tex="-180^\circ">−180°</span>) до <span data-tex="0\text{ дБ}">0 дБ</span>.</li>
+            <li><strong>Михайлов и Раус/Гурвиц:</strong> для 4-й степени <span data-tex="D(j\omega)">D(jω)</span> проходит 4 квадранта; колебательную границу даёт <span data-tex="\Delta_3 = 0">Δ₃ = 0</span> (а <span data-tex="a_0 = 0">a₀ = 0</span> – корень в нуле).</li>
           </ul>
         </div>
         <div class="guide-box guide-skim">
           <span class="guide-kicker">Отложить доказательство</span>
           <ul>
-            <li>В методичке ЛР3 есть два набора ЭМУ: формула (7) (<code>0,5</code> и <code>0,2 с</code>) даёт <code>K<sub>ос,кр</sub> ≈ 0,5836</code> и <code>ω₀ ≈ 4,93 рад/с</code>; текст ниже (<code>0,178</code> и <code>0,0478 с</code>) даёт <code>≈ 0,81</code>. В тренажёре числа привязаны к формуле (7).</li>
+            <li>В методичке ЛР3 есть два набора ЭМУ: формула (7) (<span data-tex="0{,}5">0,5</span> и <span data-tex="0{,}2\text{ с}">0,2 с</span>) даёт <span data-tex="K_{\text{ос,кр}} \approx 0{,}5836">Kос,кр ≈ 0,5836</span> и <span data-tex="\omega_0 \approx 4{,}93\text{ рад/с}">ω₀ ≈ 4,93 рад/с</span>; текст ниже (<span data-tex="0{,}178">0,178</span> и <span data-tex="0{,}0478\text{ с}">0,0478 с</span>) даёт <span data-tex="\approx 0{,}81">≈ 0,81</span>. В тренажёре числа привязаны к формуле (7).</li>
           </ul>
         </div>
       </div>
@@ -220,15 +221,15 @@
         <div class="guide-box guide-deep">
           <span class="guide-kicker">Понять один раз</span>
           <ul>
-            <li><strong>МО (ПИ для <code>T₀₂ ≤ 4T₀₁</code>):</strong> <code>k<sub>р</sub> = T₀₂/(2k₀T₀₁)</code>, <code>T<sub>и</sub> = T₀₂</code>; 1 интегратор, <code>σ ≈ 4,3 %</code>, вход в <code>±5 %</code> за <code>≈ 4,1 T₀₁</code>.</li>
-            <li><strong>СО (ПИД для <code>T₀₁ &lt; T₀₂</code> с интегратором):</strong> <code>k<sub>р</sub> = 1/(2k₀T₀₁)</code>, <code>T<sub>и</sub> = 4T₀₁</code>, <code>T<sub>д</sub> = T₀₂</code>; 2 интегратора, наклонный средний участок <code>−20 дБ/дек</code>, <code>σ ≈ 43 %</code>, вход в <code>±5 %</code> за <code>≈ 14,7 T₀₁</code>, но нулевая ошибка на линейное возмущение.</li>
+            <li><strong>МО (ПИ для <span data-tex="T_{02} \le 4T_{01}">T₀₂ ≤ 4T₀₁</span>):</strong> <span data-tex="k_{\text{р}} = \frac{T_{02}}{2k_0 T_{01}}">kр = T₀₂/(2k₀T₀₁)</span>, <span data-tex="T_{\text{и}} = T_{02}">Tи = T₀₂</span>; 1 интегратор, <span data-tex="\sigma \approx 4{,}3\,\%">σ ≈ 4,3 %</span>, вход в <span data-tex="\pm 5\,\%">±5 %</span> за <span data-tex="\approx 4{,}1\,T_{01}">≈ 4,1 T₀₁</span>.</li>
+            <li><strong>СО (ПИД для <span data-tex="T_{01} < T_{02}">T₀₁ &lt; T₀₂</span> с интегратором):</strong> <span data-tex="k_{\text{р}} = \frac{1}{2k_0 T_{01}}">kр = 1/(2k₀T₀₁)</span>, <span data-tex="T_{\text{и}} = 4T_{01}">Tи = 4T₀₁</span>, <span data-tex="T_{\text{д}} = T_{02}">Tд = T₀₂</span>; 2 интегратора, наклонный средний участок <span data-tex="-20\text{ дБ/дек}">−20 дБ/дек</span>, <span data-tex="\sigma \approx 43\,\%">σ ≈ 43 %</span>, вход в <span data-tex="\pm 5\,\%">±5 %</span> за <span data-tex="\approx 14{,}7\,T_{01}">≈ 14,7 T₀₁</span>, но нулевая ошибка на линейное возмущение.</li>
           </ul>
         </div>
         <div class="guide-box guide-skim">
           <span class="guide-kicker">Справка</span>
           <ul>
-            <li>В CLASSiC <code>PROP = (T<sub>и</sub>+T<sub>д</sub>)/T<sub>и</sub></code>; при обнулении <code>DIF</code> вручную верни <code>PROP = 1</code>.</li>
-            <li>Предфильтр <code>1/(1+4T₀₁s)</code> перед заданием в СО снижает выброс до <code>≈ 8,15 %</code>.</li>
+            <li>В CLASSiC <code>PROP</code> <span data-tex="= \frac{T_{\text{и}} + T_{\text{д}}}{T_{\text{и}}}">= (Tи+Tд)/Tи</span>; при обнулении <code>DIF</code> вручную верни <code>PROP = 1</code>.</li>
+            <li>Предфильтр <span data-tex="\frac{1}{1 + 4T_{01}s}">1/(1+4T₀₁s)</span> перед заданием в СО снижает выброс до <span data-tex="\approx 8{,}15\,\%">≈ 8,15 %</span>.</li>
           </ul>
         </div>
       </div>
@@ -1492,6 +1493,8 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></
 </main>
 </div>
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<script src="assets/katex.min.js"></script>
+<script src="assets/math-render.js"></script>
 <script src="assets/app.js"></script>
 
 </body>

@@ -1046,3 +1046,49 @@
 @media (prefers-reduced-motion: reduce) {
   .exam-btn, .exam-option { transition: none; }
 }
+
+/* Формулы LaTeX / KaTeX внутри тренажёров и быстрых гайдов */
+.exam-math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  padding: 1px 0;
+}
+.exam-math-inline .katex { font-size: 1.04em; line-height: 1.2; }
+.exam-math-block {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 7px 2px;
+  margin: 8px 0;
+  text-align: center;
+}
+.exam-math-block .katex-display { margin: 0; }
+.exam-guide .eq {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 7px 2px;
+  margin: 10px 0;
+  text-align: center;
+}
+.exam-guide .eq .katex-display { margin: 0; }
+.exam-question-text .katex { font-size: 1.02em; font-weight: 400; }
+.exam-option { line-height: 1.62; }
+.exam-option .katex { font-size: 1.02em; }
+.exam-opt-content,
+.exam-callout .exam-result-line,
+.guide-box,
+.guide-example-box { max-width: 100%; min-width: 0; }
+.exam-guide-table td { padding: 8px 10px; vertical-align: middle; }
+.exam-guide-table .katex { font-size: 1.03em; }
+.exam-card p .katex { font-size: 1.01em; }
+.exam-review-item summary .katex { font-size: 1em; font-weight: 400; }
+@media (max-width: 560px) {
+  .exam-math-inline .katex,
+  .exam-guide .eq .katex,
+  .exam-math-block .katex { font-size: 0.96em; }
+}

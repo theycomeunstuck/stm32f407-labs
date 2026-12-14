@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>МПС – билеты-тесты и быстрый гайд ЛР1–ЛР5</title>
+<link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/exam.css">
 <script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -85,10 +86,11 @@
       <section class="guide-part">
         <h3>Часть 1. Таймеры, прерывания и одна формула на все лабы</h3>
         <div class="guide-example-box">
-          <strong>Единственная формула таймера:</strong> <code>f<sub>update</sub> = f<sub>TIM</sub> / [(PSC + 1) · (ARR + 1)]</code>.<br>
+          <strong>Единственная формула таймера:</strong>
+          <div class="eq" data-tex-display="f_{\text{update}} = \frac{f_{\text{TIM}}}{(\text{PSC} + 1)(\text{ARR} + 1)}">fupdate = fTIM / [(PSC+1)(ARR+1)]</div>
           Если делитель шины APB больше 1, таймерный такт удваивается:<br>
-          • <code>TIM6, TIM7, TIM4</code> (APB1 <code>/4 = 42 МГц</code>) → <code>f<sub>TIM</sub> = 84 МГц</code>. При <code>PSC = 83, ARR = 999</code> → <strong>1000 Гц (1 мс)</strong>.<br>
-          • <code>TIM10</code> (APB2 <code>/2 = 84 МГц</code>) → <code>f<sub>TIM</sub> = 168 МГц</code>. Для того же шага 0,1 мс нужен <code>PSC = 16799</code> (вдвое больше!).
+          • <code>TIM6, TIM7, TIM4</code> (<code>APB1 /4 = 42 МГц</code>) → <span data-tex="f_{\text{TIM}} = 84\text{ МГц}">fTIM = 84 МГц</span>. При <code>PSC = 83, ARR = 999</code> → <span data-tex="\frac{84\,000\,000}{84 \cdot 1000} = 1000\text{ Гц}">1000 Гц</span> (<strong>1 мс</strong>).<br>
+          • <code>TIM10</code> (<code>APB2 /2 = 84 МГц</code>) → <span data-tex="f_{\text{TIM}} = 168\text{ МГц}">fTIM = 168 МГц</span>. Для того же шага <span data-tex="0{,}1\text{ мс}">0,1 мс</span> нужен <code>PSC = 16799</code> (вдвое больше!).
         </div>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
@@ -96,7 +98,7 @@
             <ul>
               <li><strong>Неблокирующий код против <code>HAL_Delay</code>:</strong> прерывание таймера считает время в фоне, а основной цикл сравнивает <code>(uint32_t)(now_ms - since) &gt;= interval</code>. Это не стопорит кнопку и работает даже при переполнении счётчика через 49 суток.</li>
               <li><strong>Зачем <code>volatile</code>:</strong> компилятор не имеет права кэшировать переменную в регистре, если её меняет ISR. Но <code>volatile</code> не делает операции «чтение–изменение–запись» атомарными.</li>
-              <li><strong>Правило <code>2×f</code> для мигания и писка:</strong> один полный период содержит два фронта (вкл и выкл). Поэтому для писка <code>5 Гц</code> нужен <code>TIM10</code> на <code>10 Гц</code>, а 3 писка = 6 переключений.</li>
+              <li><strong>Правило <span data-tex="2 \times f">2×f</span> для мигания и писка:</strong> один полный период содержит два фронта (вкл и выкл). Поэтому для писка <span data-tex="5\text{ Гц}">5 Гц</span> нужен <code>TIM10</code> на <span data-tex="10\text{ Гц}">10 Гц</span>, а 3 писка = 6 переключений.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
@@ -116,17 +118,17 @@
           <div class="guide-box guide-deep">
             <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>0…4095 и порядок операций:</strong> 12 бит дают <code>2<sup>12</sup> = 4096</code> уровней (от 0 до 4095). В целых числах пишем <code>(adc_raw * 3300) / 4095</code>: если разделить раньше, для всех кодов &lt; 4095 выйдет 0!</li>
-              <li><strong>Три разных времени в ЛР2:</strong> период <code>TIM6</code> (10 мс) – как часто меряем; <code>SamplingTime</code> (84 или 480 тактов АЦП при 21 МГц) – сколько заряжается входной конденсатор (для высокоомного ИК-датчика нужно 480!); таймаут в <code>PollForConversion(..., 10)</code> – аварийный предел ожидания в мс.</li>
-              <li><strong>ШИМ (<code>TIM4_CH1</code> на <code>PD12</code>):</strong> в PWM mode 1 выход равен «1», пока <code>CNT &lt; CCR1</code>. На <code>5 Гц</code> видны вспышки и график в CubeMonitor; на <code>1 кГц</code> (<code>PSC=83, ARR=999</code>) глаз усредняет импульсы в плавную яркость. Для честных 100 % без провала на 1 такт пишут <code>CCR1 = ARR + 1</code>.</li>
+              <li><strong>0…4095 и порядок операций:</strong> 12 бит дают <span data-tex="2^{12} = 4096">2¹² = 4096</span> уровней (от 0 до 4095). В целых числах пишем <span data-tex="U_{\text{мВ}} = \frac{\text{adc\_raw} \cdot 3300}{4095}">(adc_raw * 3300) / 4095</span>: если разделить раньше, для всех кодов &lt; 4095 выйдет 0!</li>
+              <li><strong>Три разных времени в ЛР2:</strong> период <code>TIM6</code> (<span data-tex="10\text{ мс}">10 мс</span>) – как часто меряем; <code>SamplingTime</code> (84 или 480 тактов АЦП при <span data-tex="21\text{ МГц}">21 МГц</span>) – сколько заряжается входной конденсатор (для высокоомного ИК-датчика нужно 480!); таймаут в <code>PollForConversion(..., 10)</code> – аварийный предел ожидания в мс.</li>
+              <li><strong>ШИМ (<code>TIM4_CH1</code> на <code>PD12</code>):</strong> в PWM mode 1 выход равен «1», пока <code>CNT &lt; CCR1</code>. На <span data-tex="5\text{ Гц}">5 Гц</span> видны вспышки и график в CubeMonitor; на <span data-tex="1\text{ кГц}">1 кГц</span> (<code>PSC=83, ARR=999</code>) глаз усредняет импульсы в плавную яркость. Для честных 100 % без провала на 1 такт пишут <code>CCR1 = ARR + 1</code>.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
             <span class="guide-kicker">Запомнить одной строкой</span>
             <ul>
-              <li><code>if</code> подряд дают накопительную шкалу (на ровно <code>600 мВ</code> горят только <code>PD12, PD13</code>); <code>else if</code> оставил бы один диод.</li>
+              <li><code>if</code> подряд дают накопительную шкалу (на ровно <span data-tex="600\text{ мВ}">600 мВ</span> горят только <code>PD12, PD13</code>); <code>else if</code> оставил бы один диод.</li>
               <li><code>led12_state = 0 / 1000</code> – масштаб только для удобства графика в CubeMonitor (не 1 В и не ШИМ).</li>
-              <li>Заполнение <code>D = t<sub>имп</sub>/T</code>, скважность <code>S = T/t<sub>имп</sub> = 1/D</code>; добавление <code>+ 2047</code> перед делением на <code>4095</code> даёт математическое округление без <code>float</code>.</li>
+              <li>Заполнение <span data-tex="D = \frac{t_{\text{имп}}}{T}">D = tимп/T</span>, скважность <span data-tex="S = \frac{T}{t_{\text{имп}}} = \frac{1}{D}">S = T/tимп = 1/D</span>; добавление <code>+ 2047</code> перед делением на <code>4095</code> даёт математическое округление без <code>float</code>.</li>
             </ul>
           </div>
         </div>
@@ -138,15 +140,15 @@
           <div class="guide-box guide-deep">
             <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>Контур каждые 10 мс:</strong> ошибка <code>e = r − y</code>, пропорциональная часть <code>K<sub>p</sub>·e</code>, интегральная добавляет <code>K<sub>i</sub>·e·0,01</code>. Выход ограничен <code>0…100 %</code> с защитой от накопления интеграла при насыщении (антинасыщение).</li>
-              <li><strong>Дискретный объект 1-го порядка (<code>T = 0,40 с</code>):</strong> <code>y[k+1] = y[k] + (1 − e<sup>−0,01/0,40</sup>)·(u[k] − y[k]) ≈ y[k] + 0,02469·(u[k] − y[k])</code>.</li>
+              <li><strong>Контур каждые <span data-tex="10\text{ мс}">10 мс</span>:</strong> ошибка <span data-tex="e = r - y">e = r − y</span>, пропорциональная часть <span data-tex="K_p e">Kp·e</span>, интегральная добавляет <span data-tex="K_i e \cdot 0{,}01">Ki·e·0,01</span>. Выход ограничен 0…100 % с защитой от накопления интеграла при насыщении (антинасыщение).</li>
+              <li><strong>Дискретный объект 1-го порядка (<span data-tex="T = 0{,}40\text{ с}">T = 0,40 с</span>):</strong> <span data-tex="y[k+1] = y[k] + \left(1 - e^{-0{,}01/0{,}40}\right)(u[k] - y[k]) \approx y[k] + 0{,}02469\,(u[k] - y[k])">y[k+1] = y[k] + 0,02469·(u[k] − y[k])</span>.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
             <span class="guide-kicker">Справка по пинам и режимам</span>
             <ul>
               <li>В ЛР4 и ЛР5 потенциометр подключён к <code>PA1</code> (<code>ADC1_IN1</code>, внешний ряд P1), а НЕ к <code>PA0</code>!</li>
-              <li>В ЛР5 кнопка <code>MODE</code> (<code>PB1</code>) циклически меняет <code>Setpoint (0–100 %) → K<sub>p</sub> (0–8) → K<sub>i</sub> (0–20 с<sup>−1</sup>)</code>, а параметр начинает меняться только после сдвига ручки примерно на 1,5 % шкалы.</li>
+              <li>В ЛР5 кнопка <code>MODE</code> (<code>PB1</code>) циклически меняет <code>Setpoint</code> (<span data-tex="0\text{–}100\,\%">0–100 %</span>) → <span data-tex="K_p \in [0;\,8]">Kp (0–8)</span> → <span data-tex="K_i \in [0;\,20]\text{ с}^{-1}">Ki (0–20 с⁻¹)</span>, а параметр начинает меняться только после сдвига ручки примерно на 1,5 % шкалы.</li>
             </ul>
           </div>
         </div>
@@ -156,7 +158,7 @@
             <tbody>
               <tr><td>ЛР1</td><td><code>B1 → PA0</code> (Pull-down), <code>PD12–PD15</code></td><td><code>TIM6</code>: 83 / 999 (1 мс)</td><td>Неблокирующий антидребезг 20 мс и <code>volatile</code></td></tr>
               <tr><td>ЛР2</td><td><code>PA0</code> (<code>ADC1_IN0</code>), делитель 1:5</td><td><code>TIM6</code>: 8399 / 99 (10 мс)</td><td><code>if</code> vs <code>else if</code>, порядок <code>raw*3300/4095</code></td></tr>
-              <tr><td>ЛР3</td><td><code>PA0</code> ИК, <code>PB0</code> кнопка, <code>PB1</code> зуммер</td><td><code>TIM6</code> 8399/99 · <code>TIM7</code> · <code>TIM10</code> 16799/…</td><td><code>TIM10</code> на APB2 (168 МГц!) и <code>2×f</code></td></tr>
+              <tr><td>ЛР3</td><td><code>PA0</code> ИК, <code>PB0</code> кнопка, <code>PB1</code> зуммер</td><td><code>TIM6</code> 8399/99 · <code>TIM7</code> · <code>TIM10</code> 16799/…</td><td><code>TIM10</code> на APB2 (168 МГц!) и <span data-tex="2 \times f">2×f</span></td></tr>
               <tr><td>ЛР4</td><td><code>PA1</code> (<code>ADC1_IN1</code>), <code>PD12</code> (<code>TIM4_CH1</code>)</td><td>5 Гц: 8399/1999 · 1 кГц: 83/999</td><td>Ловушка <code>PA1</code> вместо <code>PA0</code>, <code>CCR1=ARR+1</code></td></tr>
               <tr><td>ЛР5</td><td><code>PA1</code>, <code>PB0</code> START, <code>PB1</code> MODE, <code>PD12</code></td><td><code>TIM4</code> и <code>TIM6</code>: 8399 / 99</td><td>Антинасыщение и сдвиг ручки 1,5 %</td></tr>
             </tbody>
@@ -169,10 +171,10 @@
         <ol>
           <li>В CubeMonitor обязательно загружать <code>Debug/*.elf</code> той же самой сборки, что прошита в плату.</li>
           <li>В ЛР2 при <code>voltage_mv = 600</code> горят только <code>PD12</code> и <code>PD13</code> (условие строгое <code>&gt; 600</code>).</li>
-          <li>Компромисс ШИМ: при фиксированном <code>f<sub>счёта</sub></code> произведение <code>f<sub>PWM</sub> · (ARR + 1)</code> постоянно.</li>
-          <li>Если TIM6 не вызывает callback, проверь <code>Start_IT</code>, NVIC, тактирование и <code>HAL_TIM_IRQHandler</code>.</li>
+          <li>Компромисс ШИМ: при фиксированном <span data-tex="f_{\text{счёта}}">fсчёта</span> произведение <span data-tex="f_{\text{PWM}} \cdot (\text{ARR} + 1) = \text{const}">fPWM·(ARR+1) = const</span>.</li>
+          <li>Если <code>TIM6</code> не вызывает callback, проверь <code>Start_IT</code>, <code>NVIC</code>, тактирование и <code>HAL_TIM_IRQHandler</code>.</li>
           <li>В ЛР2 внутри ISR стоит блокирующий <code>PollForConversion</code>: в улучшенном варианте проверяют статусы HAL и выносят ожидание из прерывания (IT/DMA).</li>
-          <li>В ЛР3 время выборки увеличено до 480 тактов (~23,6 мкс при 21 МГц), потому что выход ИК-датчика высокоомный.</li>
+          <li>В ЛР3 время выборки увеличено до 480 тактов (<span data-tex="\approx 23{,}6\text{ мкс}">≈ 23,6 мкс</span> при <span data-tex="21\text{ МГц}">21 МГц</span>), потому что выход ИК-датчика высокоомный.</li>
         </ol>
       </details>
 
@@ -191,6 +193,8 @@
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
 <script src="assets/app.js"></script>
+<script src="assets/katex.min.js"></script>
+<script src="assets/math-render.js"></script>
 <script src="assets/exam-engine.js"></script>
 <script src="assets/mps-figures.js"></script>
 <script src="assets/mps-bank.js"></script>

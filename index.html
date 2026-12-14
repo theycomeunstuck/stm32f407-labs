@@ -81,10 +81,10 @@
         <div class="guide-box guide-deep">
           <span class="guide-kicker">Понять один раз</span>
           <ul>
-            <li><strong>Таймеры (единая формула):</strong> <code>f<sub>update</sub> = f<sub>TIM</sub> / [(PSC+1)(ARR+1)]</code>. При делителе шины APB &gt; 1 таймерный такт удваивается: <code>TIM6/TIM7/TIM4</code> на APB1 → <strong>84 МГц</strong>, <code>TIM10</code> на APB2 → <strong>168 МГц</strong> (<code>PSC = 16799</code>).</li>
+            <li><strong>Таймеры (единая формула):</strong> <span data-tex="f_{\text{update}} = \frac{f_{\text{TIM}}}{(\text{PSC}+1)(\text{ARR}+1)}">fupdate = fTIM / [(PSC+1)(ARR+1)]</span>. При делителе шины APB &gt; 1 таймерный такт удваивается: <code>TIM6/TIM7/TIM4</code> на APB1 → <strong>84 МГц</strong>, <code>TIM10</code> на APB2 → <strong>168 МГц</strong> (<code>PSC = 16799</code>).</li>
             <li><strong>Безопасность входов:</strong> на аналоговые <code>PA0</code> и <code>PA1</code> нельзя подавать 5 В; <code>GND</code> всегда подключается первым, USB – последним; <code>Serial Wire</code> бережёт отладку <code>PA13/PA14</code>.</li>
-            <li><strong>12-битный АЦП:</strong> коды <code>0…4095</code>; в целых числах пишем <code>(adc_raw * 3300) / 4095</code>. Время выборки (84 или 480 тактов) ≠ период таймера (10 мс) ≠ таймаут <code>PollForConversion</code>.</li>
-            <li><strong>ШИМ и ПИ-регулятор:</strong> при <code>f<sub>PWM</sub> = 1 кГц</code> глаз усредняет свет; для честных 100 % пишут <code>CCR1 = ARR + 1</code>. В ЛР5 контур 10 мс считает <code>e = r − y</code>, <code>K<sub>p</sub>·e</code>, накапливает <code>K<sub>i</sub>·e·0,01</code> с антинасыщением.</li>
+            <li><strong>12-битный АЦП:</strong> коды <code>0…4095</code>; в целых числах пишем <span data-tex="U_{\text{мВ}} = \frac{\text{adc\_raw} \cdot 3300}{4095}">(adc_raw * 3300) / 4095</span>. Время выборки (84 или 480 тактов) ≠ период таймера (10 мс) ≠ таймаут <code>PollForConversion</code>.</li>
+            <li><strong>ШИМ и ПИ-регулятор:</strong> при <span data-tex="f_{\text{PWM}} = 1\text{ кГц}">fPWM = 1 кГц</span> глаз усредняет свет; для честных 100 % пишут <code>CCR1 = ARR + 1</code>. В ЛР5 контур 10 мс считает <span data-tex="e = r - y">e = r − y</span>, <span data-tex="K_p e">Kp·e</span>, накапливает <span data-tex="K_i e \cdot 0{,}01">Ki·e·0,01</span> с антинасыщением.</li>
           </ul>
         </div>
         <div class="guide-box guide-skim">
@@ -92,8 +92,8 @@
           <ul>
             <li>В CubeMX всегда меняй <code>HSE</code> на <strong>8 МГц</strong>; перед CubeMonitor нажимай <code>Terminate</code> в CubeIDE.</li>
             <li>Светодиоды Discovery: <code>PD12</code> зелёный, <code>PD13</code> оранжевый, <code>PD14</code> красный, <code>PD15</code> синий.</li>
-            <li>В ЛР2 при ровно <code>600 мВ</code> горят только <code>PD12</code> и <code>PD13</code> (строгое <code>&gt;</code>); <code>if</code> подряд, а не <code>else if</code>.</li>
-            <li>В ЛР3 правило <code>2×f</code> для писков зуммера (3 писка = 6 фронтов) и <code>== 5</code> для однократного сброса.</li>
+            <li>В ЛР2 при ровно <span data-tex="600\text{ мВ}">600 мВ</span> горят только <code>PD12</code> и <code>PD13</code> (строгое <code>&gt;</code>); <code>if</code> подряд, а не <code>else if</code>.</li>
+            <li>В ЛР3 правило <span data-tex="2 \times f">2×f</span> для писков зуммера (3 писка = 6 фронтов) и <code>== 5</code> для однократного сброса.</li>
             <li>В ЛР4 и ЛР5 потенциометр идёт на <strong><code>PA1</code></strong> (внешний ряд P1), а не на <code>PA0</code>.</li>
           </ul>
         </div>
@@ -5449,6 +5449,8 @@ void App_ProcessTick(uint16_t adc_raw,
 </main>
 </div>
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<script src="assets/katex.min.js"></script>
+<script src="assets/math-render.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/mps.js"></script>
 <script src="assets/lb2-trainer.js"></script>

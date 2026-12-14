@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ТАУ – билеты-тесты и база знаний (ЛР1–ЛР6 + ПР3)</title>
+<link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/exam.css">
 <script>try{var t=localStorage.getItem("tau.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -60,55 +61,55 @@
 
       <section class="guide-part">
         <h3>Часть 1. ЛР1 и ПР3 – временные характеристики и RC/ОУ-модели</h3>
-        <p>Переходная характеристика <code>h(t)</code> – реакция на ступеньку <code>1(t)</code>; импульсная (весовая) <code>w(t) = h′(t)</code> – реакция на дельта-импульс <code>δ(t)</code>.</p>
+        <p>Переходная характеристика <span data-tex="h(t)">h(t)</span> – реакция на ступеньку <span data-tex="1(t)">1(t)</span>; импульсная (весовая) <span data-tex="w(t) = h'(t)">w(t) = h′(t)</span> – реакция на дельта-импульс <span data-tex="\delta(t)">δ(t)</span>.</p>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
             <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>Смысл <code>K</code>, <code>T</code> и <code>ξ</code>:</strong> <code>K</code> масштабирует амплитуду (или скорость накопления у интегратора); <code>T</code> задаёт масштаб времени (больше <code>T</code> – медленнее процесс, относительное <code>σ</code> при фиксированном <code>ξ</code> не меняется!); рост <code>ξ</code> гасит колебания и уменьшает выброс.</li>
-              <li><strong>Численный импульс в Simulink:</strong> идеальный <code>δ(t)</code> бесконечен, поэтому его заменяют узким прямоугольником единичной площади <code>A · Δt = 1</code> (например, <code>2000 × 0,0005 с</code>). А для блока <code>Derivative</code> ступеньку сдвигают на один шаг <code>dt</code>, иначе решатель выдаст ноль в <code>t = 0</code>.</li>
-              <li><strong>Физика ПР3:</strong> активный интегратор на ОУ (<code>R</code> на входе, <code>C</code> в ОС) даёт линейный рост («рампу») со скоростью <code>K = 1/(RC)</code>; пассивная дифференцирующая RC-цепь (<code>C</code> на входе, <code>R</code> на землю) пропускает только фронты в виде коротких «иголок» с <code>T = RC</code>.</li>
+              <li><strong>Смысл <span data-tex="K,\; T,\; \xi">K, T, ξ</span>:</strong> <span data-tex="K">K</span> масштабирует амплитуду (или скорость накопления у интегратора); <span data-tex="T">T</span> задаёт масштаб времени (больше <span data-tex="T">T</span> – медленнее процесс, относительное <span data-tex="\sigma">σ</span> при фиксированном <span data-tex="\xi">ξ</span> не меняется!); рост <span data-tex="\xi">ξ</span> гасит колебания и уменьшает выброс.</li>
+              <li><strong>Численный импульс в <code>Simulink</code>:</strong> идеальный <span data-tex="\delta(t)">δ(t)</span> бесконечен, поэтому его заменяют узким прямоугольником единичной площади <span data-tex="A \cdot \Delta t = 1">A·Δt = 1</span> (например, <span data-tex="2000 \times 0{,}0005\text{ с}">2000 × 0,0005 с</span>). А для блока <code>Derivative</code> ступеньку сдвигают на один шаг <span data-tex="dt">dt</span>, иначе решатель выдаст ноль в <span data-tex="t = 0">t = 0</span>.</li>
+              <li><strong>Физика ПР3:</strong> активный интегратор на ОУ (<span data-tex="R">R</span> на входе, <span data-tex="C">C</span> в ОС) даёт линейный рост («рампу») со скоростью <span data-tex="K = \frac{1}{RC}">K = 1/(RC)</span>; пассивная дифференцирующая RC-цепь (<span data-tex="C">C</span> на входе, <span data-tex="R">R</span> на землю) пропускает только фронты в виде коротких «иголок» с <span data-tex="T = RC">T = RC</span>.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
             <span class="guide-kicker">Отложить доказательство</span>
             <ul>
-              <li>Формально различай распределения <code>δ(t)</code> и <code>δ′(t)</code> только на уровне смысла: в численном графике это конечные пики, зависящие от шага <code>dt</code>.</li>
+              <li>Формально различай распределения <span data-tex="\delta(t)">δ(t)</span> и <span data-tex="\delta'(t)">δ′(t)</span> только на уровне смысла: в численном графике это конечные пики, зависящие от шага <span data-tex="dt">dt</span>.</li>
               <li>Реакции 5 звеньев держи одной строкой в таблице ниже.</li>
             </ul>
           </div>
         </div>
         <div class="tablewrap exam-guide-table">
           <table>
-            <thead><tr><th>Звено ЛР1</th><th>W(s)</th><th>h(t) на ступеньку 1(t)</th><th>w(t) на импульс δ(t)</th></tr></thead>
+            <thead><tr><th>Звено ЛР1</th><th><span data-tex="W(s)">W(s)</span></th><th><span data-tex="h(t)">h(t)</span> на ступеньку <span data-tex="1(t)">1(t)</span></th><th><span data-tex="w(t)">w(t)</span> на импульс <span data-tex="\delta(t)">δ(t)</span></th></tr></thead>
             <tbody>
-              <tr><td>Пропорциональное</td><td><code>K</code></td><td><code>K · 1(t)</code></td><td><code>K · δ(t)</code></td></tr>
-              <tr><td>Интегрирующее</td><td><code>K / s</code></td><td><code>K t · 1(t)</code></td><td><code>K · 1(t)</code></td></tr>
-              <tr><td>Дифференцирующее</td><td><code>K s</code></td><td><code>K · δ(t)</code></td><td><code>K · δ′(t)</code></td></tr>
-              <tr><td>Апериодическое 1-го пор.</td><td><code>K / (Ts + 1)</code></td><td><code>K(1 − e<sup>−t/T</sup>)</code></td><td><code>(K/T)e<sup>−t/T</sup></code></td></tr>
-              <tr><td>Колебательное 2-го пор.</td><td><code>K / (T²s² + 2ξTs + 1)</code></td><td>затух. колебания около <code>K</code></td><td>затух. синусоида</td></tr>
+              <tr><td>Пропорциональное</td><td><span data-tex="K">K</span></td><td><span data-tex="K \cdot 1(t)">K·1(t)</span></td><td><span data-tex="K \cdot \delta(t)">K·δ(t)</span></td></tr>
+              <tr><td>Интегрирующее</td><td><span data-tex="\frac{K}{s}">K/s</span></td><td><span data-tex="Kt \cdot 1(t)">Kt·1(t)</span></td><td><span data-tex="K \cdot 1(t)">K·1(t)</span></td></tr>
+              <tr><td>Дифференцирующее</td><td><span data-tex="Ks">Ks</span></td><td><span data-tex="K \cdot \delta(t)">K·δ(t)</span></td><td><span data-tex="K \cdot \delta'(t)">K·δ′(t)</span></td></tr>
+              <tr><td>Апериодическое 1-го пор.</td><td><span data-tex="\frac{K}{Ts + 1}">K/(Ts+1)</span></td><td><span data-tex="K(1 - e^{-t/T})">K(1 − e⁻ᵗ/ᵀ)</span></td><td><span data-tex="\frac{K}{T}e^{-t/T}">(K/T)e⁻ᵗ/ᵀ</span></td></tr>
+              <tr><td>Колебательное 2-го пор.</td><td><span data-tex="\frac{K}{T^2 s^2 + 2\xi T s + 1}">K/(T²s²+2ξTs+1)</span></td><td>затух. колебания около <span data-tex="K">K</span></td><td>затух. синусоида</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="guide-part">
-        <h3>Часть 2. ЛР2 – частотные характеристики и Model Linearizer</h3>
+        <h3>Часть 2. ЛР2 – частотные характеристики и <code>Model Linearizer</code></h3>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
             <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>Две формулы Боде:</strong> амплитуду переводим как <code>L(ω) = 20 lg|W(jω)|</code> дБ; фазу считаем через <code>−atan2(Im, Re)</code> (в градусах умножением на <code>180/π</code>), потому что обычный <code>atan</code> теряет квадрант после <code>−90°</code>!</li>
-              <li><strong>Эксперимент с синусоидой:</strong> частоты берём равномерно по логарифмической шкале (<code>0,1ω<sub>n</sub> … 10ω<sub>n</sub></code>) и перед замером ждём затухания переходного процесса (ориентир <code>~5T/ξ</code> для колебательного звена).</li>
-              <li><strong>Резонансный пик:</strong> <code>ω<sub>n</sub> = 1/T</code>, пик на <code>ω<sub>r</sub> = ω<sub>n</sub>√(1 − 2ξ²)</code> высотой <code>M<sub>max</sub> = 1/[2ξ√(1 − ξ²)]</code>. На редкой дискретной сетке измеренный максимум обычно чуть ниже теоретического.</li>
+              <li><strong>Две формулы Боде:</strong> амплитуду переводим как <span data-tex="L(\omega) = 20\lg|W(j\omega)|\text{ дБ}">L(ω) = 20 lg|W(jω)| дБ</span>; фазу считаем через <span data-tex="-\operatorname{atan2}(\operatorname{Im},\operatorname{Re})">−atan2(Im, Re)</span> (в градусах умножением на <span data-tex="\frac{180}{\pi}">180/π</span>), потому что обычный <code>atan</code> теряет квадрант после <span data-tex="-90^\circ">−90°</span>!</li>
+              <li><strong>Эксперимент с синусоидой:</strong> частоты берём равномерно по логарифмической шкале (<span data-tex="0{,}1\omega_n \ldots 10\omega_n">0,1ωn…10ωn</span>) и перед замером ждём затухания переходного процесса (ориентир <span data-tex="\approx \frac{5T}{\xi}">~5T/ξ</span> для колебательного звена).</li>
+              <li><strong>Резонансный пик:</strong> <span data-tex="\omega_n = \frac{1}{T}">ωn = 1/T</span>, пик на <span data-tex="\omega_r = \omega_n\sqrt{1 - 2\xi^2}">ωr = ωn√(1 − 2ξ²)</span> высотой <span data-tex="M_{\max} = \frac{1}{2\xi\sqrt{1 - \xi^2}}">Mmax = 1/[2ξ√(1 − ξ²)]</span>. На редкой дискретной сетке измеренный максимум обычно чуть ниже теоретического.</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
             <span class="guide-kicker">Запомнить одной строкой</span>
             <ul>
-              <li>Точки линейного анализа в Simulink: <code>Input Perturbation</code> на входе и <code>Output Measurement</code> на выходе.</li>
-              <li>При линеаризации блок <code>Continuous Derivative</code> заменяется регуляризованным <code>s/(cs + 1)</code> (<code>c ≈ 10<sup>−4</sup> с</code>) – это относится к модели линеаризации, а не к идеальному расчёту.</li>
-              <li><code>τ<sub>φ</sub> = −φ<sub>рад</sub>/ω</code> – эквивалентный сдвиг по фазе на данной частоте, а не постоянное транспортное запаздывание.</li>
+              <li>Точки линейного анализа в <code>Simulink</code>: <code>Input Perturbation</code> на входе и <code>Output Measurement</code> на выходе.</li>
+              <li>При линеаризации блок <code>Continuous Derivative</code> заменяется регуляризованным <span data-tex="\frac{s}{cs + 1}">s/(cs+1)</span> (<span data-tex="c \approx 10^{-4}\text{ с}">c ≈ 10⁻⁴ с</span>) – это относится к модели линеаризации, а не к идеальному расчёту.</li>
+              <li><span data-tex="\tau_\varphi = -\frac{\varphi_{\text{рад}}}{\omega}">τφ = −φрад/ω</span> – эквивалентный сдвиг по фазе на данной частоте, а не постоянное транспортное запаздывание.</li>
             </ul>
           </div>
         </div>
@@ -120,16 +121,16 @@
           <div class="guide-box guide-deep">
             <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>4 правила ЛР3:</strong> последовательно – <code>W₁·W₂</code>; параллельно – <code>W₁ + W₂</code>; отрицательная ОС – <code>G/(1 + GH)</code>; положительная ОС – <code>G/(1 − GH)</code>.</li>
-              <li><strong>Перенос без ошибок:</strong> при сдвиге узла ветвления <em>вправо</em> за блок <code>W</code> в ответвлении ставим <code>1/W</code> (чтобы сигнал остался прежним!); при сдвиге <em>влево</em> – умножаем на <code>W</code>. Всегда проверяй упрощённую ПФ и исходную схему на одном <code>Scope</code>!</li>
-              <li><strong>Качество ЛР4:</strong> <code>σ = (h<sub>max</sub> − h<sub>уст</sub>)/h<sub>уст</sub> · 100 %</code>; <code>t<sub>рег</sub></code> – момент <em>последнего</em> входа и удержания внутри коридора <code>±5 %</code>; <code>t<sub>н</sub></code> – первое достижение <code>h<sub>уст</sub></code>; <code>e<sub>ст</sub> = 1 − h<sub>уст</sub></code> (для единичной ступеньки: <code>1/(1+K)</code> в статической петле и <code>0</code> при наличии интегратора).</li>
+              <li><strong>4 правила ЛР3:</strong> последовательно – <span data-tex="W_1 W_2">W₁·W₂</span>; параллельно – <span data-tex="W_1 + W_2">W₁ + W₂</span>; отрицательная ОС – <span data-tex="\frac{G}{1 + GH}">G/(1 + GH)</span>; положительная ОС – <span data-tex="\frac{G}{1 - GH}">G/(1 − GH)</span>.</li>
+              <li><strong>Перенос без ошибок:</strong> при сдвиге узла ветвления <em>вправо</em> за блок <span data-tex="W">W</span> в ответвлении ставим <span data-tex="\frac{1}{W}">1/W</span> (чтобы сигнал остался прежним!); при сдвиге <em>влево</em> – умножаем на <span data-tex="W">W</span>. Всегда проверяй упрощённую ПФ и исходную схему на одном <code>Scope</code>!</li>
+              <li><strong>Качество ЛР4:</strong> <span data-tex="\sigma = \frac{h_{\max} - h_{\text{уст}}}{h_{\text{уст}}} \cdot 100\,\%">σ = (hmax − hуст)/hуст · 100 %</span>; <span data-tex="t_{\text{рег}}">tрег</span> – момент <em>последнего</em> входа и удержания внутри коридора <span data-tex="\pm 5\,\%">±5 %</span>; <span data-tex="t_{\text{н}}">tн</span> – первое достижение <span data-tex="h_{\text{уст}}">hуст</span>; <span data-tex="e_{\text{ст}} = 1 - h_{\text{уст}}">eст = 1 − hуст</span> (для единичной ступеньки: <span data-tex="\frac{1}{1 + K}">1/(1+K)</span> в статической петле и <span data-tex="0">0</span> при наличии интегратора).</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
             <span class="guide-kicker">Отложить доказательство</span>
             <ul>
-              <li>Прямые формулы через <code>ln σ</code> для нетиповых систем не зубри – в ЛР4 показатели снимают курсорами прямо с графика <code>h(t)</code>.</li>
-              <li>Влияние <code>ξ</code>: меньше <code>ξ</code> → больше <code>σ</code>, больше колебаний <code>N</code> и обычно больше <code>t<sub>рег</sub></code>; слишком большое <code>ξ &gt; 1</code> убирает выброс, но затягивает нарастание.</li>
+              <li>Прямые формулы через <span data-tex="\ln\sigma">ln σ</span> для нетиповых систем не зубри – в ЛР4 показатели снимают курсорами прямо с графика <span data-tex="h(t)">h(t)</span>.</li>
+              <li>Влияние <span data-tex="\xi">ξ</span>: меньше <span data-tex="\xi">ξ</span> → больше <span data-tex="\sigma">σ</span>, больше колебаний <span data-tex="N">N</span> и обычно больше <span data-tex="t_{\text{рег}}">tрег</span>; слишком большое <span data-tex="\xi > 1">ξ &gt; 1</span> убирает выброс, но затягивает нарастание.</li>
             </ul>
           </div>
         </div>
@@ -137,22 +138,22 @@
 
       <section class="guide-part">
         <h3>Часть 4. ЛР5 и ЛР6 – алгебраические и частотные критерии устойчивости</h3>
-        <p>Для типовой замкнутой системы с разомкнутой ПФ <code>W(s) = K / [s(T₁s + 1)(T₂s + 1)]</code> характеристический полином равен <code>D(s) = T₁T₂s³ + (T₁ + T₂)s² + s + K</code>.</p>
+        <div class="eq" data-tex-display="W(s) = \frac{K}{s(T_1 s + 1)(T_2 s + 1)} \;\Longrightarrow\; D(s) = T_1 T_2 s^3 + (T_1 + T_2)s^2 + s + K">D(s) = T₁T₂s³ + (T₁+T₂)s² + s + K</div>
         <div class="guide-cols">
           <div class="guide-box guide-deep">
             <span class="guide-kicker">Понять один раз</span>
             <ul>
-              <li><strong>Гурвиц (3-й порядок):</strong> одних положительных коэффициентов мало! Нужен главный минор <code>Δ₂ = a₂a₁ − a₃a₀ &gt; 0</code>. Подстановка даёт красивую формулу границы: <code>K<sub>кр</sub> = (T₁ + T₂) / (T₁T₂)</code>.</li>
-              <li><strong>Раус:</strong> число смен знака в первом столбце равно числу корней с <code>Re &gt; 0</code>. Нулевая строка сигнализирует о симметричной паре корней (например <code>±jω₀</code>) – её заменяют производной вспомогательного полинома из строки выше.</li>
-              <li><strong>Найквист и Михайлов:</strong> при устойчивом разомкнутом контуре годограф <code>L(jω)</code> не должен охватывать <code>(−1; j0)</code>; полюс <code>s = 0</code> обходится малой дугой. По Михайлову вектор <code>D(jω)</code> для 3-го порядка должен стартовать на <code>+Re</code> и последовательно пройти 3 квадранта (<code>I → II → III</code>), не попадая в <code>(0; 0)</code> (эквивалентно перемежаемости корней <code>Re</code> и <code>Im</code>).</li>
+              <li><strong>Гурвиц (3-й порядок):</strong> одних положительных коэффициентов мало! Нужен главный минор <span data-tex="\Delta_2 = a_2 a_1 - a_3 a_0 > 0">Δ₂ = a₂a₁ − a₃a₀ &gt; 0</span>. Подстановка даёт формулу границы: <span data-tex="K_{\text{кр}} = \frac{T_1 + T_2}{T_1 T_2}">Kкр = (T₁+T₂)/(T₁T₂)</span>.</li>
+              <li><strong>Раус:</strong> число смен знака в первом столбце равно числу корней с <span data-tex="\operatorname{Re} > 0">Re &gt; 0</span>. Нулевая строка сигнализирует о симметричной паре корней (например <span data-tex="\pm j\omega_0">±jω₀</span>) – её заменяют производной вспомогательного полинома из строки выше.</li>
+              <li><strong>Найквист и Михайлов:</strong> при устойчивом разомкнутом контуре годограф <span data-tex="L(j\omega)">L(jω)</span> не должен охватывать <span data-tex="(-1;\, j0)">(−1; j0)</span>; полюс <span data-tex="s = 0">s = 0</span> обходится малой дугой. По Михайлову вектор <span data-tex="D(j\omega)">D(jω)</span> для 3-го порядка должен стартовать на <span data-tex="+\operatorname{Re}">+Re</span> и последовательно пройти 3 квадранта (<span data-tex="\text{I} \to \text{II} \to \text{III}">I → II → III</span>), не попадая в <span data-tex="(0;\,0)">(0; 0)</span> (эквивалентно перемежаемости корней <span data-tex="\operatorname{Re}">Re</span> и <span data-tex="\operatorname{Im}">Im</span>).</li>
             </ul>
           </div>
           <div class="guide-box guide-skim">
             <span class="guide-kicker">Запомнить одной строкой</span>
             <ul>
-              <li>Запас по фазе <code>γ</code> измеряется при <code>|L| = 1</code> (<code>0 дБ</code>) до <code>−180°</code>.</li>
-              <li>Запас по модулю <code>L<sub>з</sub></code> измеряется при <code>φ = −180°</code> до <code>0 дБ</code>.</li>
-              <li>Запас по усилению равен <code>K<sub>кр</sub> / K</code> (в децибелах – <code>20 lg(K<sub>кр</sub>/K)</code>).</li>
+              <li>Запас по фазе <span data-tex="\gamma">γ</span> измеряется при <span data-tex="|L| = 1">|L| = 1</span> (<span data-tex="0\text{ дБ}">0 дБ</span>) до <span data-tex="-180^\circ">−180°</span>.</li>
+              <li>Запас по модулю <span data-tex="L_{\text{з}}">Lз</span> измеряется при <span data-tex="\varphi = -180^\circ">φ = −180°</span> до <span data-tex="0\text{ дБ}">0 дБ</span>.</li>
+              <li>Запас по усилению равен <span data-tex="\frac{K_{\text{кр}}}{K}">Kкр/K</span> (в децибелах – <span data-tex="20\lg\frac{K_{\text{кр}}}{K}">20 lg(Kкр/K)</span>).</li>
             </ul>
           </div>
         </div>
@@ -161,12 +162,12 @@
       <details class="exam-guide-examples">
         <summary>6 частых ловушек на защите ТАУ</summary>
         <ol>
-          <li>Положительность всех коэффициентов полинома 3-й степени – необходимое, но <em>не достаточное</em> условие устойчивости (нужно ещё <code>Δ₂ &gt; 0</code>).</li>
-          <li>В ЛР2 забывают <code>atan2</code> и используют <code>atan</code> – фаза «перескакивает» вместо плавного перехода через <code>−90°</code> к <code>−180°</code>.</li>
-          <li>Время регулирования <code>t<sub>рег</sub></code> считают по <em>первому</em> входу в коридор <code>±5 %</code>, а нужно по <em>последнему</em> (после которого сигнал больше не выходит!).</li>
-          <li>При переносе узла ветвления путают <code>W</code> и <code>1/W</code> – проверяй, что выражение сигнала в ответвлении не изменилось.</li>
-          <li>В ЛР4 для объекта с единичной ОС статическая ошибка <code>e<sub>ст</sub></code> рассчитывается от <code>h<sub>уст</sub></code>, а перерегулирование <code>σ</code> – в процентах именно от <code>h<sub>уст</sub></code>, а не от входа!</li>
-          <li>Для системы с интегратором <code>1/s</code> на годографе Найквиста забывают обходную дугу вокруг <code>s = 0</code>.</li>
+          <li>Положительность всех коэффициентов полинома 3-й степени – необходимое, но <em>не достаточное</em> условие устойчивости (нужно ещё <span data-tex="\Delta_2 > 0">Δ₂ &gt; 0</span>).</li>
+          <li>В ЛР2 забывают <code>atan2</code> и используют <code>atan</code> – фаза «перескакивает» вместо плавного перехода через <span data-tex="-90^\circ">−90°</span> к <span data-tex="-180^\circ">−180°</span>.</li>
+          <li>Время регулирования <span data-tex="t_{\text{рег}}">tрег</span> считают по <em>первому</em> входу в коридор <span data-tex="\pm 5\,\%">±5 %</span>, а нужно по <em>последнему</em> (после которого сигнал больше не выходит!).</li>
+          <li>При переносе узла ветвления путают <span data-tex="W">W</span> и <span data-tex="\frac{1}{W}">1/W</span> – проверяй, что выражение сигнала в ответвлении не изменилось.</li>
+          <li>В ЛР4 для объекта с единичной ОС статическая ошибка <span data-tex="e_{\text{ст}}">eст</span> рассчитывается от <span data-tex="h_{\text{уст}}">hуст</span>, а перерегулирование <span data-tex="\sigma">σ</span> – в процентах именно от <span data-tex="h_{\text{уст}}">hуст</span>, а не от входа!</li>
+          <li>Для системы с интегратором <span data-tex="\frac{1}{s}">1/s</span> на годографе Найквиста забывают обходную дугу вокруг <span data-tex="s = 0">s = 0</span>.</li>
         </ol>
       </details>
 
@@ -185,6 +186,8 @@
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
 <script src="assets/app.js"></script>
+<script src="assets/katex.min.js"></script>
+<script src="assets/math-render.js"></script>
 <script src="assets/exam-engine.js"></script>
 <script src="assets/tau-figures.js"></script>
 <script src="assets/tau-bank.js"></script>

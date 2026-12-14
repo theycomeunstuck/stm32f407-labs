@@ -24,6 +24,10 @@
 
   // Безопасный разбор текста с `code`, _{sub}, ^{sup} и переносами \n без innerHTML
   function appendRichText(parent, str) {
+    if (window.EXAM_MATH && typeof window.EXAM_MATH.appendRichText === "function") {
+      window.EXAM_MATH.appendRichText(parent, str);
+      return;
+    }
     if (str === null || str === undefined) return;
     const text = String(str);
     const re = /`([^`]+)`|_\{([^}]+)\}|\^\{([^}]+)\}|\n/g;
@@ -38,6 +42,13 @@
       last = re.lastIndex;
     }
     if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+  }
+
+  function stripLabel(str) {
+    if (window.EXAM_MATH && typeof window.EXAM_MATH.stripMathForLabel === "function") {
+      return window.EXAM_MATH.stripMathForLabel(str);
+    }
+    return String(str || "");
   }
 
   function elRich(tag, txt, cls) {
@@ -383,7 +394,8 @@
     function openZoom(figKey, caption, revealed, opener) {
       if (!zoomDialog || !figures[figKey]) return;
       lastFocusBeforeZoom = opener || document.activeElement;
-      zoomTitle.textContent = caption || "Схема к вопросу";
+      zoomTitle.replaceChildren();
+      appendRichText(zoomTitle, caption || "Схема к вопросу");
       const wrap = el("div", null, "exam-zoom-scroll");
       wrap.append(figures[figKey]({ revealed: Boolean(revealed) }));
       zoomBody.replaceChildren(wrap);
@@ -418,7 +430,7 @@
       const fig = el("figure", null, "exam-figure");
       const zoomBtn = el("button", null, "exam-zoom-btn");
       zoomBtn.type = "button";
-      zoomBtn.setAttribute("aria-label", "Увеличить схему: " + (caption || key));
+      zoomBtn.setAttribute("aria-label", "Увеличить схему: " + stripLabel(caption || key));
       zoomBtn.append(fn({ revealed: Boolean(revealed) }));
       zoomBtn.addEventListener("click", () => openZoom(key, caption, revealed, zoomBtn));
 
@@ -435,6 +447,9 @@
         const rendered = renderFigure(key, cap, true);
         if (rendered) slot.replaceChildren(rendered);
       });
+      if (window.EXAM_MATH && typeof window.EXAM_MATH.renderTree === "function") {
+        window.EXAM_MATH.renderTree(container);
+      }
     }
 
     function renderSubjectNav() {
@@ -627,7 +642,7 @@
         const bar = el("div", null, "exam-callout info exam-resume");
         const info = el("div");
         info.append(
-          el("strong", "Незавершённая тренировка: " + modeTitle(s.mode)),
+          elRich("strong", "Незавершённая тренировка: " + modeTitle(s.mode)),
           el("div", "Вопрос " + (s.at + 1) + " из " + s.order.length + " · проверено " + done, "exam-small exam-muted")
         );
         const btns = el("div", null, "exam-row");
@@ -653,7 +668,7 @@
         const warn = el("div", null, "exam-callout warn");
         warn.append(
           el("h3", "Заменить незавершённую тренировку?"),
-          el("p", "Уже проверенные ответы останутся в статистике, а очередь заменится на «" + modeTitle(abandon) + "».")
+          elRich("p", "Уже проверенные ответы останутся в статистике, а очередь заменится на «" + modeTitle(abandon) + "».")
         );
         const act = el("div", null, "exam-row");
         act.append(
@@ -696,7 +711,7 @@
 
         card.append(
           el("span", tk.badge || "Билет", "exam-badge " + tone),
-          el("h3", tk.title),
+          elRich("h3", tk.title),
           elRich("p", tk.desc)
         );
         const foot = el("div", null, "exam-card-foot");
@@ -704,7 +719,7 @@
         const bar = el("progress", null, "exam-progress " + tone);
         bar.max = qs.length;
         bar.value = right;
-        bar.setAttribute("aria-label", tk.title + ": верно " + right + " из " + qs.length);
+        bar.setAttribute("aria-label", stripLabel(tk.title) + ": верно " + right + " из " + qs.length);
         const isPrimary = Boolean(mem.active && mem.active.mode === tk.id) || tk === tickets[0];
         const openLbl = mem.active && mem.active.mode === tk.id ? "Продолжить билет" : "Открыть билет";
         foot.append(bar, btn(openLbl, () => start(tk.id), isPrimary ? "" : "secondary"));
@@ -742,7 +757,7 @@
           const card = el("article", null, "exam-card");
           card.append(
             el("span", (lab ? lab.code + " · " : "") + pluralQuestions(qs.length), "exam-badge " + tone),
-            el("h3", tp.title),
+            elRich("h3", tp.title),
             elRich("p", tp.primer)
           );
           if (tp.cue) {
@@ -924,7 +939,7 @@
           for (const h of mem.history) {
             const pct = h.n ? Math.round((h.right / h.n) * 100) : 0;
             const li = el("li", null, "exam-history-item");
-            li.append(el("span", new Date(h.date).toLocaleDateString("ru-RU") + " · " + modeTitle(h.mode) + " · " + h.right + " из " + h.n + " (" + pct + " %)"));
+            li.append(elRich("span", new Date(h.date).toLocaleDateString("ru-RU") + " · " + modeTitle(h.mode) + " · " + h.right + " из " + h.n + " (" + pct + " %)"));
             if (h.snapshot && Array.isArray(h.snapshot.order) && h.snapshot.order.length) {
               li.append(btn("Разбор", () => {
                 reviewSource = sanitizeActive(h.snapshot);
@@ -977,7 +992,7 @@
 
       const ref = el("p", null, "exam-ref");
       const meta = [q.source, q.topic].filter(Boolean).join(" · ");
-      if (meta) ref.append(document.createTextNode(meta + (q.refAnchor && q.refTitle ? " · " : "")));
+      if (meta) appendRichText(ref, meta + (q.refAnchor && q.refTitle ? " · " : ""));
       if (q.refAnchor && q.refTitle) {
         const link = el("a", q.refTitle);
         link.href = q.refAnchor;
@@ -1044,7 +1059,8 @@
 
       const top = el("div", null, "exam-quiz-top");
       const lblWrap = el("div", null, "exam-quiz-label");
-      lblWrap.append(el("span", lab.code, "exam-badge " + tone), document.createTextNode(modeTitle(s.mode)));
+      lblWrap.append(el("span", lab.code, "exam-badge " + tone));
+      appendRichText(lblWrap, modeTitle(s.mode));
       top.append(lblWrap, btn("К билетам", goHome, "secondary"));
       root.append(top);
 
@@ -1257,7 +1273,7 @@
       const hero = el("header", null, "exam-hero");
       const h1 = el("h1", pct >= 80 ? "Отличный результат" : pct >= 60 ? "Хороший задел – добей ошибки" : "Стоит повторить теорию");
       h1.tabIndex = -1;
-      hero.append(el("span", modeTitle(s.mode) + (reviewSource ? " · Архивный разбор" : " · Итоги"), "exam-badge"), h1);
+      hero.append(elRich("span", modeTitle(s.mode) + (reviewSource ? " · Архивный разбор" : " · Итоги"), "exam-badge"), h1);
       root.append(hero);
 
       const stats = el("div", null, "exam-stats");
